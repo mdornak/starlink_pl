@@ -62,11 +62,11 @@
   z-index: 5;
   top: calc(100% + 8px);
   left: 0;
-  width: 310px;
+  width: 250px;
   padding: 10px;
   border: 0;
   border-radius: 5px;
-  background: rgba(35,37,40,.76);
+  background: rgba(29,30,34,.96);
   box-shadow: 0 16px 38px rgba(0,0,0,.4);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
@@ -219,9 +219,11 @@
     padding: 10px 0;
     border: 0;
     color: #e2e5e9;
-    font-size: clamp(18px, 5vw, 22px);
+    font-size: 15px;
     font-weight: 500;
   }
+  .mobile-menu-group .mobile-menu-link strong { display:block; font-size:16px; line-height:1.35; }
+  .mobile-menu-group .mobile-menu-link span { display:block; margin-top:3px; color:#b9bdc2; font-size:13px; font-weight:400; line-height:1.4; }
   .mobile-menu-nav > .mobile-menu-link:last-child { border-bottom: 0; }
   body.menu-open { overflow: hidden; }
 }
