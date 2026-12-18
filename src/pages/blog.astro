@@ -5,39 +5,39 @@ import blogBackground from '../../blog_landing_page.webp';
 const articles = [
   {
     id: 'satellite-internet-safety',
-    date: '6. října 2026',
-    category: 'Bezpečnost ve vesmíru',
-    title: 'Bezpečnost ve vesmíru: potřeba lepšího sdílení dat mezi provozovateli na nízké oběžné dráze Země',
-    excerpt: 'Pro bezpečný provoz na nízké oběžné dráze je důležité sdílet přesná data o poloze a plánovaných manévrech satelitů.',
+    date: 'October 6, 2026',
+    category: 'Space safety',
+    title: 'Space safety: why satellite operators need to share more data',
+    excerpt: 'Safe operations in low Earth orbit depend on accurate, shared data about satellite positions and planned manoeuvres.',
     image: 'https://pbs.twimg.com/media/GyStjxdbkAAS-9E.jpg',
-    alt: 'Satelity Starlink s obzorem Země v pozadí',
-    body: 'Společnost SpaceX provozuje největší satelitní konstelaci, jaká byla kdy vybudována, s více než 11 000 satelity Starlink na nízké oběžné dráze Země (LEO). Na konci září 2026 jsme vypustili prvních 26 satelitů Starlink V3 – naše nejnovější satelity Starlink, které výrazně zvýší kapacitu pro uživatele a umožní nám výrazně rozšířit konstelaci. Společnost SpaceX plánuje provozovat až 100 000 satelitů Starlink a až 1 milion satelitů Starmind AI, aby uspokojila rostoucí poptávku po širokopásmovém připojení a supervýkonném výpočetním výkonu. Toho dosáhneme bezpečně a ve velkém měřítku s využitím špičkových standardů bezpečnosti ve vesmíru, které jsme dosud vyvinuli.',
+    alt: 'Starlink satellites above Earth’s horizon',
+    body: 'SpaceX operates the largest satellite constellation ever built, with more than 11,000 Starlink satellites in low Earth orbit (LEO). In September 2026, we launched the first 26 Starlink V3 satellites. These next-generation satellites will significantly increase capacity for customers and help us expand the constellation. SpaceX plans to operate up to 100,000 Starlink satellites and up to one million Starmind AI satellites to meet growing demand for broadband and high-performance computing. We aim to do so safely and at scale, using the most advanced space-safety standards we have developed.',
   },
   {
     id: 'dish-placement',
-    date: '22. září 2026',
-    category: 'Praktický průvodce',
-    title: 'Kam umístit anténu, aby měla dobrý výhled na oblohu',
-    excerpt: 'Pár věcí, které je dobré promyslet ještě před instalací vybavení.',
+    date: 'September 22, 2026',
+    category: 'How-to guide',
+    title: 'Where to place your dish for a clear view of the sky',
+    excerpt: 'A few things to consider before you install your equipment.',
     image: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=85',
-    alt: 'Dřevěná chata v horské zimní krajině',
-    body: 'Nejdřív si v aplikaci nebo při instalaci ověřte, zda vybrané místo nabízí dostatečně otevřený výhled. Myslete také na bezpečné uchycení, dostupnost napájení a cestu kabelu dovnitř. Umístění na střeše může nabídnout volnější obzor, ale vhodné místo závisí na konkrétní stavbě. Vždy postupujte podle pokynů výrobce a použijte stabilní montáž.',
+    alt: 'Wood cabin in a winter mountain landscape',
+    body: 'First, use the app or installation process to check that your chosen spot has a sufficiently clear view of the sky. Consider secure mounting, access to power and the cable route indoors. A roof installation may provide a clearer view, but the right location depends on your building. Always follow the manufacturer’s instructions and use a stable mount.',
   },
   {
     id: 'travel-internet-tips',
-    date: '5. srpna 2026',
-    category: 'Na cestách',
-    title: 'Internet na cestách: co zvážit před odjezdem',
-    excerpt: 'Pokrytí, napájení a umístění zařízení. Připravte si připojení předem.',
+    date: 'August 5, 2026',
+    category: 'Travel',
+    title: 'Internet on the go: what to consider before you leave',
+    excerpt: 'Coverage, power and where to set up your equipment. Plan ahead to stay connected.',
     image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85',
-    alt: 'Otevřená krajina při západu slunce',
-    body: 'Před cestou si ověřte podmínky služby pro cílovou oblast a způsob použití. Promyslete zdroj napájení, prostor pro bezpečné uložení vybavení i místo, kde bude mít anténa otevřený výhled. Dostupnost a podmínky se mohou lišit podle lokality a zvoleného tarifu, proto si aktuální informace vždy potvrďte u poskytovatele.',
+    alt: 'Open landscape at sunset',
+    body: 'Before you leave, check service availability and usage terms for your destination. Plan how you will power and safely store your equipment, and choose a spot where the dish has a clear view of the sky. Availability and terms vary by location and plan, so confirm the latest details with your provider.',
   },
 ];
 ---
 
 <!doctype html>
-<html lang="cs">
+<html lang="en-CA">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -45,7 +45,7 @@ const articles = [
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="description" content="Průvodci a tipy pro satelitní internet, jeho instalaci a používání doma i na cestách." />
+    <meta name="description" content="Guides and tips for satellite internet, installation and using your connection at home and on the go." />
     <title>Starlink</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -97,19 +97,19 @@ const articles = [
     <div class="blog-cover">
       <img src={blogBackground.src} alt="" aria-hidden="true" />
       <div class="blog-cover-copy">
-        <h1>Novinky Starlink</h1>
-        <p>Přihlaste se k odběru e-mailových novinek Starlink.</p>
+        <h1>Starlink updates</h1>
+        <p>Subscribe to Starlink email updates.</p>
       </div>
     </div>
     <main class="page">
-      <section class="reading" aria-label="Články">
+      <section class="reading" aria-label="Articles">
         {articles.map((article) => (
           <article class="story" id={article.id}>
             <div class="story-copy">
               <h2>{article.title}</h2>
               <time class="story-date">{article.date}</time>
               <p>{article.body}</p>
-              <a class="read-link" href={`/blog/${article.id}`}>Přečíst více</a>
+              <a class="read-link" href={`/blog/${article.id}`}>Read more</a>
             </div>
             <img class="story-image" src={article.image} alt={article.alt} loading="lazy" />
           </article>

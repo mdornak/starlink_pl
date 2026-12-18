@@ -1,11 +1,11 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
 import accessoriesImage from '../../prislusenstvi.webp';
-import { personalDevices, businessDevices, moreDevices, v5Accessories, miniAccessories, miniXAccessories, standard4Accessories, standard4XAccessories, performance3Accessories, enterpriseAccessories, standardRoundAccessories, actuatedAccessories, performance1Accessories, performance2Accessories, getAccessorySlug } from '../data/accessories';
+import { personalDevices, businessDevices, moreDevices, v5Accessories, miniAccessories, miniXAccessories, standard4Accessories, standard4XAccessories, performance3Accessories, enterpriseAccessories, standardRoundAccessories, actuatedAccessories, performance1Accessories, performance2Accessories, getAccessorySlug, getAccessoryDisplayName, formatAccessoryPrice } from '../data/accessories';
 const affiliateUrl = 'https://www.starlink.com/';
 ---
 <!doctype html>
-<html lang="cs">
+<html lang="en-CA">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -13,7 +13,7 @@ const affiliateUrl = 'https://www.starlink.com/';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="description" content="Příslušenství ke Starlinku pro instalaci a používání připojení doma i na cestách." />
+    <meta name="description" content="Starlink accessories for setting up and using your internet at home and on the go." />
     <title>Starlink</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -76,21 +76,21 @@ const affiliateUrl = 'https://www.starlink.com/';
   <body>
     <SiteHeader />
     <main>
-      <h1>Obchod</h1>
-      <section class="order-banner" aria-label="Objednat Starlink">
+      <h1>Shop</h1>
+      <section class="order-banner" aria-label="Order Starlink">
         <img class="order-banner-image" src={accessoriesImage.src} alt="" aria-hidden="true" />
         <a href={affiliateUrl} rel="sponsored">
-          <strong>Objednat Starlink</strong>
-          <span>Vysokorychlostní internet pro domácnost i na cesty.</span>
+          <strong>Order Starlink</strong>
+          <span>High-speed internet for home and travel.</span>
         </a>
       </section>
       <section class="accessory-section" aria-labelledby="accessory-title">
-        <h2 id="accessory-title">Příslušenství</h2>
-        <p>Vyberte svůj Starlink a zobrazte kompatibilní příslušenství.</p>
+        <h2 id="accessory-title">Accessories</h2>
+        <p>Select your Starlink to see compatible accessories.</p>
       </section>
-      <section class="device-groups" aria-label="Výběr zařízení Starlink">
+      <section class="device-groups" aria-label="Select a Starlink device">
         <div class="device-group" aria-labelledby="personal-devices-title">
-          <h3 id="personal-devices-title">Osobní</h3>
+          <h3 id="personal-devices-title">Personal</h3>
           <div class="device-grid">
             {personalDevices.map((device) => (
               <button class:list={['device-button', { 'is-selected': device.selected }]} type="button" aria-pressed={device.selected ? 'true' : 'false'}>
@@ -112,8 +112,8 @@ const affiliateUrl = 'https://www.starlink.com/';
           </div>
         </div>
         <details class="more-options">
-          <summary><span>Další možnosti</span><i class="more-chevron" aria-hidden="true"></i></summary>
-          <div class="device-grid" role="group" aria-label="Další zařízení Starlink">
+          <summary><span>More options</span><i class="more-chevron" aria-hidden="true"></i></summary>
+          <div class="device-grid" role="group" aria-label="More Starlink devices">
             {moreDevices.map((device) => (
               <button class="device-button" type="button" aria-pressed="false">
                 <img src={device.image.src} alt="" aria-hidden="true" />
@@ -124,92 +124,92 @@ const affiliateUrl = 'https://www.starlink.com/';
         </details>
       </section>
       <section class="compatible-section" aria-labelledby="compatible-title" hidden={!personalDevices[0].selected}>
-        <h2 id="compatible-title">Kompatibilní s <strong id="compatible-device">Starlink V5</strong></h2>
+        <h2 id="compatible-title">Compatible with <strong id="compatible-device">Starlink V5</strong></h2>
         <div class="accessory-products" data-accessories-for="Starlink V5">
           {v5Accessories.map((product) => (
             <a class="accessory-product" href={`/accessories/${getAccessorySlug(product.name)}`}>
-              <img src={product.image.src} alt={product.name} loading="lazy" />
-              <div class="accessory-product-copy"><div class="accessory-product-name">{product.name}</div><div class="accessory-product-price">{product.price}</div></div>
+              <img src={product.image.src} alt={getAccessoryDisplayName(product.name)} loading="lazy" />
+              <div class="accessory-product-copy"><div class="accessory-product-name">{getAccessoryDisplayName(product.name)}</div><div class="accessory-product-price">{formatAccessoryPrice(product.price)}</div></div>
             </a>
           ))}
         </div>
         <div class="accessory-products" data-accessories-for="Mini" hidden>
           {miniAccessories.map((product) => (
             <a class="accessory-product" href={`/accessories/${getAccessorySlug(product.name)}`}>
-              <img src={product.image.src} alt={product.name} loading="lazy" />
-              <div class="accessory-product-copy"><div class="accessory-product-name">{product.name}</div><div class="accessory-product-price">{product.price}</div></div>
+              <img src={product.image.src} alt={getAccessoryDisplayName(product.name)} loading="lazy" />
+              <div class="accessory-product-copy"><div class="accessory-product-name">{getAccessoryDisplayName(product.name)}</div><div class="accessory-product-price">{formatAccessoryPrice(product.price)}</div></div>
             </a>
           ))}
         </div>
         <div class="accessory-products" data-accessories-for="Mini X" hidden>
           {miniXAccessories.map((product) => (
             <a class="accessory-product" href={`/accessories/${getAccessorySlug(product.name)}`}>
-              <img src={product.image.src} alt={product.name} loading="lazy" />
-              <div class="accessory-product-copy"><div class="accessory-product-name">{product.name}</div><div class="accessory-product-price">{product.price}</div></div>
+              <img src={product.image.src} alt={getAccessoryDisplayName(product.name)} loading="lazy" />
+              <div class="accessory-product-copy"><div class="accessory-product-name">{getAccessoryDisplayName(product.name)}</div><div class="accessory-product-price">{formatAccessoryPrice(product.price)}</div></div>
             </a>
           ))}
         </div>
         <div class="accessory-products" data-accessories-for="Standard 4" hidden>
           {standard4Accessories.map((product) => (
             <a class="accessory-product" href={`/accessories/${getAccessorySlug(product.name)}`}>
-              <img src={product.image.src} alt={product.name} loading="lazy" />
-              <div class="accessory-product-copy"><div class="accessory-product-name">{product.name}</div><div class="accessory-product-price">{product.price}</div></div>
+              <img src={product.image.src} alt={getAccessoryDisplayName(product.name)} loading="lazy" />
+              <div class="accessory-product-copy"><div class="accessory-product-name">{getAccessoryDisplayName(product.name)}</div><div class="accessory-product-price">{formatAccessoryPrice(product.price)}</div></div>
             </a>
           ))}
         </div>
         <div class="accessory-products" data-accessories-for="Standard 4 X" hidden>
           {standard4XAccessories.map((product) => (
             <a class="accessory-product" href={`/accessories/${getAccessorySlug(product.name)}`}>
-              <img src={product.image.src} alt={product.name} loading="lazy" />
-              <div class="accessory-product-copy"><div class="accessory-product-name">{product.name}</div><div class="accessory-product-price">{product.price}</div></div>
+              <img src={product.image.src} alt={getAccessoryDisplayName(product.name)} loading="lazy" />
+              <div class="accessory-product-copy"><div class="accessory-product-name">{getAccessoryDisplayName(product.name)}</div><div class="accessory-product-price">{formatAccessoryPrice(product.price)}</div></div>
             </a>
           ))}
         </div>
-        <div class="accessory-products" data-accessories-for="Performance (3. gen.)" hidden>
+        <div class="accessory-products" data-accessories-for="Performance (3rd Gen)" hidden>
           {performance3Accessories.map((product) => (
             <a class="accessory-product" href={`/accessories/${getAccessorySlug(product.name)}`}>
-              <img src={product.image.src} alt={product.name} loading="lazy" />
-              <div class="accessory-product-copy"><div class="accessory-product-name">{product.name}</div><div class="accessory-product-price">{product.price}</div></div>
+              <img src={product.image.src} alt={getAccessoryDisplayName(product.name)} loading="lazy" />
+              <div class="accessory-product-copy"><div class="accessory-product-name">{getAccessoryDisplayName(product.name)}</div><div class="accessory-product-price">{formatAccessoryPrice(product.price)}</div></div>
             </a>
           ))}
         </div>
         <div class="accessory-products" data-accessories-for="Enterprise" hidden>
           {enterpriseAccessories.map((product) => (
             <a class="accessory-product" href={`/accessories/${getAccessorySlug(product.name)}`}>
-              <img src={product.image.src} alt={product.name} loading="lazy" />
-              <div class="accessory-product-copy"><div class="accessory-product-name">{product.name}</div><div class="accessory-product-price">{product.price}</div></div>
+              <img src={product.image.src} alt={getAccessoryDisplayName(product.name)} loading="lazy" />
+              <div class="accessory-product-copy"><div class="accessory-product-name">{getAccessoryDisplayName(product.name)}</div><div class="accessory-product-price">{formatAccessoryPrice(product.price)}</div></div>
             </a>
           ))}
         </div>
-        <div class="accessory-products" data-accessories-for="Standard kruhový" hidden>
+        <div class="accessory-products" data-accessories-for="Round Standard" hidden>
           {standardRoundAccessories.map((product) => (
             <a class="accessory-product" href={`/accessories/${getAccessorySlug(product.name)}`}>
-              <img src={product.image.src} alt={product.name} loading="lazy" />
-              <div class="accessory-product-copy"><div class="accessory-product-name">{product.name}</div><div class="accessory-product-price">{product.price}</div></div>
+              <img src={product.image.src} alt={getAccessoryDisplayName(product.name)} loading="lazy" />
+              <div class="accessory-product-copy"><div class="accessory-product-name">{getAccessoryDisplayName(product.name)}</div><div class="accessory-product-price">{formatAccessoryPrice(product.price)}</div></div>
             </a>
           ))}
         </div>
-        <div class="accessory-products" data-accessories-for="Standard s pohonem" hidden>
+        <div class="accessory-products" data-accessories-for="Actuated Standard" hidden>
           {actuatedAccessories.map((product) => (
             <a class="accessory-product" href={`/accessories/${getAccessorySlug(product.name)}`}>
-              <img src={product.image.src} alt={product.name} loading="lazy" />
-              <div class="accessory-product-copy"><div class="accessory-product-name">{product.name}</div><div class="accessory-product-price">{product.price}</div></div>
+              <img src={product.image.src} alt={getAccessoryDisplayName(product.name)} loading="lazy" />
+              <div class="accessory-product-copy"><div class="accessory-product-name">{getAccessoryDisplayName(product.name)}</div><div class="accessory-product-price">{formatAccessoryPrice(product.price)}</div></div>
             </a>
           ))}
         </div>
-        <div class="accessory-products" data-accessories-for="Performance (1. gen.)" hidden>
+        <div class="accessory-products" data-accessories-for="Performance (1st Gen)" hidden>
           {performance1Accessories.map((product) => (
             <a class="accessory-product" href={`/accessories/${getAccessorySlug(product.name)}`}>
-              <img src={product.image.src} alt={product.name} loading="lazy" />
-              <div class="accessory-product-copy"><div class="accessory-product-name">{product.name}</div><div class="accessory-product-price">{product.price}</div></div>
+              <img src={product.image.src} alt={getAccessoryDisplayName(product.name)} loading="lazy" />
+              <div class="accessory-product-copy"><div class="accessory-product-name">{getAccessoryDisplayName(product.name)}</div><div class="accessory-product-price">{formatAccessoryPrice(product.price)}</div></div>
             </a>
           ))}
         </div>
-        <div class="accessory-products" data-accessories-for="Performance (2. gen.)" hidden>
+        <div class="accessory-products" data-accessories-for="Performance (2nd Gen)" hidden>
           {performance2Accessories.map((product) => (
             <a class="accessory-product" href={`/accessories/${getAccessorySlug(product.name)}`}>
-              <img src={product.image.src} alt={product.name} loading="lazy" />
-              <div class="accessory-product-copy"><div class="accessory-product-name">{product.name}</div><div class="accessory-product-price">{product.price}</div></div>
+              <img src={product.image.src} alt={getAccessoryDisplayName(product.name)} loading="lazy" />
+              <div class="accessory-product-copy"><div class="accessory-product-name">{getAccessoryDisplayName(product.name)}</div><div class="accessory-product-price">{formatAccessoryPrice(product.price)}</div></div>
             </a>
           ))}
         </div>

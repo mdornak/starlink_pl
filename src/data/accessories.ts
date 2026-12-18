@@ -113,14 +113,14 @@ export const personalDevices = [
   { name: 'Standard 4 X', image: standard4Image },
 ];
 export const businessDevices = [
-  { name: 'Performance (3. gen.)', image: standard4XImage },
+  { name: 'Performance (3rd Gen)', image: standard4XImage },
   { name: 'Enterprise', image: standard4Image },
 ];
 export const moreDevices = [
-  { name: 'Standard kruhový', image: roundImage },
-  { name: 'Standard s pohonem', image: motorImage },
-  { name: 'Performance (1. gen.)', image: performanceFirstImage },
-  { name: 'Performance (2. gen.)', image: standard4XImage },
+  { name: 'Round Standard', image: roundImage },
+  { name: 'Actuated Standard', image: motorImage },
+  { name: 'Performance (1st Gen)', image: performanceFirstImage },
+  { name: 'Performance (2nd Gen)', image: standard4XImage },
 ];
 export const v5Accessories = [
   { name: 'Router 3 | Starlink V4 nebo V5, Mini', price: '3 600,00 Kč', image: routerGen3Image },
@@ -291,6 +291,72 @@ const englishAccessorySlugs: Record<string, string> = {
   'usb-c-kabel-5-m-pro-starlink-mini': 'usb-c-cable-starlink-mini-5m',
   'vodotesny-drzak-pod-sindele-standard-s-pohonem-performance-1-generace': 'waterproof-shingle-mount-actuated-standard-performance-1st-gen',
   'zakladna-ramu-x-standard-4-nebo-4-x-enterprise': 'x-frame-base-standard-4-or-4-x-enterprise',
+};
+
+const englishAccessoryNames: Record<string, string> = {
+  'Adaptér do auta | Mini': 'Car Adapter | Mini',
+  'Adaptér na trubky – šedý | Performance (2. generace)': 'Pipe Adapter – Grey | Performance (2nd Gen)',
+  'Adaptér na trubky | Performance (3. generace)': 'Pipe Adapter | Performance (3rd Gen)',
+  'Adaptér na trubky | Standard 4 nebo 4 X': 'Pipe Adapter | Standard 4 or 4 X',
+  'Adaptér pro změnu držáku Standard s pohonem na Standard 4 nebo 4 X': 'Actuated Standard Mount Adapter for Standard 4 or 4 X',
+  'Cestovní sada | Mini': 'Travel Kit | Mini',
+  'DC-DC Power Supply | Standard 4 X': 'DC-DC Power Supply | Standard 4 X',
+  'Dlouhý držák na stěnu | Performance (1. generace), Standard s pohonem': 'Long Wall Mount | Performance (1st Gen), Actuated Standard',
+  'Držák na stěnu | Mini': 'Wall Mount | Mini',
+  'Držák na stěnu | Performance (3. generace)': 'Wall Mount | Performance (3rd Gen)',
+  'Držák na stěnu | Standard 4 nebo 4 X': 'Wall Mount | Standard 4 or 4 X',
+  'Držák na střechu | Standard 4 nebo 4 X': 'Roof Mount | Standard 4 or 4 X',
+  'Držák na střešní nosič | Mini': 'Roof Rack Mount | Mini',
+  'Držák na střešní nosič | Standard 4 nebo 4 X': 'Roof Rack Mount | Standard 4 or 4 X',
+  'Držák pro mobilitu | Mini': 'Mobility Mount | Mini',
+  'Držák pro mobilitu | Standard 4 nebo 4 X': 'Mobility Mount | Standard 4 or 4 X',
+  'Držák routeru 3': 'Router 3 Mount',
+  Enterprise: 'Enterprise',
+  'Ethernetový adaptér | Performance (1. a 2. generace), Standard s pohonem': 'Ethernet Adapter | Performance (1st and 2nd Gen), Actuated Standard',
+  'Ethernetový kabel Starlink Mini 15 m': 'Starlink Mini Ethernet Cable 15 m',
+  'Ethernetový kabel Starlink Performance (3. generace) 5 m': 'Starlink Performance Ethernet Cable (3rd Gen) 5 m',
+  'Kabel Starlink 15 m': 'Starlink Cable 15 m',
+  'Kabel Starlink 45 m': 'Starlink Cable 45 m',
+  'Kabel Starlink Performance (3. generace) 25 m': 'Starlink Performance Cable (3rd Gen) 25 m',
+  'Kabel Starlink Performance (3. generace) 50 m': 'Starlink Performance Cable (3rd Gen) 50 m',
+  'Kabel Starlink Performance (3. generace) 5 m': 'Starlink Performance Cable (3rd Gen) 5 m',
+  'Klínový držák | Performance (3. generace)': 'Wedge Mount | Performance (3rd Gen)',
+  'Klínový držák – šedý | Performance (2. generace)': 'Wedge Mount – Grey | Performance (2nd Gen)',
+  'Krátký držák na stěnu | Performance (1. generace), Standard s pohonem': 'Short Wall Mount | Performance (1st Gen), Actuated Standard',
+  Mini: 'Mini',
+  'Mini X': 'Mini X',
+  'Napájecí kabel Starlink Mini pro stejnosměrný proud 15 m': 'Starlink Mini DC Power Cable 15 m',
+  'Napájecí kabel Starlink pro stejnosměrný proud 30 m': 'Starlink DC Power Cable 30 m',
+  'Otočný držák | Mini': 'Pivot Mount | Mini',
+  'Otočný držák | Performance (1. generace), Standard s pohonem': 'Pivot Mount | Performance (1st Gen), Actuated Standard',
+  'Otočný držák | Standard 4 a 4 X, Starlink Enterprise': 'Pivot Mount | Standard 4 and 4 X, Starlink Enterprise',
+  'Performance (1. gen.)': 'Performance (1st Gen)',
+  'Performance (2. gen.)': 'Performance (2nd Gen)',
+  'Performance (3. gen.)': 'Performance (3rd Gen)',
+  'Plochý držák | Performance (3. generace)': 'Flat Mount | Performance (3rd Gen)',
+  'Pokročilý napájecí zdroj | Performance (3. generace), Standard 4, Standard 4 X': 'Advanced Power Supply | Performance (3rd Gen), Standard 4, Standard 4 X',
+  'Power Supply Mount | Standard 4 X': 'Power Supply Mount | Standard 4 X',
+  'Router 3 (bez zdroje) | Performance (3. generace)': 'Router 3 (Power Supply Not Included) | Performance (3rd Gen)',
+  'Router 3 Mount | Standard 4 X': 'Router 3 Mount | Standard 4 X',
+  'Router 3 | Starlink V4 nebo V5, Mini': 'Router 3 | Starlink V4 or V5, Mini',
+  'Router Mini': 'Router Mini',
+  'Sada pro vedení kabelu': 'Cable Routing Kit',
+  'Sada pro vedení v cihlách': 'Masonry Routing Kit',
+  'Standard 4': 'Standard 4',
+  'Standard 4 X': 'Standard 4 X',
+  'Standard kruhový': 'Round Standard',
+  'Standard s pohonem': 'Actuated Standard',
+  'Starlink V5': 'Starlink V5',
+  'USB-C kabel 5 m pro Starlink Mini': 'USB-C Cable 5 m for Starlink Mini',
+  'Vodotěsný držák pod šindele | Standard s pohonem, Performance (1. generace)': 'Waterproof Shingle Mount | Actuated Standard, Performance (1st Gen)',
+  'Základna rámu X | Standard 4 nebo 4 X, Enterprise': 'X-Frame Base | Standard 4 or 4 X, Enterprise',
+};
+
+export const getAccessoryDisplayName = (name: string) => englishAccessoryNames[name] ?? name;
+
+export const formatAccessoryPrice = (price: string) => {
+  const amount = Number(price.replace(/\./g, '').replace(',', '.').replace(/[^\d.]/g, ''));
+  return new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CZK' }).format(amount);
 };
 
 export const allAccessories = (() => {

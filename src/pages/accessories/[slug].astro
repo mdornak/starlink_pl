@@ -1,6 +1,6 @@
 ---
 import SiteHeader from '../../components/SiteHeader.astro';
-import { allAccessories } from '../../data/accessories';
+import { allAccessories, getAccessoryDisplayName, formatAccessoryPrice } from '../../data/accessories';
 
 const affiliateUrl = 'https://www.starlink.com/';
 
@@ -52,91 +52,12 @@ const isMiniEthernetCable15m = product.name === 'Ethernetový kabel Starlink Min
 const isRouter3Mount = product.name === 'Držák routeru 3';
 const isStarlinkCable15m = product.name === 'Kabel Starlink 15 m';
 const isMiniTravelKit = product.name === 'Cestovní sada | Mini';
-const description = isRouter3
-  ? 'Router 3 nabízí Wi-Fi 6, tři pásma, rychlé připojení pro více zařízení a pokrytí přibližně 185 m². Podrobnosti o kompatibilitě, portech a rozměrech.'
-  : isRouterMini
-    ? 'Starlink Router Mini je kompaktní dvoupásmový Wi-Fi 6 router pro rozšíření rychlosti a dosahu sítě. Pokrytí až 204 m². Podrobnosti o kompatibilitě a parametrech.'
-  : isCable45
-    ? 'Náhradní 45m kabel Starlink pro sadu Standard 4 a Standard 4 X. Obsahuje údaje o kompatibilitě a rozměrech balení.'
-  : isMiniCarAdapter
-    ? 'Adaptér do auta napájí Starlink Mini přes USB-C z automobilové zásuvky 12–24 V. Je určen výhradně pro Starlink Mini.'
-  : isMiniWallMount
-    ? 'Nástěnný držák Starlink Mini pro instalaci na venkovní stěnu u štítu nebo okapové hrany. Vhodný pro přesah do 4 palců.'
-  : isMiniPivotMount
-    ? 'Otočný držák Starlink Mini pro instalaci na šikmé střechy. Otočný mechanismus umožňuje přesné nastavení úhlu a směru.'
-  : isMasonryKit
-    ? 'Sada pro vedení kabelu skrz zdivo, beton nebo štukové stěny. Obsahuje vrtáky, nástroj pro vedení kabelu a montážní příslušenství.'
-  : isCableRoutingKit
-    ? 'Sada pro vedení kabelu skrz většinu běžných stěn. Není určena pro zdivo, beton ani tvrdou štukovou omítku.'
-  : isMiniUsbCable5m
-    ? 'Pětimetrový USB-C kabel napájí Starlink Mini z kompatibilního 100W zdroje a nahrazuje 15m napájecí kabel ze sady Mini.'
-  : isMiniRoofRackMount
-    ? 'Držák Starlink Mini pro střešní nosiče vozidel o tloušťce 12–48 mm a šířce do 88 mm. Není určen pro kulaté příčníky.'
-  : isMiniMobilityMount
-    ? 'Odolný mobilní držák Starlink Mini pro trvalou montáž na dřevo, laminát, kov nebo plast. Podporuje montážní úhel 9°.'
-  : isStandard4MobilityMount
-    ? 'Mobilní držák Starlink Standard 4 pro trvalou montáž na dřevo, laminát, kov, plast a drážkované lišty střešních nosičů. Má vodotěsné utěsnění a podporuje montážní úhel 8°.'
-  : isStandard4PivotMount
-    ? 'Otočný držák Starlink Standard 4 je vhodný pro instalaci na šikmé střechy se šindelovou krytinou. Otočný mechanismus umožňuje přesné nastavení úhlu a směru pro optimální výkon.'
-  : isStandard4WallMount
-    ? 'Nástěnný držák Starlink Standard 4 pro venkovní instalaci u štítu nebo okapové hrany. Umožňuje přesah až 4 palce a poskytuje pevné uchycení pro optimální umístění.'
-  : isStandard4RidgelineMount
-    ? 'Zátěžový střešní držák Ridgeline pro Starlink Standard 4 a Standard 4 X se instaluje bez vrtání na hřeben střechy. Je vhodný pro kovové a šindelové střechy se sklonem do 45°.'
-  : isStandard4PipeAdapter
-    ? 'Adaptér Starlink Standard 4 umožňuje montáž na kovové trubky o průměru 31 až 63,5 mm. Trubka není součástí balení; adaptér není určen pro PVC ani plastové trubky.'
-  : isPerformance3EthernetCable5m
-    ? 'Náhradní 5m ethernetový kabel pro sadu Starlink Performance (3. generace). Propojuje pokročilý napájecí zdroj s routerem nebo síťovým přepínačem jiného výrobce.'
-  : isAdvancedPowerSupply
-    ? 'Pokročilý napájecí zdroj Starlink podporuje napájení ze sítě i stejnosměrného zdroje a umožňuje připojení záložní baterie. Je kompatibilní se Starlink Performance 3. generace a Standard 4 / 4 X.'
-  : isStandard4RoofRackMount
-    ? 'Držák pro montáž Starlink Standard 4 a 4 X na střešní nosiče vozidel o tloušťce 15 až 44,5 mm a šířce do 95 mm. Zařízení lze z držáku snadno sejmout.'
-  : isStandard4ActuatedMountAdapter
-    ? 'Adaptér umožňuje připojit Starlink Standard 4 nebo 4 X ke stávajícímu držáku Starlink Standard s pohonem. Sada neobsahuje nástěnný držák.'
-  : isStandard4XFrameBase
-    ? 'Základna rámu X umožňuje instalaci Starlinku na úrovni země nebo rychlé přemístění. Odolná konstrukce zajišťuje pevné uchycení ve venkovních podmínkách.'
-  : isPerformance3Cable25m
-    ? 'Náhradní 25m kabel pro sadu Starlink Performance (3. generace), vhodný při poškození původního kabelu nebo při potřebě delšího vedení.'
-  : isPerformance3Router3
-    ? 'Router 3 bez napájecího zdroje přidává ke Starlink Performance Wi-Fi 6 a třípásmové připojení. Sada obsahuje 5m propojovací kabel, ale není určena pro bezdrátovou síť Mesh.'
-  : isPerformance3Cable50m
-    ? 'Náhradní 50m kabel pro sadu Starlink Performance (3. generace), když potřebujete větší vzdálenost mezi místem instalace a napájecím zdrojem.'
-  : isPerformance3Cable5m
-    ? 'Náhradní 5m kabel pro sadu Starlink Performance (3. generace), vhodný při poškození původního kabelu nebo při potřebě kratšího propojení.'
-  : isPerformance3PipeAdapter
-    ? 'Adaptér umožňuje upevnit Starlink Performance (3. generace) na kovovou trubku o průměru 38 až 60 mm. Není určen pro PVC ani plastové trubky.'
-  : isPerformance3FlatMount
-    ? 'Plochý držák nabízí nenápadnou montáž Starlink Performance (3. generace) na vozidla, lodě i obytné vozy. Odolá větru do 280 km/h a má sklon 2°.'
-  : isPerformance3WallMount
-    ? 'Nástěnný držák Performance (3. generace) je určen pro venkovní montáž u štítu nebo fasády. Umožňuje přesah až 10 cm a nabízí dlouhý dosah pro optimální umístění.'
-  : isPerformance3WedgeMount
-    ? 'Klínový držák Performance (3. generace) je určen pro vozidla, lodě i obytné vozy. Sklon 8° pomáhá odvádět vodu a montážní rozteč umožňuje přejít z držáku předchozí generace.'
-  : isActuatedEthernetAdapter
-    ? 'Ethernetový adaptér připojí zařízení přímo k routeru Starlink pro kabelové připojení rychlostí až 1 Gb/s. Je určen pouze pro vnitřní použití.'
-  : isActuatedShingleMount
-    ? 'Vodotěsný držák pod šindele chrání instalaci Starlinku před vodou a nabízí prostor pro přebytečný kabel. Vyžaduje samostatně zakoupený otočný držák.'
-  : isActuatedLongWallMount
-    ? 'Dlouhý nástěnný držák je určen pro venkovní montáž u štítu a poskytuje větší odstup od přesahu střechy. Instalace vyžaduje vrtání.'
-  : isActuatedPivotMount
-    ? 'Otočný držák je určen pro montáž na šindelové střechy a umožňuje nastavit Starlink co nejvíce do svislé polohy. Instalace vyžaduje vrtání.'
-  : isActuatedShortWallMount
-    ? 'Krátký nástěnný držák je určen pro venkovní montáž u štítu a umožňuje instalaci Starlinku blízko stěny. Montáž vyžaduje vrtání.'
-  : isMiniDcCable30m
-    ? '30m napájecí kabel Starlink Mini nahrazuje 15m kabel ze sady Mini, když potřebujete větší vzdálenost.'
-  : isMiniDcCable15m
-    ? '15m napájecí kabel Starlink Mini slouží jako náhrada poškozeného kabelu nebo jako další kabel pro instalaci.'
-  : isMiniEthernetCable15m
-    ? '15m ethernetový kabel Mini propojuje Starlink Mini nebo Performance s routerem či jiným zařízením a utěsňuje konektor proti vodě.'
-  : isRouter3Mount
-    ? 'Držák Routeru 3 umožňuje montáž na stěnu či jiný povrch a bezpečně zajišťuje router i připojené kabely.'
-  : isStarlinkCable15m
-    ? '15m kabel Starlink slouží jako náhrada standardního kabelu nebo jako další kabel pro instalaci mimo původní umístění.'
-  : isMiniTravelKit
-    ? 'Cestovní sada Mini chrání Starlink Mini při přepravě. Obsahuje pouzdro proti nárazům, obal na přenášení a kapsu na příslušenství.'
-  : `${product.name}: informace o kompatibilitě a použití příslušenství Starlink.`;
+const displayName = getAccessoryDisplayName(product.name);
+const description = `${displayName}: Starlink accessory details, compatibility, installation guidance and product specifications.`;
 const productSchema = {
   '@context': 'https://schema.org',
   '@type': 'Product',
-  name: product.name,
+  name: displayName,
   image: new URL(product.image.src, Astro.site ?? Astro.url).href,
   description,
   offers: {
@@ -147,330 +68,330 @@ const productSchema = {
   },
 };
 
-const router3Description = `<p><em>*Cena zahrnuje dopravu a manipulaci.</em></p>
-  <p>Router 3 nabízí naše nejlepší připojení Wi-Fi. Využívá technologii Wi-Fi 6 a tři samostatná pásma pro přenos dat. Zvládá vysoké rychlosti i připojení více zařízení a zajišťuje plynulé streamování, hraní her i prohlížení internetu v celé domácnosti. Každý router pokryje přibližně 185 m²**, takže si můžete užívat rychlé a spolehlivé připojení.</p>
-  <p><strong>Kompatibilita se sítí Mesh:</strong> Router Gen 2, Router 3, Router Mini a sada Mini. Router není kompatibilní se systémy Mesh jiných výrobců. Router 3 nemůže nahradit Router Gen 2 jako hlavní router přímo připojený ke Starlinku. Při výměně opakovače nebo uzlu Mesh Gen 2 za Router 3 je potřeba ethernetový adaptér a režim bypass.</p>
-  <p><strong>Důležité poznámky:</strong></p>
-  <ul><li>Pro nejlepší výkon připojte router kabelem.</li><li>Při připojení k sadě Starlink Mini použijte standardní kabel Starlink. Kabelové připojení k routeru Gen 2 vyžaduje ethernetový adaptér Starlink.</li></ul>
-  <p><strong>Ethernetové porty:</strong> Dva uzamykatelné ethernetové porty LAN s odnímatelným krytem</p>
-  <p><strong>Rozměry produktu:</strong> 2,4 × 11,8 × 4,7 palce / 55 × 300 × 120 mm</p>
-  <p><strong>Rozměry balení:</strong> 14,25 × 6 × 4 palce / 361 × 154 × 101 mm</p>
-  <p><strong>Hmotnost balení:</strong> 6 lb / 2,7 kg</p>
-  <p><em>**Údaj vychází z průzkumů mezi zákazníky. Konstrukce a dispozice domu i umístění routeru mohou dosah zvětšit nebo zmenšit. Domy s kamennými či betonovými zdmi nebo členitou dispozicí mohou pro úplné pokrytí vyžadovat další routery.</em></p>`;
+const router3Description = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>Router 3 delivers our best Wi-Fi experience. With Wi-Fi 6 and three separate bands, it supports fast speeds and more connected devices for smooth streaming, gaming and browsing throughout your home. Each router covers about 185 m²**, so you can enjoy a fast, reliable connection.</p>
+  <p><strong>Mesh compatibility:</strong> Router Gen 2, Router 3, Router Mini and the Mini kit. This router is not compatible with third-party mesh systems. Router 3 cannot replace Router Gen 2 as the primary router connected directly to Starlink. Replacing a Gen 2 mesh node with Router 3 requires a Starlink Ethernet Adapter and bypass mode.</p>
+  <p><strong>Important notes:</strong></p>
+  <ul><li>For best performance, connect the router by cable.</li><li>When connecting to a Starlink Mini kit, use a standard Starlink cable. A wired connection to Router Gen 2 requires a Starlink Ethernet Adapter.</li></ul>
+  <p><strong>Ethernet ports:</strong> Two locking Ethernet LAN ports with removable covers</p>
+  <p><strong>Product dimensions:</strong> 2.4 × 11.8 × 4.7 in / 55 × 300 × 120 mm</p>
+  <p><strong>Package dimensions:</strong> 14.25 × 6 × 4 in / 361 × 154 × 101 mm</p>
+  <p><strong>Package weight:</strong> 6 lb / 2.7 kg</p>
+  <p><em>**Based on customer surveys. Home construction, layout and router placement can increase or reduce coverage. Homes with stone or concrete walls, or a complex layout, may need additional routers for full coverage.</em></p>`;
 
-const routerMiniDescription = `<p><em>*Cena zahrnuje dopravu a manipulaci.</em></p>
-  <p>Starlink Router Mini je cenově dostupný a kompaktní dvoupásmový router Wi-Fi 6, který pomáhá zvýšit rychlost a dosah Wi-Fi a pokrýt místa se slabým signálem. Díky malým rozměrům se hodí jako uzel Mesh a pomáhá zajistit plynulé připojení v celé domácnosti. Každý router pokryje přibližně 204 m²**, takže si můžete užívat rychlé a spolehlivé připojení.</p>
-  <p><strong>Kompatibilita se sítí Mesh:</strong> Router Gen 2, Router 3, Router Mini a sada Starlink Mini. Router není kompatibilní se systémy Mesh jiných výrobců.</p>
-  <p><strong>Důležité poznámky:</strong></p>
-  <ul><li>Pro nejlepší výkon připojte router kabelem.</li><li>Při připojení k sadě Starlink Mini použijte 15m ethernetový kabel Mini Starlink. Při připojení k jinému routeru Starlink použijte kabel RJ45 Cat5e nebo vyšší kategorie. Kabelové připojení k routeru Gen 2 vyžaduje ethernetový adaptér Starlink.</li></ul>
-  <p><strong>Ethernetové porty:</strong> Jeden uzamykatelný port LAN a jeden uzamykatelný port WAN</p>
-  <p><strong>Rozměry produktu:</strong> 5,4 × 3,3 × 1 palce / 138 × 83,6 × 27 mm (bez stojanu)</p>
-  <p><strong>Rozměry balení:</strong> 8,13 × 6,56 × 2,22 palce / 206,5 × 166,5 × 56,5 mm</p>
-  <p><strong>Hmotnost balení:</strong> 0,97 lb / 0,44 kg</p>
-  <p><em>**Údaj vychází z průzkumů mezi zákazníky. Konstrukce a dispozice domu i umístění routeru mohou dosah zvětšit nebo zmenšit. Domy s kamennými či betonovými zdmi nebo členitou dispozicí mohou pro úplné pokrytí vyžadovat další routery.</em></p>`;
+const routerMiniDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>Starlink Router Mini is an affordable, compact dual-band Wi-Fi 6 router that can improve Wi-Fi speed and range and help cover areas with a weak signal. Its small size makes it a great mesh node for smooth connectivity throughout your home. Each router covers about 204 m²**.</p>
+  <p><strong>Mesh compatibility:</strong> Router Gen 2, Router 3, Router Mini and the Starlink Mini kit. This router is not compatible with third-party mesh systems.</p>
+  <p><strong>Important notes:</strong></p>
+  <ul><li>For best performance, connect the router by cable.</li><li>When connecting to a Starlink Mini kit, use a 15 m Starlink Mini Ethernet Cable. For another Starlink router, use an RJ45 Cat5e or higher cable. A wired connection to Router Gen 2 requires a Starlink Ethernet Adapter.</li></ul>
+  <p><strong>Ethernet ports:</strong> One locking LAN port and one locking WAN port</p>
+  <p><strong>Product dimensions:</strong> 5.4 × 3.3 × 1 in / 138 × 83.6 × 27 mm (without stand)</p>
+  <p><strong>Package dimensions:</strong> 8.13 × 6.56 × 2.22 in / 206.5 × 166.5 × 56.5 mm</p>
+  <p><strong>Package weight:</strong> 0.97 lb / 0.44 kg</p>
+  <p><em>**Based on customer surveys. Home construction, layout and router placement can increase or reduce coverage. Homes with stone or concrete walls, or a complex layout, may need additional routers for full coverage.</em></p>`;
 
-const cable45Description = `<p><em>*Cena zahrnuje dopravu a manipulaci.</em></p>
-  <p>45m kabel Starlink je určen jako náhrada standardního 15m kabelu ze sady Starlink, pokud je potřeba větší vzdálenost mezi místem instalace a routerem.</p>
-  <p><strong>Kompatibilita:</strong> Standard 4 a Standard 4 X</p>
-  <p><strong>Rozměry balení:</strong> 89 × 311 × 324 mm (3,5 × 12,3 × 12,76 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 2,9 kg (6,39 lb)</p>`;
+const cable45Description = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>The 45 m Starlink cable replaces the standard 15 m cable included with a Starlink kit when you need more distance between your installation point and router.</p>
+  <p><strong>Compatibility:</strong> Standard 4 and Standard 4 X</p>
+  <p><strong>Package dimensions:</strong> 89 × 311 × 324 mm (3.5 × 12.3 × 12.76 in)</p>
+  <p><strong>Package weight:</strong> 2.9 kg (6.39 lb)</p>`;
 
-const miniCarAdapterDescription = `<p>Adaptér do auta Starlink Mini umožňuje napájet Starlink Mini na cestách přes USB-C. Nahrazuje 15m napájecí kabel Mini a napájecí zdroj dodávaný v sadě Starlink Mini. Připojuje se do standardní automobilové 12–24V zásuvky, známé také jako zásuvka zapalovače.</p>
-  <p><strong>Kompatibilita:</strong> Adaptér do auta a dodaný USB-C kabel používejte pouze se Starlink Mini. Kabel napájí Starlink Mini a není určen k nabíjení telefonů ani jiných zařízení USB-C.</p>
-  <p><strong>Odolnost proti vodě:</strong> Konektor kabelu na straně Starlink Mini vytváří spojení s krytím IP67. Adaptér do auta ani konektor USB-C nevystavujte venkovnímu prostředí.</p>
-  <p><strong>Požadavky na napájení:</strong> Zdroj 12–24 V.</p>
-  <p><strong>Obsah balení:</strong> Adaptér do auta Mini a kabel Mini USB-C</p>
-  <p><strong>Rozměry produktu:</strong> 80,4 × 42,2 mm</p>
-  <p><strong>Rozměry balení:</strong> 208,5 × 153,75 × 67,5 mm (8,21 × 6,1 × 2,67 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 0,43 kg (0,95 lb)</p>`;
+const miniCarAdapterDescription = `<p>The Starlink Mini Car Adapter powers Starlink Mini on the go through USB-C. It replaces the Mini 15 m power cable and power supply included with the Starlink Mini kit, and plugs into a standard 12–24 V vehicle outlet.</p>
+  <p><strong>Compatibility:</strong> Use the car adapter and included USB-C cable only with Starlink Mini. The cable powers Starlink Mini; it is not intended to charge phones or other USB-C devices.</p>
+  <p><strong>Water resistance:</strong> The cable connector at the Starlink Mini end forms an IP67-rated connection. Keep the car adapter and USB-C connector indoors.</p>
+  <p><strong>Power requirements:</strong> 12–24 V source.</p>
+  <p><strong>What’s included:</strong> Mini Car Adapter and Mini USB-C Cable</p>
+  <p><strong>Product dimensions:</strong> 80.4 × 42.2 mm</p>
+  <p><strong>Package dimensions:</strong> 208.5 × 153.75 × 67.5 mm (8.21 × 6.1 × 2.67 in)</p>
+  <p><strong>Package weight:</strong> 0.43 kg (0.95 lb)</p>`;
 
-const miniWallMountDescription = `<p><em>*Cena zahrnuje dopravu a manipulaci.</em></p>
-  <p>Nástěnný držák Mini je určen k montáži na venkovní stěnu v blízkosti vrcholu štítu nebo pod okapovou hranou. Umožňuje přesah maximálně 4 palce a poskytuje pevnou a vysunutou oporu, díky které lze Starlink umístit pro co nejlepší připojení a výkon.</p>
-  <p>Držák je vyroben z odolných materiálů odolávajících povětrnostním vlivům a vytváří pevný a trvanlivý základ pro Starlink. Jeho prodloužená konstrukce nabízí větší volnost při umístění a usnadňuje nasměrování a nastavení pro co nejlepší příjem signálu.</p>
-  <p>Držák se snadno montuje i nastavuje. Balení obsahuje potřebný montážní materiál a návod.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Mini, maximální přesah 4 palce</p>
-  <p><strong>Potřebné nářadí:</strong> Vrtačka, vrták 6 mm (1/4 palce), šestihranný nástrčný klíč 9/16 palce, značkovač a vodováha</p>
-  <p><strong>Rozměry balení:</strong> 270 × 360 × 95 mm (10,6 × 14,2 × 3,7 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 1,5 kg (3,3 lb)</p>`;
+const miniWallMountDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>The Mini Wall Mount is designed for exterior installation near the top of a gable or below the eaves. It supports an overhang of up to 4 in and provides a stable extension to help position Starlink for the best connection and performance.</p>
+  <p>Built with weather-resistant materials, the mount provides a durable base for Starlink. Its extended design gives you more flexibility when positioning and aiming the dish.</p>
+  <p>Installation and adjustment are straightforward. Mounting hardware and instructions are included.</p>
+  <p><strong>Compatibility:</strong> Starlink Mini; maximum 4 in overhang</p>
+  <p><strong>Tools required:</strong> Drill, 6 mm (1/4 in) drill bit, 9/16 in hex socket, marker and level</p>
+  <p><strong>Package dimensions:</strong> 270 × 360 × 95 mm (10.6 × 14.2 × 3.7 in)</p>
+  <p><strong>Package weight:</strong> 1.5 kg (3.3 lb)</p>`;
 
-const miniPivotMountDescription = `<p><em>*Cena zahrnuje dopravu a manipulaci.</em></p>
-  <p>Otočný držák Mini je vhodný k instalaci na šikmé střechy se šindelovou krytinou. Je navržený pro snadné používání a flexibilní nastavení. Otočný mechanismus umožňuje přesné doladění polohy podle různých úhlů a směrů, a pomáhá tak dosáhnout co nejlepšího výkonu Starlinku.</p>
-  <p>Držák je vyroben z odolných materiálů odolávajících povětrnostním vlivům a vytváří pevný a trvanlivý základ pro Starlink. Prodloužená konstrukce nabízí větší volnost při umístění a usnadňuje nasměrování a nastavení pro co nejlepší příjem signálu.</p>
-  <p>Držák je navržený pro snadnou instalaci a dodává se s potřebným montážním materiálem a srozumitelným návodem.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Mini</p>
-  <p><strong>Potřebné nářadí:</strong> Vrtačka, vrták 6 mm (1/4 palce), šestihranný nástrčný klíč 9/16 palce, značkovač a vodováha</p>
-  <p><strong>Rozměry balení:</strong> 270 × 360 × 95 mm (10,6 × 14,2 × 3,7 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 1,8 kg (4 lb)</p>`;
+const miniPivotMountDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>The Mini Pivot Mount is suited to sloped, shingle-covered roofs. Its pivot mechanism makes it easy to fine-tune the dish position at different angles and directions for the best Starlink performance.</p>
+  <p>Made with weather-resistant materials, the mount provides a sturdy, durable base for Starlink. Its extended design offers more placement flexibility and makes it easier to aim the dish.</p>
+  <p>Designed for simple installation, the mount includes the required hardware and clear instructions.</p>
+  <p><strong>Compatibility:</strong> Starlink Mini</p>
+  <p><strong>Tools required:</strong> Drill, 6 mm (1/4 in) drill bit, 9/16 in hex socket, marker and level</p>
+  <p><strong>Package dimensions:</strong> 270 × 360 × 95 mm (10.6 × 14.2 × 3.7 in)</p>
+  <p><strong>Package weight:</strong> 1.8 kg (4 lb)</p>`;
 
-const masonryKitDescription = `<p><em>*Cena zahrnuje dopravu a manipulaci.</em></p>
-  <p>Sada je určena k vrtání průchodů ve zdivu, betonu nebo stěnách s tvrdou štukovou omítkou (kromě zateplovacích systémů EIFS). Hodí se zejména pro zákazníky se zkušenostmi s vedením internetových kabelů. Při instalaci je nutné počítat s vrtáním skrz stěny. Sada obsahuje plochý vrták 3/4 palce (1,9 cm), vrtáky, nástroj pro vedení kabelu, silikonový tmel, průchodky a kabelové příchytky.</p>
-  <p><strong>Potřebné nářadí:</strong> Kladivo, příklepová vrtačka, křížový vrták, detektor sloupků nebo elektrického vedení, ochranné brýle, rukavice a maska</p>
-  <p><strong>Rozměry balení:</strong> 13,875 × 6,5 × 1,75 palce / 35,2 × 16,5 × 4,4 cm</p>
-  <p><strong>Hmotnost balení:</strong> 2,1 lb / 1 kg</p>`;
+const masonryKitDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>This kit is designed to drill through masonry, concrete or hard stucco walls (excluding EIFS). It is best suited to customers with experience routing internet cables. Installation requires drilling through walls. The kit includes a 3/4 in (1.9 cm) spade bit, drill bits, a cable-routing tool, silicone sealant, grommets and cable clips.</p>
+  <p><strong>Tools required:</strong> Hammer, hammer drill, Phillips bit, stud or wire detector, safety glasses, gloves and mask</p>
+  <p><strong>Package dimensions:</strong> 13.875 × 6.5 × 1.75 in / 35.2 × 16.5 × 4.4 cm</p>
+  <p><strong>Package weight:</strong> 2.1 lb / 1 kg</p>`;
 
-const cableRoutingKitDescription = `<p><em>*Cena zahrnuje dopravu a manipulaci. Vzhledem k vysoké poptávce se očekává odeslání objednávek z USA za 4–6 týdnů.</em></p>
-  <p>Sada je určena k vrtání průchodů většinou běžných stěn. Nedoporučuje se pro zdivo, beton ani stěny s tvrdou štukovou omítkou. Hodí se zejména pro zákazníky se zkušenostmi s vedením internetových kabelů. Při instalaci je nutné počítat s vrtáním skrz stěny. Sada obsahuje plochý vrták 3/4 palce (1,9 cm), vrták, nástroj pro vedení kabelu, silikonový tmel, průchodky a kabelové příchytky.</p>
-  <p><strong>Potřebné nářadí:</strong> Vrtačka a detektor sloupků nebo elektrického vedení</p>
-  <p><strong>Rozměry balení:</strong> 3,75 × 5,25 × 1,75 palce / 9,4 × 13,3 × 4,4 cm</p>
-  <p><strong>Hmotnost balení:</strong> 0,83 lb / 0,38 kg</p>`;
+const cableRoutingKitDescription = `<p><em>*Price includes shipping and handling. Due to high demand, orders shipping from the US may take 4–6 weeks.</em></p>
+  <p>This kit is designed to drill through most standard walls. It is not recommended for masonry, concrete or hard stucco. It is best suited to customers with experience routing internet cables. Installation requires drilling through walls. The kit includes a 3/4 in (1.9 cm) spade bit, drill bit, cable-routing tool, silicone sealant, grommets and cable clips.</p>
+  <p><strong>Tools required:</strong> Drill and stud or wire detector</p>
+  <p><strong>Package dimensions:</strong> 3.75 × 5.25 × 1.75 in / 9.4 × 13.3 × 4.4 cm</p>
+  <p><strong>Package weight:</strong> 0.83 lb / 0.38 kg</p>`;
 
-const miniUsbCable5mDescription = `<p><em>*Cena zahrnuje dopravu a manipulaci.</em></p>
-  <p>5m kabel Mini USB-C je určen k napájení Starlink Mini na cestách přes USB-C. Nahrazuje 15m napájecí kabel dodávaný v sadě Starlink Mini. Vyžaduje napájecí zdroj s výkonem 100 W (20 V / 5 A).</p>
-  <p>Tento kabel USB-C je určen výhradně k napájení Starlink Mini a není vhodný k nabíjení telefonů ani jiných zařízení.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Mini</p>
-  <p><strong>Obsah balení:</strong> Kabel Mini USB-C</p>
-  <p><strong>Rozměry balení:</strong> 135 × 90 × 46 mm (5,3 × 3,5 × 1,8 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 0,3 kg (0,66 lb)</p>`;
+const miniUsbCable5mDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>The 5 m Mini USB-C Cable powers Starlink Mini on the go through USB-C. It replaces the 15 m power cable included with the Starlink Mini kit and requires a 100 W (20 V / 5 A) power supply.</p>
+  <p>This USB-C cable is intended only to power Starlink Mini. It is not suitable for charging phones or other devices.</p>
+  <p><strong>Compatibility:</strong> Starlink Mini</p>
+  <p><strong>What’s included:</strong> Mini USB-C Cable</p>
+  <p><strong>Package dimensions:</strong> 135 × 90 × 46 mm (5.3 × 3.5 × 1.8 in)</p>
+  <p><strong>Package weight:</strong> 0.3 kg (0.66 lb)</p>`;
 
-const miniRoofRackMountDescription = `<p><em>*Cena zahrnuje dopravu a manipulaci.</em></p>
-  <p>Držák Mini na střešní nosič je určen k upevnění na příčníky vozidel o tloušťce 12 až 48 mm a maximální šířce 88 mm. Vezměte si Starlink Mini na cesty a po použití jej z držáku snadno sejměte.</p>
-  <p><strong>Upozornění:</strong> Držák není určen k montáži na příčníky s kulatým profilem.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Mini</p>
-  <p><strong>Obsah balení:</strong> Držák na střešní nosič</p>
-  <p><strong>Rozměry balení:</strong> 185,5 × 249,9 × 86 mm (7,3 × 9,8 × 3,4 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 0,6 kg (1,32 lb)</p>`;
+const miniRoofRackMountDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>The Mini Roof Rack Mount fits vehicle crossbars 12–48 mm thick and up to 88 mm wide. Take Starlink Mini on the road and easily remove it from the mount when you are done.</p>
+  <p><strong>Note:</strong> Not designed for round crossbars.</p>
+  <p><strong>Compatibility:</strong> Starlink Mini</p>
+  <p><strong>What’s included:</strong> Roof Rack Mount</p>
+  <p><strong>Package dimensions:</strong> 185.5 × 249.9 × 86 mm (7.3 × 9.8 × 3.4 in)</p>
+  <p><strong>Package weight:</strong> 0.6 kg (1.32 lb)</p>`;
 
-const miniMobilityMountDescription = `<p><em>*Cena zahrnuje dopravu a manipulaci.</em></p>
-  <p>Mobilní držák Mini vytváří při trvalé montáži na dřevo, laminát, kov nebo plast vodotěsné utěsnění, které chrání před vniknutím vody. Držák používá nerezové spojovací prvky odolné proti korozi, a proto se hodí i do náročných podmínek. Odolná a všestranná konstrukce umožňuje také montážní úhel 9°, který pomáhá udržet signál za extrémního a deštivého počasí.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Mini</p>
-  <p><strong>Obsah balení:</strong> Mobilní držák, 2 šrouby 50 mm, 2 šrouby 30 mm, 2 šrouby 20 mm, 2 samojisticí matice Nyloc, 2 nerezové podložky a 2 těsnicí podložky</p>
-  <p><strong>Rozměry balení:</strong> 185,5 × 249,9 × 86 mm (7,3 × 9,8 × 3,4 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 0,6 kg (1,32 lb)</p>`;
+const miniMobilityMountDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>The Mini Mobility Mount creates a watertight seal when permanently installed on wood, fibreglass, metal or plastic. Corrosion-resistant stainless steel fasteners make it suitable for demanding conditions. Its versatile design supports a 9° mounting angle to help maintain signal in severe and rainy weather.</p>
+  <p><strong>Compatibility:</strong> Starlink Mini</p>
+  <p><strong>What’s included:</strong> Mobility Mount, two 50 mm screws, two 30 mm screws, two 20 mm screws, two Nyloc nuts, two stainless steel washers and two sealing washers</p>
+  <p><strong>Package dimensions:</strong> 185.5 × 249.9 × 86 mm (7.3 × 9.8 × 3.4 in)</p>
+  <p><strong>Package weight:</strong> 0.6 kg (1.32 lb)</p>`;
 
-const standard4MobilityMountDescription = `<p><em>*Cena zahrnuje dopravu a manipulaci.</em></p>
-  <p>Mobilní držák Starlink Standard 4 je určen k trvalé montáži na dřevo, laminát, kov, plast a drážkované lišty střešních nosičů vozidel. Vodotěsné utěsnění chrání před vniknutím vody. Nerezové spojovací prvky odolávají korozi a držák podporuje montážní úhel 8°, který pomáhá udržet signál i v náročném a deštivém počasí.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Standard 4 a Standard 4 X</p>
-  <p><strong>Potřebné nářadí:</strong> Vrtačka, vrtáky 5 mm (3/16") a 9 mm (3/8"), klíče 14 mm a 13 mm, tužka</p>
-  <p><strong>Rozměry balení:</strong> 185,5 × 249,9 × 86 mm (7,3 × 9,8 × 3,4 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 880 g (1,94 lb)</p>`;
+const standard4MobilityMountDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>The Starlink Standard 4 Mobility Mount is designed for permanent installation on wood, fibreglass, metal, plastic and grooved vehicle roof racks. Its watertight seal helps keep water out. Corrosion-resistant stainless steel fasteners and an 8° mounting angle help maintain signal in demanding, rainy conditions.</p>
+  <p><strong>Compatibility:</strong> Starlink Standard 4 and Standard 4 X</p>
+  <p><strong>Tools required:</strong> Drill, 5 mm (3/16 in) and 9 mm (3/8 in) drill bits, 14 mm and 13 mm wrenches, pencil</p>
+  <p><strong>Package dimensions:</strong> 185.5 × 249.9 × 86 mm (7.3 × 9.8 × 3.4 in)</p>
+  <p><strong>Package weight:</strong> 880 g (1.94 lb)</p>`;
 
-const standard4PivotMountDescription = `<p><strong>Otočný držák Standard</strong></p>
-  <p>Otočný držák je vhodný pro instalaci Starlinku na šikmé střechy se šindelovou krytinou. Otočný mechanismus umožňuje snadné a přesné doladění polohy podle různých úhlů a směrů, a pomáhá tak dosáhnout co nejlepšího výkonu Starlinku.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Standard 4, Standard 4 X a Enterprise</p>`;
+const standard4PivotMountDescription = `<p><strong>Standard Pivot Mount</strong></p>
+  <p>The pivot mount is suited to installing Starlink on sloped, shingle-covered roofs. Its pivot mechanism makes it easy to fine-tune the dish position at different angles and directions for the best performance.</p>
+  <p><strong>Compatibility:</strong> Starlink Standard 4, Standard 4 X and Enterprise</p>`;
 
-const standard4WallMountDescription = `<p><strong>Nástěnný držák Standard</strong></p>
-  <p>Držák je určen k venkovní instalaci na stěnu v blízkosti štítu nebo okapové hrany. Umožňuje přesah až 4 palce a poskytuje pevnou a vysunutou oporu, která pomáhá umístit Starlink pro co nejlepší připojení a výkon.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Standard 4, Standard 4 X a Enterprise</p>
-  <p><strong>Obsah balení:</strong> Nástěnný držák, 2 kotevní šrouby, silikonový tmel a 40 kabelových příchytek</p>
-  <p><strong>Potřebné nářadí:</strong> Vrtačka, detektor sloupků nebo elektrického vedení, nástrčný klíč, vodováha, vrták 6 mm (1/4 palce), nástrčná hlavice 14,2 mm (9/16 palce) a tužka</p>
-  <p><strong>Rozměry balení:</strong> 280 × 470 × 105 mm (11,1 × 18,5 × 4,1 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 1,6 kg (3,5 lb)</p>`;
+const standard4WallMountDescription = `<p><strong>Standard Wall Mount</strong></p>
+  <p>Designed for outdoor installation on a wall near the gable or eaves, this mount supports an overhang of up to 4 in and provides a stable extension to help position Starlink for the best connection and performance.</p>
+  <p><strong>Compatibility:</strong> Starlink Standard 4, Standard 4 X and Enterprise</p>
+  <p><strong>What’s included:</strong> Wall Mount, two lag screws, silicone sealant and 40 cable clips</p>
+  <p><strong>Tools required:</strong> Drill, stud or wire detector, socket wrench, level, 6 mm (1/4 in) drill bit, 14.2 mm (9/16 in) socket and pencil</p>
+  <p><strong>Package dimensions:</strong> 280 × 470 × 105 mm (11.1 × 18.5 × 4.1 in)</p>
+  <p><strong>Package weight:</strong> 1.6 kg (3.5 lb)</p>`;
 
-const standard4RidgelineMountDescription = `<p><em>*Cena zahrnuje dopravu a manipulaci.</em></p>
-  <p>Držák Ridgeline se instaluje bez vrtání a umisťuje se na hřeben střechy. Na místě jej drží zátěžová závaží, takže se hodí tam, kde nechcete nebo nemůžete do střechy vrtat. Lze jej použít na kovových a šindelových střechách se sklonem menším než 45°. Není doporučen pro střechy s hliněnými taškami. Odolnost proti větru do 80 km/h (50 mph) pokrývá většinu běžných instalací.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Standard 4 a Standard 4 X</p>
-  <p><strong>Potřebné nářadí:</strong> Není potřeba</p>
-  <p><strong>Rozměry balení držáku:</strong> 75,6 × 65,6 × 10,1 cm (29,8 × 25,8 × 4,0 palce)</p>
-  <p><strong>Hmotnost balení držáku:</strong> 5,8 kg (12,8 lb)</p>
-  <p><strong>Rozměry balení závaží:</strong> 42,4 × 12,4 × 18,9 cm (16,7 × 4,9 × 7,4 palce)</p>
-  <p><strong>Hmotnost balení závaží:</strong> 25,3 kg (55,8 lb)</p>`;
+const standard4RidgelineMountDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>The Ridgeline Mount installs on a roof ridge without drilling. Weighted bases keep it in place, making it a good option when you do not want to or cannot drill into the roof. It fits metal and shingle roofs with a pitch under 45°. Not recommended for clay tile roofs. Wind resistance up to 80 km/h (50 mph) suits most typical installations.</p>
+  <p><strong>Compatibility:</strong> Starlink Standard 4 and Standard 4 X</p>
+  <p><strong>Tools required:</strong> None</p>
+  <p><strong>Mount package dimensions:</strong> 75.6 × 65.6 × 10.1 cm (29.8 × 25.8 × 4.0 in)</p>
+  <p><strong>Mount package weight:</strong> 5.8 kg (12.8 lb)</p>
+  <p><strong>Weight package dimensions:</strong> 42.4 × 12.4 × 18.9 cm (16.7 × 4.9 × 7.4 in)</p>
+  <p><strong>Weight package weight:</strong> 25.3 kg (55.8 lb)</p>`;
 
-const standard4PipeAdapterDescription = `<p><em>*Cena zahrnuje dopravu a manipulaci.</em></p>
-  <p>Adaptér Starlink Standard 4 je určen k upevnění na stávající kovovou trubku o průměru 31 až 63,5 mm. Pevná a přizpůsobivá konstrukce usnadňuje instalaci a nastavení polohy Starlinku. Odolné materiály zajišťují pevné uchycení i v náročných povětrnostních podmínkách.</p>
-  <p><strong>Upozornění:</strong> Trubka není součástí balení. Adaptér je určen pouze pro kovové trubky, nepoužívejte jej na PVC ani plastové trubky.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Standard 4 a Standard 4 X</p>
-  <p><strong>Obsah balení:</strong> Adaptér na trubky, imbusový klíč a 20 kabelových příchytek</p>
-  <p><strong>Potřebné nářadí:</strong> Není potřeba</p>
-  <p><strong>Rozměry balení:</strong> 250 × 179 × 113 mm (9,8 × 7,0 × 4,4 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 0,971 kg (2,14 lb)</p>`;
+const standard4PipeAdapterDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>The Starlink Standard 4 Pipe Adapter fits an existing metal pipe 31–63.5 mm in diameter. Its sturdy, adjustable design makes installation and positioning easy, while durable materials provide a secure hold in demanding weather.</p>
+  <p><strong>Note:</strong> Pipe not included. For metal pipes only; do not use with PVC or plastic pipes.</p>
+  <p><strong>Compatibility:</strong> Starlink Standard 4 and Standard 4 X</p>
+  <p><strong>What’s included:</strong> Pipe Adapter, hex key and 20 cable clips</p>
+  <p><strong>Tools required:</strong> None</p>
+  <p><strong>Package dimensions:</strong> 250 × 179 × 113 mm (9.8 × 7.0 × 4.4 in)</p>
+  <p><strong>Package weight:</strong> 0.971 kg (2.14 lb)</p>`;
 
-const performance3EthernetCable5mDescription = `<p><em>*Cena zahrnuje dopravu a manipulaci.</em></p>
-  <p>Tento 5m ethernetový kabel je určen jako náhrada kabelu dodávaného v sadě Starlink Performance (3. generace), například při poškození nebo pokud potřebujete kabel vést dál od původní instalace. Kabel propojuje pokročilý napájecí zdroj s routerem nebo síťovým přepínačem jiného výrobce.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Performance (3. generace), Standard 4 X a Standard 4</p>
-  <p><strong>Obsah balení:</strong> 5m ethernetový kabel Starlink</p>
-  <p><strong>Rozměry balení:</strong> 94 × 178 × 56 mm (3,7 × 7,7 × 2,2 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 0,3 kg (0,7 lb)</p>`;
+const performance3EthernetCable5mDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>This 5 m Ethernet cable replaces the one included with Starlink Performance (3rd Gen), whether your original cable is damaged or you need a longer run. It connects the Advanced Power Supply to a third-party router or network switch.</p>
+  <p><strong>Compatibility:</strong> Starlink Performance (3rd Gen), Standard 4 X and Standard 4</p>
+  <p><strong>What’s included:</strong> 5 m Starlink Ethernet Cable</p>
+  <p><strong>Package dimensions:</strong> 94 × 178 × 56 mm (3.7 × 7.7 × 2.2 in)</p>
+  <p><strong>Package weight:</strong> 0.3 kg (0.7 lb)</p>`;
 
-const advancedPowerSupplyDescription = `<p><em>*Cena zahrnuje dopravu a manipulaci.</em></p>
-  <p><em>*Odeslání obvykle trvá 4 až 6 týdnů.</em></p>
-  <p>Pokročilý napájecí zdroj lze napájet střídavým i stejnosměrným proudem. Při použití záložní baterie připojené ke stejnosměrnému vstupu můžete zapojit oba zdroje současně. Zdroj obsahuje LAN port pro připojení Starlinku nebo routeru či síťového přepínače jiného výrobce. Integrovaný držák umožňuje montáž na stěnu nebo na DIN lištu v serverovém rozvaděči.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Performance (3. generace), Standard 4 a Standard 4 X</p>
-  <p><strong>Obsah balení:</strong> Pokročilý napájecí zdroj, napájecí kabel AC a napájecí kabel DC s konektory XT60 samec–samec</p>
-  <p><strong>Rozměry balení:</strong> 388 × 247 × 107 mm (15,3 × 9,7 × 4,2 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 3,6 kg (7,9 lb)</p>
-  <p><strong>Poznámka:</strong> Odeslání pokročilého napájecího zdroje trvá 4 až 6 týdnů.</p>`;
+const advancedPowerSupplyDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p><em>*Orders typically ship within 4–6 weeks.</em></p>
+  <p>The Advanced Power Supply supports both AC and DC input. When using a backup battery connected to the DC input, you can connect both power sources at once. It includes a LAN port for Starlink or a third-party router or network switch. The integrated mount fits a wall or a DIN rail in a server rack.</p>
+  <p><strong>Compatibility:</strong> Starlink Performance (3rd Gen), Standard 4 and Standard 4 X</p>
+  <p><strong>What’s included:</strong> Advanced Power Supply, AC power cable and DC power cable with male-to-male XT60 connectors</p>
+  <p><strong>Package dimensions:</strong> 388 × 247 × 107 mm (15.3 × 9.7 × 4.2 in)</p>
+  <p><strong>Package weight:</strong> 3.6 kg (7.9 lb)</p>
+  <p><strong>Note:</strong> The Advanced Power Supply typically ships within 4–6 weeks.</p>`;
 
-const standard4RoofRackMountDescription = `<p><em>*Cena zahrnuje poplatky za dopravu a manipulaci.</em></p>
-  <p>Držák je určen k upevnění Starlinku na střešní nosiče vozidel o tloušťce 15 až 44,5 mm a maximální šířce 95 mm. Lze jej připevnit také ke střešním nosičům s kompatibilními montážními otvory. Vezměte si Starlink Standard 4 nebo 4 X na cesty a po použití jej ze střešního nosiče snadno sejměte.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Standard 4 a Standard 4 X</p>
-  <p><strong>Obsah balení:</strong> Základna držáku na střešní nosič, úchytná podložka, 4 šrouby, imbusový klíč a šroubovák</p>
-  <p><strong>Potřebné nářadí:</strong> Není potřeba</p>
-  <p><strong>Rozměry balení:</strong> 228,5 × 321,5 × 77 mm (9 × 12,7 × 3 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 1,6 kg (3,5 lb)</p>`;
+const standard4RoofRackMountDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>This mount fits vehicle roof racks 15–44.5 mm thick and up to 95 mm wide. It can also attach to roof racks with compatible mounting holes. Take Starlink Standard 4 or 4 X on the road and remove it from the rack when you are done.</p>
+  <p><strong>Compatibility:</strong> Starlink Standard 4 and Standard 4 X</p>
+  <p><strong>What’s included:</strong> Roof Rack Mount base, clamp pad, four screws, hex key and screwdriver</p>
+  <p><strong>Tools required:</strong> None</p>
+  <p><strong>Package dimensions:</strong> 228.5 × 321.5 × 77 mm (9 × 12.7 × 3 in)</p>
+  <p><strong>Package weight:</strong> 1.6 kg (3.5 lb)</p>`;
 
-const standard4ActuatedMountAdapterDescription = `<p><em>*Cena zahrnuje poplatky za dopravu a manipulaci.</em></p>
-  <p><strong>Upozornění:</strong> Sada neobsahuje nástěnný držák.</p>
-  <p>Adaptér umožňuje připojit Starlink Standard 4 nebo 4 X ke stávajícímu držáku ze sady Standard s pohonem. Díky tomu není nutné měnit již nainstalovaný držák. Hodí se zejména zákazníkům, kteří už mají instalovaný držák Standard s pohonem a chtějí přejít na novější sadu Standard.</p>
-  <p>Adaptér je navržený pro snadnou trvalou instalaci. Sada obsahuje potřebné montážní díly a srozumitelný návod. Pokud pořizujete novou sadu Standard a potřebujete nový držák, doporučujeme vybrat přímo držák určený pro tuto sadu.</p>
-  <p><strong>Kompatibilita:</strong> Držáky Starlink Standard s pohonem: krátký a dlouhý nástěnný držák, otočný držák, držák na sloupek a střešní držák</p>
-  <p><strong>Obsah balení:</strong> Adaptér na trubky, trubka stožáru a imbusový klíč</p>
-  <p><strong>Potřebné nářadí:</strong> Není potřeba</p>
-  <p><strong>Rozměry balení:</strong> 363 × 236 × 113 mm (14,3 × 9,3 × 4,4 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 1,4 kg (3,1 lb)</p>`;
+const standard4ActuatedMountAdapterDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p><strong>Note:</strong> Wall mount not included.</p>
+  <p>This adapter connects Starlink Standard 4 or 4 X to an existing mount from the Actuated Standard kit, so you do not need to replace a mount already installed. It is ideal if you have an Actuated Standard mount and want to upgrade to a newer Standard kit.</p>
+  <p>Designed for easy permanent installation, the kit includes the mounting hardware and instructions. If you are buying a new Standard kit and need a mount, choose a mount designed for that kit.</p>
+  <p><strong>Compatibility:</strong> Starlink Actuated Standard mounts, including short and long wall mounts, pivot mount, pole mount and roof mount</p>
+  <p><strong>What’s included:</strong> Pipe Adapter, mast tube and hex key</p>
+  <p><strong>Tools required:</strong> None</p>
+  <p><strong>Package dimensions:</strong> 363 × 236 × 113 mm (14.3 × 9.3 × 4.4 in)</p>
+  <p><strong>Package weight:</strong> 1.4 kg (3.1 lb)</p>`;
 
-const standard4XFrameBaseDescription = `<p><em>*Cena zahrnuje poplatky za dopravu a manipulaci.</em></p>
-  <p>Základna rámu X umožňuje instalaci Starlinku na úrovni země nebo rychlé přemístění podle potřeby. Je vyrobena z odolných materiálů, které zvládají venkovní podmínky, a poskytuje pevné a stabilní uchycení. Instalace je jednoduchá a balení obsahuje potřebné díly i srozumitelný návod.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Standard 4, Standard 4 X a Enterprise</p>
-  <p><strong>Obsah balení:</strong> Základna rámu X, adaptér stožáru a stožár</p>
-  <p><strong>Potřebné nářadí:</strong> Není potřeba</p>
-  <p><strong>Rozměry balení:</strong> 380 × 640 × 145 mm</p>
-  <p><strong>Hmotnost balení:</strong> 2,9 kg (6,4 lb)</p>`;
+const standard4XFrameBaseDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>The X-Frame Base supports a ground-level Starlink installation and makes it easy to reposition your dish as needed. Durable materials provide a stable hold outdoors. Installation is simple, and the package includes the required parts and instructions.</p>
+  <p><strong>Compatibility:</strong> Starlink Standard 4, Standard 4 X and Enterprise</p>
+  <p><strong>What’s included:</strong> X-Frame Base, mast adapter and mast</p>
+  <p><strong>Tools required:</strong> None</p>
+  <p><strong>Package dimensions:</strong> 380 × 640 × 145 mm</p>
+  <p><strong>Package weight:</strong> 2.9 kg (6.4 lb)</p>`;
 
-const performance3Cable25mDescription = `<p><em>*Cena zahrnuje poplatky za dopravu a manipulaci.</em></p>
-  <p>Kabel je určen jako náhrada 25m kabelu Starlink Performance (3. generace) dodávaného v sadě, například v případě poškození nebo pokud potřebujete další kabel mimo místo trvalé instalace.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Performance (3. generace)</p>
-  <p><strong>Obsah balení:</strong> 25m kabel Starlink Performance (3. generace)</p>
-  <p><strong>Rozměry balení:</strong> 221 × 406 × 66 mm (8,7 × 16 × 2,6 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 1,7 kg (3,8 lb)</p>`;
+const performance3Cable25mDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>This cable replaces the 25 m Starlink Performance (3rd Gen) cable included with the kit if the original is damaged or you need an additional cable away from your primary installation.</p>
+  <p><strong>Compatibility:</strong> Starlink Performance (3rd Gen)</p>
+  <p><strong>What’s included:</strong> 25 m Starlink Performance (3rd Gen) Cable</p>
+  <p><strong>Package dimensions:</strong> 221 × 406 × 66 mm (8.7 × 16 × 2.6 in)</p>
+  <p><strong>Package weight:</strong> 1.7 kg (3.8 lb)</p>`;
 
-const performance3Router3Description = `<p><em>*Cena zahrnuje poplatky za dopravu a manipulaci.</em></p>
-  <p>Router 3 bez napájecího zdroje přidá ke Starlink Performance Wi-Fi 6 a třípásmové připojení. Díky většímu dosahu, vyšší kapacitě a podpoře dalších zařízení rozšíří Wi-Fi po celé domácnosti nebo firmě a zajistí stabilnější připojení s vyšší rychlostí.</p>
-  <p>Sada obsahuje 5m kabel Starlink pro připojení routeru k pokročilému napájecímu zdroji. Napájecí zdroj routeru není součástí balení, proto tato sada není vhodná pro vytvoření bezdrátové sítě Mesh. Pro bezdrátovou síť Mesh si pořiďte Router 3 prodávaný samostatně v obchodě Starlink.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Performance (3. generace)</p>
-  <p><strong>Ethernetové porty:</strong> Dva západkové ethernetové porty LAN s odnímatelným krytem</p>
-  <p><strong>Obsah balení:</strong> Router 3, 5m kabel Starlink (konektor Starlink–Starlink) a stručný návod k instalaci</p>
-  <p><strong>Rozměry produktu:</strong> 55 × 300 × 120 mm (2,4 × 11,8 × 4,7 palce)</p>
-  <p><strong>Rozměry balení:</strong> 346 × 152 × 100 mm (13,6 × 6,0 × 3,9 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 1,0 kg (2,2 lb)</p>`;
+const performance3Router3Description = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>Router 3 (power supply not included) adds Wi-Fi 6 and tri-band connectivity to Starlink Performance. Its extended range and capacity support more devices throughout your home or business for a faster, more stable connection.</p>
+  <p>The kit includes a 5 m Starlink cable to connect the router to the Advanced Power Supply. The router power supply is not included, so this kit cannot create a wireless mesh network. For wireless mesh, purchase Router 3 separately from the Starlink Shop.</p>
+  <p><strong>Compatibility:</strong> Starlink Performance (3rd Gen)</p>
+  <p><strong>Ethernet ports:</strong> Two locking Ethernet LAN ports with removable covers</p>
+  <p><strong>What’s included:</strong> Router 3, 5 m Starlink cable (Starlink-to-Starlink connector) and quick-start guide</p>
+  <p><strong>Product dimensions:</strong> 55 × 300 × 120 mm (2.4 × 11.8 × 4.7 in)</p>
+  <p><strong>Package dimensions:</strong> 346 × 152 × 100 mm (13.6 × 6.0 × 3.9 in)</p>
+  <p><strong>Package weight:</strong> 1.0 kg (2.2 lb)</p>`;
 
-const performance3Cable50mDescription = `<p><em>*Cena zahrnuje poplatky za dopravu a manipulaci.</em></p>
-  <p>50m kabel je určen jako náhrada kabelu Starlink Performance (3. generace) ze sady, pokud potřebujete větší vzdálenost mezi místem instalace a napájecím zdrojem.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Performance (3. generace)</p>
-  <p><strong>Obsah balení:</strong> 50m kabel Starlink Performance (3. generace)</p>
-  <p><strong>Rozměry balení:</strong> 330 × 343 × 91 mm (13 × 13,5 × 3,6 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 3,3 kg (7,3 lb)</p>`;
+const performance3Cable50mDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>This 50 m cable replaces the cable included with Starlink Performance (3rd Gen) when you need more distance between your installation point and power supply.</p>
+  <p><strong>Compatibility:</strong> Starlink Performance (3rd Gen)</p>
+  <p><strong>What’s included:</strong> 50 m Starlink Performance (3rd Gen) Cable</p>
+  <p><strong>Package dimensions:</strong> 330 × 343 × 91 mm (13 × 13.5 × 3.6 in)</p>
+  <p><strong>Package weight:</strong> 3.3 kg (7.3 lb)</p>`;
 
-const performance3Cable5mDescription = `<p><em>*Cena zahrnuje poplatky za dopravu a manipulaci.</em></p>
-  <p>Tento 5m kabel je určen jako náhrada kabelu Starlink Performance (3. generace) dodávaného v sadě, například v případě poškození nebo pokud potřebujete kratší propojení mezi zařízením a napájecím zdrojem.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Performance (3. generace)</p>
-  <p><strong>Obsah balení:</strong> 5m kabel Starlink Performance (3. generace)</p>
-  <p><strong>Rozměry balení:</strong> 99 × 216 × 76 mm (3,9 × 8,5 × 3 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 0,5 kg (1,0 lb)</p>`;
+const performance3Cable5mDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>This 5 m cable replaces the cable included with Starlink Performance (3rd Gen) if the original is damaged or you need a shorter connection between your equipment and power supply.</p>
+  <p><strong>Compatibility:</strong> Starlink Performance (3rd Gen)</p>
+  <p><strong>What’s included:</strong> 5 m Starlink Performance (3rd Gen) Cable</p>
+  <p><strong>Package dimensions:</strong> 99 × 216 × 76 mm (3.9 × 8.5 × 3 in)</p>
+  <p><strong>Package weight:</strong> 0.5 kg (1.0 lb)</p>`;
 
-const performance3PipeAdapterDescription = `<p><em>*Cena zahrnuje poplatky za dopravu a manipulaci.</em></p>
-  <p>Adaptér je určen k upevnění Starlink Performance (3. generace) na stávající sloupek o průměru 38 až 60 mm. Pevná a přizpůsobivá konstrukce usnadňuje instalaci a nastavení polohy zařízení. Odolné materiály zajišťují stabilní uchycení i v náročných povětrnostních podmínkách.</p>
-  <p><strong>Upozornění:</strong> Adaptér je určen pouze pro kovové trubky. Nepoužívejte jej na PVC ani plastové trubky.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Performance (3. generace)</p>
-  <p><strong>Obsah balení:</strong> Adaptér na trubky, 4 šrouby s kulatou hlavou a 2 šestihranné klíče</p>
-  <p><strong>Doporučené nářadí:</strong> Není potřeba</p>
-  <p><strong>Rozměry balení:</strong> 320 × 290 × 109 mm (12,6 × 11,4 × 4,7 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 2,2 kg (4,7 lb)</p>`;
+const performance3PipeAdapterDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>This adapter mounts Starlink Performance (3rd Gen) to an existing pole 38–60 mm in diameter. Its sturdy, adjustable design makes installation and positioning easy, while durable materials provide a stable hold in demanding weather.</p>
+  <p><strong>Note:</strong> For metal pipes only. Do not use with PVC or plastic pipes.</p>
+  <p><strong>Compatibility:</strong> Starlink Performance (3rd Gen)</p>
+  <p><strong>What’s included:</strong> Pipe Adapter, four round-head screws and two hex keys</p>
+  <p><strong>Recommended tools:</strong> None</p>
+  <p><strong>Package dimensions:</strong> 320 × 290 × 109 mm (12.6 × 11.4 × 4.7 in)</p>
+  <p><strong>Package weight:</strong> 2.2 kg (4.7 lb)</p>`;
 
-const performance3FlatMountDescription = `<p><em>*Cena zahrnuje poplatky za dopravu a manipulaci.</em></p>
-  <p>Plochý držák poskytuje elegantní a nenápadné řešení pro instalaci na různá vozidla, včetně automobilů, lodí a obytných vozů. Je vyroben z odolných materiálů a zajišťuje pevné uchycení Starlink Performance (3. generace) i v náročných podmínkách, včetně větru o rychlosti až 280 km/h (174 mph). Držák má sklon 2°, který může při stacionárním použití za deště udržovat silný signál méně účinně než 8° klínový držák.</p>
-  <p>Součástí balení je potřebný montážní materiál a srozumitelný návod pro snadnou instalaci.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Performance (3. generace)</p>
-  <p><strong>Obsah balení:</strong> Plochý držák, 4 šrouby M6, 4 šrouby M6 s plochou hlavou a 4mm šestihranný klíč</p>
-  <p><strong>Doporučené nářadí:</strong> Vrtačka nebo rázový utahovák, vrták 6 mm (1/4 palce), 10mm nástrčný klíč a 10mm klíč</p>
-  <p><strong>Rozměry balení:</strong> 324 × 184 × 44 mm (12,8 × 7,2 × 1,7 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 1,0 kg (2,2 lb)</p>`;
+const performance3FlatMountDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>The Flat Mount offers a low-profile installation on cars, boats and RVs. Durable materials secure Starlink Performance (3rd Gen) in demanding conditions, including winds up to 280 km/h (174 mph). Its 2° angle may maintain a strong signal less effectively in stationary use during rain than the 8° Wedge Mount.</p>
+  <p>Mounting hardware and clear instructions are included for easy installation.</p>
+  <p><strong>Compatibility:</strong> Starlink Performance (3rd Gen)</p>
+  <p><strong>What’s included:</strong> Flat Mount, four M6 screws, four M6 flat-head screws and 4 mm hex key</p>
+  <p><strong>Recommended tools:</strong> Drill or impact driver, 6 mm (1/4 in) drill bit, 10 mm socket and 10 mm wrench</p>
+  <p><strong>Package dimensions:</strong> 324 × 184 × 44 mm (12.8 × 7.2 × 1.7 in)</p>
+  <p><strong>Package weight:</strong> 1.0 kg (2.2 lb)</p>`;
 
-const performance3WallMountDescription = `<p><em>*Cena zahrnuje poplatky za dopravu a manipulaci.</em></p>
-  <p>Nástěnný držák je určen pro venkovní instalaci u horní části štítu nebo fasády. Umožňuje přesah až 10 cm a poskytuje pevnou, vysunutou oporu pro optimální umístění Starlinku a co nejlepší připojení.</p>
-  <p>Odolná konstrukce zajišťuje stabilní základnu pro Starlink Performance (3. generace) i v náročných povětrnostních podmínkách. Prodloužené rameno usnadňuje nastavení polohy a směru příjmu signálu. Držák lze snadno instalovat i seřídit; potřebné montážní díly a návod jsou součástí balení.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Performance (3. generace)</p>
-  <p><strong>Obsah balení:</strong> Nástěnný držák, kryt, stožár, silikonový tmel, 4 šrouby M6 s 12mm šestihrannou hlavou, 2 kotevní šrouby M10, 5mm a 4mm šestihranný klíč</p>
-  <p><strong>Doporučené nářadí:</strong> Vrtačka nebo rázový utahovák, vrták 6 mm (9/32 palce) a tužka</p>
-  <p><strong>Rozměry balení:</strong> 305 × 300 × 269 mm (12,0 × 11,8 × 10,6 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 2,6 kg (5,7 lb)</p>`;
+const performance3WallMountDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>Designed for outdoor installation near the top of a gable or on a façade, this wall mount supports an overhang of up to 10 cm and provides a stable extension for positioning Starlink and getting the best connection.</p>
+  <p>Its durable construction provides a stable base for Starlink Performance (3rd Gen) in demanding weather. The extended arm makes it easier to position and aim the dish. Hardware and instructions are included.</p>
+  <p><strong>Compatibility:</strong> Starlink Performance (3rd Gen)</p>
+  <p><strong>What’s included:</strong> Wall Mount, cover, mast, silicone sealant, four M6 screws with 12 mm hex head, two M10 lag screws, 5 mm and 4 mm hex keys</p>
+  <p><strong>Recommended tools:</strong> Drill or impact driver, 6 mm (9/32 in) drill bit and pencil</p>
+  <p><strong>Package dimensions:</strong> 305 × 300 × 269 mm (12.0 × 11.8 × 10.6 in)</p>
+  <p><strong>Package weight:</strong> 2.6 kg (5.7 lb)</p>`;
 
-const performance3WedgeMountDescription = `<p><em>*Cena zahrnuje poplatky za dopravu a manipulaci.</em></p>
-  <p>Klínový držák je určen k upevnění Starlink Performance (3. generace) na různá vozidla, včetně automobilů, lodí a obytných vozů. Je vyroben z odolných materiálů a zajišťuje pevné uchycení i v náročných povětrnostních podmínkách, včetně větru o rychlosti až 280 km/h (174 mph). Sklon 8° pomáhá odvádět vodu a udržovat spolehlivé připojení během deště.</p>
-  <p>Rozteč šroubů odpovídá klínovému držáku předchozí generace, takže usnadňuje přechod na novou sadu Performance (3. generace). Balení obsahuje potřebné montážní díly a návod.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Performance (3. generace)</p>
-  <p><strong>Obsah balení:</strong> Klínový držák, 4 šrouby M6, 4 pojistné matice M6 a dva 5mm šestihranné klíče</p>
-  <p><strong>Doporučené nářadí:</strong> Vrtačka nebo rázový utahovák, vrták 7 mm (9/32 palce) a 10mm klíč</p>
-  <p><strong>Rozměry balení:</strong> 661 × 226 × 97 mm (26,0 × 8,9 × 3,8 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 2,1 kg (4,5 lb)</p>`;
+const performance3WedgeMountDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>The Wedge Mount secures Starlink Performance (3rd Gen) to cars, boats and RVs. Durable materials provide a stable hold in demanding weather, including winds up to 280 km/h (174 mph). Its 8° angle helps shed water and maintain a reliable connection in rain.</p>
+  <p>The bolt pattern matches the previous-generation Wedge Mount, making it easier to upgrade to Performance (3rd Gen). Hardware and instructions are included.</p>
+  <p><strong>Compatibility:</strong> Starlink Performance (3rd Gen)</p>
+  <p><strong>What’s included:</strong> Wedge Mount, four M6 screws, four M6 lock nuts and two 5 mm hex keys</p>
+  <p><strong>Recommended tools:</strong> Drill or impact driver, 7 mm (9/32 in) drill bit and 10 mm wrench</p>
+  <p><strong>Package dimensions:</strong> 661 × 226 × 97 mm (26.0 × 8.9 × 3.8 in)</p>
+  <p><strong>Package weight:</strong> 2.1 kg (4.5 lb)</p>`;
 
-const actuatedEthernetAdapterDescription = `<p><em>*Cena zahrnuje poplatky za dopravu a manipulaci.</em></p>
-  <p>Ethernetový adaptér Starlink připojí zařízení přímo k routeru Starlink a umožní kabelové internetové připojení rychlostí až 1 Gb/s.</p>
-  <p><strong>Upozornění:</strong> Tento produkt je určen pouze pro použití v interiéru.</p>
-  <p><strong>Kompatibilita:</strong> Router Starlink 2. generace</p>
-  <p><strong>Potřebné nářadí:</strong> Není potřeba</p>
-  <p><strong>Rozměry balení:</strong> 16,5 × 11,4 × 3,6 cm (6,5 × 4,5 × 1,5 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 0,15 kg (0,33 lb)</p>`;
+const actuatedEthernetAdapterDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>The Starlink Ethernet Adapter connects your equipment directly to a Starlink router for a wired internet connection up to 1 Gbps.</p>
+  <p><strong>Note:</strong> For indoor use only.</p>
+  <p><strong>Compatibility:</strong> Starlink Router Gen 2</p>
+  <p><strong>Tools required:</strong> None</p>
+  <p><strong>Package dimensions:</strong> 16.5 × 11.4 × 3.6 cm (6.5 × 4.5 × 1.5 in)</p>
+  <p><strong>Package weight:</strong> 0.15 kg (0.33 lb)</p>`;
 
-const actuatedShingleMountDescription = `<p><em>*Cena zahrnuje poplatky za dopravu a manipulaci.</em></p>
-  <p>Vodotěsný držák je určen pro instalaci Starlinku pod šindele nebo obklady. Chrání místo instalace před vodou a poskytuje prostor pro uložení přebytečného kabelu.</p>
-  <p><strong>Upozornění:</strong> Vyžaduje samostatný otočný držák.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Standard s pohonem a Performance (1. generace)</p>
-  <p><strong>Potřebné nářadí:</strong> Vrtačka, křížový vrták, nástrčné klíče 7,9 mm (5/16 palce) a 11,1 mm (7/16 palce), klíč 11,1 mm (7/16 palce), univerzální nůž, škrabka, střešní tmel, metr, detektor trámů, tužka a ochranné brýle</p>
-  <p><strong>Rozměry držáku:</strong> Délka 26,89 cm (10,58 palce), šířka 23 cm (9,07 palce), výška 5 cm (1,97 palce)</p>
-  <p><strong>Rozměry balení:</strong> 39,7 × 38,7 × 7,6 cm (15 5/8 × 15 1/4 × 3 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 3,2 kg (7 lb)</p>`;
+const actuatedShingleMountDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>This waterproof mount installs Starlink under shingles or siding. It protects the installation point from water and provides space to store extra cable.</p>
+  <p><strong>Note:</strong> Requires a separately purchased Pivot Mount.</p>
+  <p><strong>Compatibility:</strong> Starlink Actuated Standard and Performance (1st Gen)</p>
+  <p><strong>Tools required:</strong> Drill, Phillips bit, 7.9 mm (5/16 in) and 11.1 mm (7/16 in) sockets, 11.1 mm (7/16 in) wrench, utility knife, scraper, roof sealant, tape measure, stud finder, pencil and safety glasses</p>
+  <p><strong>Mount dimensions:</strong> 26.89 cm (10.58 in) long, 23 cm (9.07 in) wide, 5 cm (1.97 in) high</p>
+  <p><strong>Package dimensions:</strong> 39.7 × 38.7 × 7.6 cm (15 5/8 × 15 1/4 × 3 in)</p>
+  <p><strong>Package weight:</strong> 3.2 kg (7 lb)</p>`;
 
-const actuatedLongWallMountDescription = `<p><em>*Cena zahrnuje poplatky za dopravu a manipulaci.</em></p>
-  <p>Dlouhý držák je určen k instalaci na venkovní stěnu v blízkosti horní části štítu. Jeho délka umožňuje větší odstup od přesahu střechy. Montáž vyžaduje vrtání.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Performance (1. generace) a Standard s pohonem</p>
-  <p><strong>Potřebné nářadí:</strong> Vrtačka, detektor trámů a elektrického vedení, nástrčný klíč, vodováha, vrták 4 mm (5/32 palce), nástrčný klíč 12,5 × 63,5 mm (0,5 × 2,5 palce) a tužka</p>
-  <p><strong>Rozměry balení:</strong> 48,5 × 14 × 11,9 cm (19,1 × 5,5 × 4,7 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 1,5 kg (3,3 lb)</p>`;
+const actuatedLongWallMountDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>The Long Wall Mount is designed for exterior installation near the top of a gable. Its length provides extra clearance from the roof overhang. Drilling is required.</p>
+  <p><strong>Compatibility:</strong> Starlink Performance (1st Gen) and Actuated Standard</p>
+  <p><strong>Tools required:</strong> Drill, stud and wire detector, socket wrench, level, 4 mm (5/32 in) drill bit, 12.5 × 63.5 mm (0.5 × 2.5 in) socket and pencil</p>
+  <p><strong>Package dimensions:</strong> 48.5 × 14 × 11.9 cm (19.1 × 5.5 × 4.7 in)</p>
+  <p><strong>Package weight:</strong> 1.5 kg (3.3 lb)</p>`;
 
-const actuatedPivotMountDescription = `<p><em>*Cena zahrnuje poplatky za dopravu a manipulaci.</em></p>
-  <p>Otočný držák je určen k instalaci na šindelové střechy a montáž vyžaduje vrtání. Nedoporučuje se pro střechy s taškami ani pro střechy z dřevěných šindelů. Nejlepších výsledků dosáhnete, když Starlink nastavíte co nejvíce do svislé polohy.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Standard s pohonem a Performance (1. generace)</p>
-  <p><strong>Potřebné nářadí:</strong> Vrtačka, nástrčný klíč 12,7 mm (1/2 palce) a vrták 4 mm (5/32 palce)</p>
-  <p><strong>Rozměry držáku:</strong> Délka 22 cm (8,66 palce), šířka 11 cm (4,3 palce), výška 15,6 cm (6,14 palce)</p>
-  <p><strong>Rozměry balení:</strong> 24,7 × 14 × 7,9 cm (9,7 × 5,5 × 3,1 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 1,0 kg (2,2 lb)</p>`;
+const actuatedPivotMountDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>The Pivot Mount is designed for shingle roofs and requires drilling. Not recommended for tile or wood-shingle roofs. For best results, position Starlink as close to vertical as possible.</p>
+  <p><strong>Compatibility:</strong> Starlink Actuated Standard and Performance (1st Gen)</p>
+  <p><strong>Tools required:</strong> Drill, 12.7 mm (1/2 in) socket and 4 mm (5/32 in) drill bit</p>
+  <p><strong>Mount dimensions:</strong> 22 cm (8.66 in) long, 11 cm (4.3 in) wide, 15.6 cm (6.14 in) high</p>
+  <p><strong>Package dimensions:</strong> 24.7 × 14 × 7.9 cm (9.7 × 5.5 × 3.1 in)</p>
+  <p><strong>Package weight:</strong> 1.0 kg (2.2 lb)</p>`;
 
-const actuatedShortWallMountDescription = `<p><em>*Cena zahrnuje poplatky za dopravu a manipulaci.</em></p>
-  <p>Krátký držák je určen k instalaci na venkovní stěnu v blízkosti horní části štítu. Montáž vyžaduje vrtání. Informace o potřebném prostoru pod přesahem střechy najdete v instalační příručce.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Standard s pohonem a Performance (1. generace)</p>
-  <p><strong>Potřebné nářadí:</strong> Vrtačka, detektor trámů a elektrického vedení, nástrčný klíč, vodováha, vrták 4 mm (5/32 palce), nástrčný klíč 12,5 × 63,5 mm (0,5 × 2,5 palce) a tužka</p>
-  <p><strong>Rozměry držáku:</strong> Délka 7 cm (2,77 palce), šířka 5,1 cm (2 palce), výška 15,3 cm (6,02 palce)</p>
-  <p><strong>Rozměry balení:</strong> 21 × 14 × 8,7 cm (8,3 × 5,5 × 3,4 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 0,6 kg (1,4 lb)</p>`;
+const actuatedShortWallMountDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>The Short Wall Mount is designed for exterior installation near the top of a gable. Drilling is required. See the installation guide for clearance needed below the roof overhang.</p>
+  <p><strong>Compatibility:</strong> Starlink Actuated Standard and Performance (1st Gen)</p>
+  <p><strong>Tools required:</strong> Drill, stud and wire detector, socket wrench, level, 4 mm (5/32 in) drill bit, 12.5 × 63.5 mm (0.5 × 2.5 in) socket and pencil</p>
+  <p><strong>Mount dimensions:</strong> 7 cm (2.77 in) long, 5.1 cm (2 in) wide, 15.3 cm (6.02 in) high</p>
+  <p><strong>Package dimensions:</strong> 21 × 14 × 8.7 cm (8.3 × 5.5 × 3.4 in)</p>
+  <p><strong>Package weight:</strong> 0.6 kg (1.4 lb)</p>`;
 
-const miniDcCable30mDescription = `<p><em>*Cena zahrnuje dopravu a manipulaci.</em></p>
-  <p>30m napájecí kabel (98,4 stopy) je určen jako náhrada 15m napájecího kabelu ze sady Starlink Mini, když potřebujete větší vzdálenost.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Mini</p>
-  <p><strong>Rozměry balení:</strong> 200 × 182 × 81 mm (7,9 × 7,2 × 3,2 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 1,3 kg (2,9 lb)</p>`;
+const miniDcCable30mDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>This 30 m power cable (98.4 ft) replaces the 15 m cable included with Starlink Mini when you need extra reach.</p>
+  <p><strong>Compatibility:</strong> Starlink Mini</p>
+  <p><strong>Package dimensions:</strong> 200 × 182 × 81 mm (7.9 × 7.2 × 3.2 in)</p>
+  <p><strong>Package weight:</strong> 1.3 kg (2.9 lb)</p>`;
 
-const miniDcCable15mDescription = `<p><em>*Cena zahrnuje dopravu a manipulaci.</em></p>
-  <p>Tento 15m napájecí kabel (49,2 stopy) je určen jako náhrada kabelu ze sady Starlink Mini v případě poškození nebo jako další kabel pro umístění mimo původní instalaci.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Mini</p>
-  <p><strong>Rozměry balení:</strong> 156 × 285 × 32 mm (6,1 × 11,2 × 1,3 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 0,5 kg (1,1 lb)</p>`;
+const miniDcCable15mDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>This 15 m power cable (49.2 ft) replaces the cable included with Starlink Mini if it is damaged or if you need an additional cable for a different installation location.</p>
+  <p><strong>Compatibility:</strong> Starlink Mini</p>
+  <p><strong>Package dimensions:</strong> 156 × 285 × 32 mm (6.1 × 11.2 × 1.3 in)</p>
+  <p><strong>Package weight:</strong> 0.5 kg (1.1 lb)</p>`;
 
-const miniEthernetCable15mDescription = `<p><em>*Cena zahrnuje dopravu a manipulaci.</em></p>
-  <p>15m ethernetový kabel Mini Starlink je určen k propojení konektorů RJ45 zařízení Starlink Mini nebo Starlink Performance s routery a dalšími zařízeními jiných výrobců. Spojení utěsňuje a chrání před vniknutím vody.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Mini, Starlink Performance a Router 3</p>
-  <p><strong>Rozměry balení:</strong> 135 × 50 × 360 mm (5,3 × 2 × 14,2 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 1 kg (2,2 lb)</p>`;
+const miniEthernetCable15mDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>The 15 m Starlink Mini Ethernet Cable connects the RJ45 port on Starlink Mini or Starlink Performance to third-party routers and other equipment. It seals the connection to help keep water out.</p>
+  <p><strong>Compatibility:</strong> Starlink Mini, Starlink Performance and Router 3</p>
+  <p><strong>Package dimensions:</strong> 135 × 50 × 360 mm (5.3 × 2 × 14.2 in)</p>
+  <p><strong>Package weight:</strong> 1 kg (2.2 lb)</p>`;
 
-const router3MountDescription = `<p><em>*Cena zahrnuje dopravu a manipulaci.</em></p>
-  <p>Držák routeru umožňuje upevnit Router 3 přímo na stěnu nebo jiný povrch. Hodí se do domácnosti či kanceláře, kde není místo na stole, i pro mobilní použití s důrazem na úsporu prostoru. Router 3 se po instalaci jednoduše zacvakne do držáku a úchyty kabelů brání jejich nechtěnému vytažení.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Router 3</p>
-  <p><strong>Doporučené nářadí:</strong> Vrtačka, značkovač a křížový šroubovák č. 2; vrták 4 mm (5/32 palce) bez hmoždinek nebo vrták 7 mm (9/32 palce) pro hmoždinky do zdi</p>
-  <p><strong>Rozměry balení:</strong> 25 × 16,5 × 8,5 cm (9,8 × 6,5 × 3,3 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 0,34 kg (0,75 lb)</p>`;
+const router3MountDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>The Router 3 Mount secures Router 3 directly to a wall or another surface. It is ideal for homes or offices with limited desk space, as well as mobile setups where space matters. Router 3 snaps into place, and cable clips help prevent accidental disconnection.</p>
+  <p><strong>Compatibility:</strong> Starlink Router 3</p>
+  <p><strong>Recommended tools:</strong> Drill, marker and No. 2 Phillips screwdriver; 4 mm (5/32 in) drill bit without wall anchors or 7 mm (9/32 in) bit for wall anchors</p>
+  <p><strong>Package dimensions:</strong> 25 × 16.5 × 8.5 cm (9.8 × 6.5 × 3.3 in)</p>
+  <p><strong>Package weight:</strong> 0.34 kg (0.75 lb)</p>`;
 
-const starlinkCable15mDescription = `<p><em>*Cena zahrnuje dopravu a manipulaci.</em></p>
-  <p>15m kabel Starlink (49 stop) je určen jako náhrada standardního 15m kabelu v případě poškození nebo jako další kabel pro umístění mimo původní instalaci.</p>
-  <p><strong>Kompatibilita:</strong> Standardní sada Starlink</p>
-  <p><strong>Rozměry balení:</strong> 135 × 50 × 360 mm (5,3 × 2 × 14,2 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 1 kg (2,2 lb)</p>`;
+const starlinkCable15mDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>This 15 m Starlink cable (49 ft) replaces a damaged standard 15 m cable or gives you extra reach for a different installation location.</p>
+  <p><strong>Compatibility:</strong> Standard Starlink kit</p>
+  <p><strong>Package dimensions:</strong> 135 × 50 × 360 mm (5.3 × 2 × 14.2 in)</p>
+  <p><strong>Package weight:</strong> 1 kg (2.2 lb)</p>`;
 
-const miniTravelKitDescription = `<p><em>*Cena zahrnuje dopravu a manipulaci.</em></p>
-  <p>Cestovní sada Mini chrání Starlink Mini při cestování. Obsahuje pouzdro Bumper Case vyrobené na míru, které chrání zařízení při pádu, a obal Sleeve, jenž slouží k přenášení a chrání před nečistotami, poškrábáním a nárazy. Kapsa na příslušenství pojme součásti potřebné k napájení Starlink Mini.</p>
-  <p><strong>Kompatibilita:</strong> Starlink Mini</p>
-  <p><strong>Obsah balení:</strong> Ochranné pouzdro Bumper Case, obal Sleeve a kapsa na příslušenství</p>
-  <p><strong>Rozměry balení:</strong> 298 × 318,5 × 46 mm (11,7 × 12,5 × 1,8 palce)</p>
-  <p><strong>Hmotnost balení:</strong> 0,52 kg (1,15 lb)</p>`;
+const miniTravelKitDescription = `<p><em>*Price includes shipping and handling.</em></p>
+  <p>The Mini Travel Kit protects Starlink Mini on the go. It includes a custom Bumper Case to help protect your device from drops, a Sleeve for carrying and protection from dirt, scratches and bumps, plus an accessory pocket for Starlink Mini power components.</p>
+  <p><strong>Compatibility:</strong> Starlink Mini</p>
+  <p><strong>What’s included:</strong> Bumper Case, Sleeve and accessory pocket</p>
+  <p><strong>Package dimensions:</strong> 298 × 318.5 × 46 mm (11.7 × 12.5 × 1.8 in)</p>
+  <p><strong>Package weight:</strong> 0.52 kg (1.15 lb)</p>`;
 ---
 
 <!doctype html>
-<html lang="cs">
+<html lang="en-CA">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#05080d" />
     <meta name="description" content={description} />
     <meta property="og:type" content="product" />
-    <meta property="og:title" content={`${product.name} | Příslušenství Starlink`} />
+    <meta property="og:title" content={`${displayName} | Starlink Accessories`} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(product.image.src, Astro.site ?? Astro.url).href} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -514,13 +435,13 @@ const miniTravelKitDescription = `<p><em>*Cena zahrnuje dopravu a manipulaci.</e
     <main class="product-detail-page">
       <div class="product-detail-layout">
         <div class="product-detail-media">
-          <a class="product-detail-back" href="/accessories"><span aria-hidden="true">‹</span> Příslušenství</a>
-          <div class="product-detail-visual"><img src={product.image.src} alt={product.name} /></div>
+          <a class="product-detail-back" href="/accessories"><span aria-hidden="true">‹</span> Accessories</a>
+          <div class="product-detail-visual"><img src={product.image.src} alt={displayName} /></div>
         </div>
         <article class="product-detail-content">
-          <h1>{product.name}</h1>
-          <p class="product-detail-price">{product.price}</p>
-          <a class="product-detail-buy" href={affiliateUrl} rel="sponsored">Koupit</a>
+          <h1>{displayName}</h1>
+          <p class="product-detail-price">{formatAccessoryPrice(product.price)}</p>
+          <a class="product-detail-buy" href={affiliateUrl} rel="sponsored">Shop on Starlink</a>
           {isRouter3 ? (
             <div class="product-detail-description" set:html={router3Description} />
           ) : isRouterMini ? (
@@ -603,8 +524,8 @@ const miniTravelKitDescription = `<p><em>*Cena zahrnuje dopravu a manipulaci.</e
             <div class="product-detail-description" set:html={miniTravelKitDescription} />
           ) : (
             <div class="product-detail-description">
-              <p>Podrobnosti o kompatibilitě, dostupnosti a specifikacích tohoto produktu najdete v obchodě Starlink.</p>
-              <p>Před nákupem ověřte, že je příslušenství vhodné pro vaše zařízení a způsob instalace.</p>
+              <p>See the Starlink Shop for compatibility, availability and product specifications.</p>
+              <p>Before purchasing, confirm that the accessory is right for your device and installation setup.</p>
             </div>
           )}
         </article>

@@ -3,7 +3,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 ---
 
 <!doctype html>
-<html lang="cs">
+<html lang="en-CA">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,7 +11,7 @@ import SiteHeader from '../components/SiteHeader.astro';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="description" content="Spusťte měření rychlosti svého internetového připojení." />
+    <meta name="description" content="Measure the speed of your internet connection." />
     <title>Starlink</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -81,31 +81,31 @@ import SiteHeader from '../components/SiteHeader.astro';
   <body>
     <SiteHeader />
     <main>
-      <section class="test-panel" aria-label="Připraveno ke spuštění testu rychlosti">
-        <div class="panel-top"><span>Test připojení</span><span class="status"><i class="status-dot"></i> <span id="test-status" aria-live="polite">Připraveno</span></span></div>
+      <section class="test-panel" aria-label="Ready to start an internet speed test">
+        <div class="panel-top"><span>Connection test</span><span class="status"><i class="status-dot"></i> <span id="test-status" aria-live="polite">Ready</span></span></div>
         <div class="panel-content">
           <div class="gauge-area">
-            <div class="gauge is-ready" role="button" tabindex="0" aria-label="Spustit měření rychlosti internetu" aria-disabled="false">
+            <div class="gauge is-ready" role="button" tabindex="0" aria-label="Start internet speed test" aria-disabled="false">
               <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="gauge-track" cx="50" cy="50" r="43"/><circle class="gauge-pulse" cx="50" cy="50" r="43"/></svg>
-              <div class="gauge-center"><div class="gauge-value is-prompt" id="download-main">Spustit</div><div class="gauge-unit" id="gauge-unit" hidden>Mbps</div><div class="gauge-label" id="gauge-label" hidden>Rychlost stahování</div></div>
+              <div class="gauge-center"><div class="gauge-value is-prompt" id="download-main">Start</div><div class="gauge-unit" id="gauge-unit" hidden>Mbps</div><div class="gauge-label" id="gauge-label" hidden>Download speed</div></div>
             </div>
           </div>
-          <div class="reference-heading">Tvůj internet:</div>
-          <div class="metrics" aria-label="Měřené hodnoty se zobrazí po spuštění">
-            <div class="metric"><div class="transfer-content"><div class="metric-icon" aria-hidden="true">↓</div><div class="metric-copy"><div class="metric-name">Stahování</div><div class="metric-reading" id="download-result">—<span>Mbps</span></div></div><div class="transfer-progress download-progress" aria-hidden="true"><span></span></div></div></div>
-            <div class="metric"><div class="transfer-content"><div class="metric-icon" aria-hidden="true">↑</div><div class="metric-copy"><div class="metric-name">Odesílání</div><div class="metric-reading" id="upload-result">—<span>Mbps</span></div></div><div class="transfer-progress upload-progress" aria-hidden="true"><span></span></div></div></div>
-            <div class="metric"><div class="metric-icon" aria-hidden="true">◷</div><div class="metric-copy"><div class="metric-name">Odezva</div><div class="metric-reading" id="latency-result">—<span>ms</span></div></div><svg class="spark" viewBox="0 0 80 30" aria-hidden="true"><polyline points="1,12 9,13 15,12 21,14 28,12 34,13 41,11 49,12 55,13 63,11 69,12 79,11"/></svg></div>
+          <div class="reference-heading">Your internet:</div>
+          <div class="metrics" aria-label="Measured values will appear after you start the test">
+            <div class="metric"><div class="transfer-content"><div class="metric-icon" aria-hidden="true">↓</div><div class="metric-copy"><div class="metric-name">Download</div><div class="metric-reading" id="download-result">—<span>Mbps</span></div></div><div class="transfer-progress download-progress" aria-hidden="true"><span></span></div></div></div>
+            <div class="metric"><div class="transfer-content"><div class="metric-icon" aria-hidden="true">↑</div><div class="metric-copy"><div class="metric-name">Upload</div><div class="metric-reading" id="upload-result">—<span>Mbps</span></div></div><div class="transfer-progress upload-progress" aria-hidden="true"><span></span></div></div></div>
+            <div class="metric"><div class="metric-icon" aria-hidden="true">◷</div><div class="metric-copy"><div class="metric-name">Latency</div><div class="metric-reading" id="latency-result">—<span>ms</span></div></div><svg class="spark" viewBox="0 0 80 30" aria-hidden="true"><polyline points="1,12 9,13 15,12 21,14 28,12 34,13 41,11 49,12 55,13 63,11 69,12 79,11"/></svg></div>
           </div>
           <div class="reference-heading starlink-heading">Starlink internet:</div>
-          <div class="reference-metrics" aria-label="Orientační rychlosti Starlinku">
-            <div class="metric"><div class="metric-icon" aria-hidden="true">&#8595;</div><div class="metric-copy"><div class="metric-name">Stahování</div><div class="metric-reading">200<span>Mbps</span></div></div></div>
-            <div class="metric"><div class="metric-icon" aria-hidden="true">&#8593;</div><div class="metric-copy"><div class="metric-name">Odesílání</div><div class="metric-reading">30<span>Mbps</span></div></div></div>
-            <div class="metric"><div class="metric-icon" aria-hidden="true">◷</div><div class="metric-copy"><div class="metric-name">Odezva</div><div class="metric-reading">25<span>ms</span></div></div></div>
+          <div class="reference-metrics" aria-label="Typical Starlink speeds">
+            <div class="metric"><div class="metric-icon" aria-hidden="true">&#8595;</div><div class="metric-copy"><div class="metric-name">Download</div><div class="metric-reading">200<span>Mbps</span></div></div></div>
+            <div class="metric"><div class="metric-icon" aria-hidden="true">&#8593;</div><div class="metric-copy"><div class="metric-name">Upload</div><div class="metric-reading">30<span>Mbps</span></div></div></div>
+            <div class="metric"><div class="metric-icon" aria-hidden="true">◷</div><div class="metric-copy"><div class="metric-name">Latency</div><div class="metric-reading">25<span>ms</span></div></div></div>
           </div>
-          <div class="start-row"><button class="start-button" id="start-test" type="button">Spustit měření <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
+          <div class="start-row"><button class="start-button" id="start-test" type="button">Start test <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
         </div>
       </section>
-      <p class="variation-note">Naměřené i orientační hodnoty se mohou lišit podle lokality, tarifu a aktuálního vytížení sítě.</p>
+      <p class="variation-note">Measured and typical speeds may vary by location, plan and current network demand.</p>
     </main>
     <script>
       import SpeedTest from '@cloudflare/speedtest';
@@ -136,7 +136,7 @@ import SiteHeader from '../components/SiteHeader.astro';
       const formatSpeed = (bps) => {
         if (typeof bps !== 'number' || !Number.isFinite(bps)) return null;
         const mbps = bps / 1_000_000;
-        return mbps >= 100 ? Math.round(mbps).toLocaleString('cs-CZ') : mbps.toFixed(1).replace('.', ',');
+        return mbps >= 100 ? Math.round(mbps).toLocaleString('en-CA') : mbps.toFixed(1);
       };
       const formatLatency = (ms) => typeof ms === 'number' && Number.isFinite(ms) ? `${ms.toFixed(0)}<span>ms</span>` : null;
 
@@ -159,9 +159,9 @@ import SiteHeader from '../components/SiteHeader.astro';
         const isDownload = type === 'download';
         if (!isDownload) {
           downloadMain.textContent = '—';
-          gaugeLabel.textContent = 'Rychlost odesílání';
+          gaugeLabel.textContent = 'Upload speed';
         } else {
-          gaugeLabel.textContent = 'Rychlost stahování';
+          gaugeLabel.textContent = 'Download speed';
         }
         const engine = new SpeedTest({
           autoStart: false,
@@ -185,14 +185,14 @@ import SiteHeader from '../components/SiteHeader.astro';
         });
         engine.onRunningChange = (running) => {
           if (!running) return;
-          status.textContent = isDownload ? 'Měří se stahování' : 'Měří se odesílání';
+          status.textContent = isDownload ? 'Measuring download' : 'Measuring upload';
           statusDot.style.background = '#6dcaff';
           statusDot.style.boxShadow = '0 0 12px rgba(109,202,255,.8)';
         };
         engine.onResultsChange = () => updateResults(engine.results, isDownload);
         engine.onPhaseChange = ({ measurement }) => {
-          if (measurement.type === 'latency') status.textContent = 'Měří se odezva';
-          else status.textContent = isDownload ? 'Měří se stahování' : 'Měří se odesílání';
+          if (measurement.type === 'latency') status.textContent = 'Measuring latency';
+          else status.textContent = isDownload ? 'Measuring download' : 'Measuring upload';
           if (measurement.type === 'download') document.querySelector('.metrics').classList.add('is-downloading');
           if (measurement.type === 'upload') document.querySelector('.metrics').classList.add('is-uploading');
         };
@@ -211,7 +211,7 @@ import SiteHeader from '../components/SiteHeader.astro';
           gaugeControl.classList.add('is-ready');
           gaugeUnit.hidden = true;
           gaugeLabel.hidden = true;
-          status.textContent = hasResults ? 'Měření dokončeno' : 'Měření se nezdařilo';
+          status.textContent = hasResults ? 'Test complete' : 'Test failed';
           statusDot.style.background = hasResults ? '#8ed8bd' : '#f0a18d';
           statusDot.style.boxShadow = 'none';
           startButton.disabled = false;

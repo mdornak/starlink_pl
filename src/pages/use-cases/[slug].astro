@@ -2,14 +2,14 @@
 import LandingHero from '../../components/LandingHero.astro';
 
 const useCases = [
-  { slug: 'home-internet', name: 'Pro domácnost', description: 'Vysokorychlostní internet pro domácnost.' },
-  { slug: 'travel-internet', name: 'Na cesty', description: 'Spolehlivé vysokorychlostní připojení doma i na cestách.' },
+  { slug: 'home-internet', name: 'Home Internet', description: 'High-speed internet for your home.' },
+  { slug: 'travel-internet', name: 'Travel', description: 'Reliable high-speed internet at home and on the go.' },
 ];
 
 export function getStaticPaths() {
   const paths = [
-    { slug: 'home-internet', name: 'Pro domácnost', description: 'Vysokorychlostní internet pro domácnost.' },
-    { slug: 'travel-internet', name: 'Na cesty', description: 'Spolehlivé vysokorychlostní připojení doma i na cestách.' },
+    { slug: 'home-internet', name: 'Home Internet', description: 'High-speed internet for your home.' },
+    { slug: 'travel-internet', name: 'Travel', description: 'Reliable high-speed internet at home and on the go.' },
   ];
   return paths.map((useCase) => ({ params: { slug: useCase.slug }, props: { useCase } }));
 }
@@ -18,7 +18,7 @@ const { useCase } = Astro.props;
 const affiliateUrl = 'https://www.starlink.com/';
 ---
 <!doctype html>
-<html lang="cs">
+<html lang="en-CA">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -26,7 +26,7 @@ const affiliateUrl = 'https://www.starlink.com/';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="description" content={`${useCase.name}: ${useCase.description}. Informace o možnostech připojení Starlink.`} />
+    <meta name="description" content={`${useCase.name}: ${useCase.description} Learn about Starlink internet options.`} />
     <title>Starlink</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
