@@ -1,6 +1,4 @@
 import type { APIRoute } from 'astro';
-import { allAccessories } from '../data/accessories';
-
 const site = 'https://internetstarlink.ca';
 const useCaseSlugs = ['home-internet', 'travel-internet'];
 const articleSlugs = ['satellite-internet-safety', 'dish-placement', 'travel-internet-tips'];
@@ -9,12 +7,10 @@ export const GET: APIRoute = () => {
   const paths = [
     '/',
     '/pricing',
-    '/accessories',
     '/speed-test',
     ...useCaseSlugs.map((slug) => `/use-cases/${slug}`),
     '/blog',
     ...articleSlugs.map((slug) => `/blog/${slug}`),
-    ...allAccessories.map((product) => `/accessories/${product.slug}`),
   ];
 
   const urls = [...new Set(paths)]
