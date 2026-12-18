@@ -1,5 +1,6 @@
 ---
 import LandingHero from '../../components/LandingHero.astro';
+import { getCanonicalUrl } from '../../utils/canonical';
 
 const useCases = [
   { slug: 'home-internet', name: 'Home Internet', description: 'High-speed internet for your home.' },
@@ -16,12 +17,14 @@ export function getStaticPaths() {
 
 const { useCase } = Astro.props;
 const affiliateUrl = 'https://www.starlink.com/';
+const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
 ---
 <!doctype html>
 <html lang="en-CA">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href={canonicalUrl} />
     <meta name="theme-color" content="#05080d" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />

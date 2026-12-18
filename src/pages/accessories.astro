@@ -1,14 +1,17 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
 import accessoriesImage from '../../prislusenstvi.webp';
+import { getCanonicalUrl } from '../utils/canonical';
 import { personalDevices, businessDevices, moreDevices, v5Accessories, miniAccessories, miniXAccessories, standard4Accessories, standard4XAccessories, performance3Accessories, enterpriseAccessories, standardRoundAccessories, actuatedAccessories, performance1Accessories, performance2Accessories, getAccessorySlug, getAccessoryDisplayName, formatAccessoryPrice } from '../data/accessories';
 const affiliateUrl = 'https://www.starlink.com/';
+const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
 ---
 <!doctype html>
 <html lang="en-CA">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href={canonicalUrl} />
     <meta name="theme-color" content="#05080d" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />

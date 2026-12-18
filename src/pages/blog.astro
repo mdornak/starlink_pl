@@ -1,6 +1,9 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
 import blogBackground from '../../blog_landing_page.webp';
+import { getCanonicalUrl } from '../utils/canonical';
+
+const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
 
 const articles = [
   {
@@ -41,6 +44,7 @@ const articles = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href={canonicalUrl} />
     <meta name="theme-color" content="#05080d" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />

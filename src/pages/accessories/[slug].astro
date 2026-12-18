@@ -1,6 +1,7 @@
 ---
 import SiteHeader from '../../components/SiteHeader.astro';
 import { allAccessories, getAccessoryDisplayName, formatAccessoryPrice } from '../../data/accessories';
+import { getCanonicalUrl } from '../../utils/canonical';
 
 const affiliateUrl = 'https://www.starlink.com/';
 
@@ -12,6 +13,7 @@ export function getStaticPaths() {
 }
 
 const { product } = Astro.props;
+const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
 const isRouter3 = product.name === 'Router 3 | Starlink V4 nebo V5, Mini';
 const isRouterMini = product.name === 'Router Mini';
 const isCable45 = product.name === 'Kabel Starlink 45 m';
@@ -388,6 +390,7 @@ const miniTravelKitDescription = `<p><em>*Price includes shipping and handling.<
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href={canonicalUrl} />
     <meta name="theme-color" content="#05080d" />
     <meta name="description" content={description} />
     <meta property="og:type" content="product" />

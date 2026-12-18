@@ -1,5 +1,6 @@
 ---
 import SiteHeader from '../../components/SiteHeader.astro';
+import { getCanonicalUrl } from '../../utils/canonical';
 
 export function getStaticPaths() {
   const articles = [
@@ -126,6 +127,7 @@ export function getStaticPaths() {
 }
 
 const { article } = Astro.props;
+const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -144,6 +146,7 @@ const structuredData = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href={canonicalUrl} />
     <meta name="theme-color" content="#05080d" />
     <meta name="description" content={article.description} />
     <meta property="og:type" content="article" />
