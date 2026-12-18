@@ -2,14 +2,14 @@
 import LandingHero from '../../components/LandingHero.astro';
 
 const useCases = [
-  { slug: 'pro-domacnost', name: 'Pro domácnost', description: 'Vysokorychlostní internet pro domácnost.' },
-  { slug: 'na-cesty', name: 'Na cesty', description: 'Spolehlivé vysokorychlostní připojení doma i na cestách.' },
+  { slug: 'home-internet', name: 'Pro domácnost', description: 'Vysokorychlostní internet pro domácnost.' },
+  { slug: 'travel-internet', name: 'Na cesty', description: 'Spolehlivé vysokorychlostní připojení doma i na cestách.' },
 ];
 
 export function getStaticPaths() {
   const paths = [
-    { slug: 'pro-domacnost', name: 'Pro domácnost', description: 'Vysokorychlostní internet pro domácnost.' },
-    { slug: 'na-cesty', name: 'Na cesty', description: 'Spolehlivé vysokorychlostní připojení doma i na cestách.' },
+    { slug: 'home-internet', name: 'Pro domácnost', description: 'Vysokorychlostní internet pro domácnost.' },
+    { slug: 'travel-internet', name: 'Na cesty', description: 'Spolehlivé vysokorychlostní připojení doma i na cestách.' },
   ];
   return paths.map((useCase) => ({ params: { slug: useCase.slug }, props: { useCase } }));
 }
@@ -50,6 +50,6 @@ const affiliateUrl = 'https://www.starlink.com/';
     </style>
   </head>
   <body>
-    <LandingHero extended useTravelImages={useCase.slug === 'na-cesty'} />
+    <LandingHero extended useTravelImages={useCase.slug === 'travel-internet'} />
   </body>
 </html>

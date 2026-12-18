@@ -234,6 +234,65 @@ export const performance2Accessories = [
   { name: 'Adaptér na trubky – šedý | Performance (2. generace)', price: '2 662,00 Kč', image: performance2PipeAdapterImage },
   { name: 'Klínový držák – šedý | Performance (2. generace)', price: '2 300,00 Kč', image: performance2WedgeMountImage },
 ];
+const englishAccessorySlugs: Record<string, string> = {
+  'adapter-do-auta-mini': 'car-adapter-mini',
+  'adapter-na-trubky-performance-3-generace': 'pipe-adapter-performance-3rd-gen',
+  'adapter-na-trubky-sedy-performance-2-generace': 'gray-pipe-adapter-performance-2nd-gen',
+  'adapter-na-trubky-standard-4-nebo-4-x': 'pipe-adapter-standard-4-or-4-x',
+  'adapter-pro-zmenu-drzaku-standard-s-pohonem-na-standard-4-nebo-4-x': 'standard-actuated-mount-conversion-adapter',
+  'cestovni-sada-mini': 'travel-kit-mini',
+  'dc-dc-power-supply-standard-4-x': 'dc-dc-power-supply-standard-4-x',
+  'dlouhy-drzak-na-stenu-performance-1-generace-standard-s-pohonem': 'long-wall-mount-performance-1st-gen-actuated-standard',
+  'drzak-na-stenu-mini': 'wall-mount-mini',
+  'drzak-na-stenu-performance-3-generace': 'wall-mount-performance-3rd-gen',
+  'drzak-na-stenu-standard-4-nebo-4-x': 'wall-mount-standard-4-or-4-x',
+  'drzak-na-strechu-standard-4-nebo-4-x': 'roof-mount-standard-4-or-4-x',
+  'drzak-na-stresni-nosic-mini': 'roof-rack-mount-mini',
+  'drzak-na-stresni-nosic-standard-4-nebo-4-x': 'roof-rack-mount-standard-4-or-4-x',
+  'drzak-pro-mobilitu-mini': 'mobility-mount-mini',
+  'drzak-pro-mobilitu-standard-4-nebo-4-x': 'mobility-mount-standard-4-or-4-x',
+  'drzak-routeru-3': 'router-3-mount',
+  enterprise: 'enterprise',
+  'ethernetovy-adapter-performance-1-a-2-generace-standard-s-pohonem': 'ethernet-adapter-performance-1st-2nd-gen-actuated-standard',
+  'ethernetovy-kabel-starlink-mini-15-m': 'ethernet-cable-starlink-mini-15m',
+  'ethernetovy-kabel-starlink-performance-3-generace-5-m': 'ethernet-cable-starlink-performance-3rd-gen-5m',
+  'kabel-starlink-15-m': 'starlink-cable-15m',
+  'kabel-starlink-45-m': 'starlink-cable-45m',
+  'kabel-starlink-performance-3-generace-25-m': 'starlink-performance-cable-3rd-gen-25m',
+  'kabel-starlink-performance-3-generace-50-m': 'starlink-performance-cable-3rd-gen-50m',
+  'kabel-starlink-performance-3-generace-5-m': 'starlink-performance-cable-3rd-gen-5m',
+  'klinovy-drzak-performance-3-generace': 'wedge-mount-performance-3rd-gen',
+  'klinovy-drzak-sedy-performance-2-generace': 'gray-wedge-mount-performance-2nd-gen',
+  'kratky-drzak-na-stenu-performance-1-generace-standard-s-pohonem': 'short-wall-mount-performance-1st-gen-actuated-standard',
+  mini: 'mini',
+  'mini-x': 'mini-x',
+  'napajeci-kabel-starlink-mini-pro-stejnosmerny-proud-15-m': 'starlink-mini-dc-power-cable-15m',
+  'napajeci-kabel-starlink-pro-stejnosmerny-proud-30-m': 'starlink-dc-power-cable-30m',
+  'otocny-drzak-mini': 'pivot-mount-mini',
+  'otocny-drzak-performance-1-generace-standard-s-pohonem': 'pivot-mount-performance-1st-gen-actuated-standard',
+  'otocny-drzak-standard-4-a-4-x-starlink-enterprise': 'pivot-mount-standard-4-4-x-enterprise',
+  'performance-1-gen': 'performance-1st-gen',
+  'performance-2-gen': 'performance-2nd-gen',
+  'performance-3-gen': 'performance-3rd-gen',
+  'plochy-drzak-performance-3-generace': 'flat-mount-performance-3rd-gen',
+  'pokrocily-napajeci-zdroj-performance-3-generace-standard-4-standard-4-x': 'advanced-power-supply-performance-3rd-gen-standard-4-standard-4-x',
+  'power-supply-mount-standard-4-x': 'power-supply-mount-standard-4-x',
+  'router-3-bez-zdroje-performance-3-generace': 'router-3-without-power-supply-performance-3rd-gen',
+  'router-3-mount-standard-4-x': 'router-3-mount-standard-4-x',
+  'router-3-starlink-v4-nebo-v5-mini': 'router-3-starlink-v4-or-v5-mini',
+  'router-mini': 'router-mini',
+  'sada-pro-vedeni-kabelu': 'cable-routing-kit',
+  'sada-pro-vedeni-v-cihlach': 'masonry-cable-routing-kit',
+  'standard-4': 'standard-4',
+  'standard-4-x': 'standard-4-x',
+  'standard-kruhovy': 'round-standard',
+  'standard-s-pohonem': 'actuated-standard',
+  'starlink-v5': 'starlink-v5',
+  'usb-c-kabel-5-m-pro-starlink-mini': 'usb-c-cable-starlink-mini-5m',
+  'vodotesny-drzak-pod-sindele-standard-s-pohonem-performance-1-generace': 'waterproof-shingle-mount-actuated-standard-performance-1st-gen',
+  'zakladna-ramu-x-standard-4-nebo-4-x-enterprise': 'x-frame-base-standard-4-or-4-x-enterprise',
+};
+
 export const allAccessories = (() => {
   const uniqueByName = new Map<string, (typeof v5Accessories)[number]>();
   for (const product of [...v5Accessories, ...miniAccessories, ...miniXAccessories, ...standard4Accessories, ...standard4XAccessories, ...performance3Accessories, ...enterpriseAccessories, ...standardRoundAccessories, ...actuatedAccessories, ...performance1Accessories, ...performance2Accessories]) {
@@ -241,7 +300,8 @@ export const allAccessories = (() => {
   }
   const usedSlugs = new Set<string>();
   return [...uniqueByName.values()].map((product) => {
-    const baseSlug = product.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'produkt';
+    const czechSlug = product.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'product';
+    const baseSlug = englishAccessorySlugs[czechSlug] ?? 'product';
     let slug = baseSlug;
     let suffix = 2;
     while (usedSlugs.has(slug)) slug = `${baseSlug}-${suffix++}`;
@@ -251,4 +311,4 @@ export const allAccessories = (() => {
 })();
 
 export const getAccessorySlug = (name: string) =>
-  allAccessories.find((item) => item.name === name)?.slug ?? 'produkt';
+  allAccessories.find((item) => item.name === name)?.slug ?? 'product';
