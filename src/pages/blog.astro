@@ -1,0 +1,120 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import blogBackground from '../../blog_landing_page.webp';
+
+const articles = [
+  {
+    id: 'satelitni-internet',
+    date: '6. října 2026',
+    category: 'Bezpečnost ve vesmíru',
+    title: 'Bezpečnost ve vesmíru: potřeba lepšího sdílení dat mezi provozovateli na nízké oběžné dráze Země',
+    excerpt: 'Pro bezpečný provoz na nízké oběžné dráze je důležité sdílet přesná data o poloze a plánovaných manévrech satelitů.',
+    image: 'https://pbs.twimg.com/media/GyStjxdbkAAS-9E.jpg',
+    alt: 'Satelity Starlink s obzorem Země v pozadí',
+    body: 'Společnost SpaceX provozuje největší satelitní konstelaci, jaká byla kdy vybudována, s více než 11 000 satelity Starlink na nízké oběžné dráze Země (LEO). Na konci září 2026 jsme vypustili prvních 26 satelitů Starlink V3 – naše nejnovější satelity Starlink, které výrazně zvýší kapacitu pro uživatele a umožní nám výrazně rozšířit konstelaci. Společnost SpaceX plánuje provozovat až 100 000 satelitů Starlink a až 1 milion satelitů Starmind AI, aby uspokojila rostoucí poptávku po širokopásmovém připojení a supervýkonném výpočetním výkonu. Toho dosáhneme bezpečně a ve velkém měřítku s využitím špičkových standardů bezpečnosti ve vesmíru, které jsme dosud vyvinuli.',
+  },
+  {
+    id: 'umisteni-anteny',
+    date: '22. září 2026',
+    category: 'Praktický průvodce',
+    title: 'Kam umístit anténu, aby měla dobrý výhled na oblohu',
+    excerpt: 'Pár věcí, které je dobré promyslet ještě před instalací vybavení.',
+    image: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=85',
+    alt: 'Dřevěná chata v horské zimní krajině',
+    body: 'Nejdřív si v aplikaci nebo při instalaci ověřte, zda vybrané místo nabízí dostatečně otevřený výhled. Myslete také na bezpečné uchycení, dostupnost napájení a cestu kabelu dovnitř. Umístění na střeše může nabídnout volnější obzor, ale vhodné místo závisí na konkrétní stavbě. Vždy postupujte podle pokynů výrobce a použijte stabilní montáž.',
+  },
+  {
+    id: 'pripojeni-na-cestach',
+    date: '5. srpna 2026',
+    category: 'Na cestách',
+    title: 'Internet na cestách: co zvážit před odjezdem',
+    excerpt: 'Pokrytí, napájení a umístění zařízení. Připravte si připojení předem.',
+    image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85',
+    alt: 'Otevřená krajina při západu slunce',
+    body: 'Před cestou si ověřte podmínky služby pro cílovou oblast a způsob použití. Promyslete zdroj napájení, prostor pro bezpečné uložení vybavení i místo, kde bude mít anténa otevřený výhled. Dostupnost a podmínky se mohou lišit podle lokality a zvoleného tarifu, proto si aktuální informace vždy potvrďte u poskytovatele.',
+  },
+];
+---
+
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#05080d" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="description" content="Průvodci a tipy pro satelitní internet, jeho instalaci a používání doma i na cestách." />
+    <title>Starlink</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style is:global>
+      :root { color-scheme:dark; --ink:#f7f8fb; --line:rgba(255,255,255,.14); --blue:#a8d7ff; }
+      * { box-sizing:border-box; }
+      html { scrollbar-gutter:stable; }
+      html { scroll-behavior:smooth; }
+      body { margin:0; color:var(--ink); background:#000; font-family:'DM Sans',sans-serif; }
+      a { color:inherit; text-decoration:none; }
+      .blog-cover { position:relative; z-index:0; width:100%; height:100vh; height:100svh; margin-top:-90px; overflow:hidden; }
+      .blog-cover img { position:absolute; inset:0; z-index:0; display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
+      .blog-cover::after { content:''; position:absolute; inset:0; z-index:1; background:rgba(0,0,0,.2); pointer-events:none; }
+      .blog-cover-copy { position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding-left:max(32px,calc((100% - 1300px)/2)); color:#fff; }
+      .blog-cover h1 { max-width:none; margin:0 0 8px; color:#fff; font:700 clamp(42px,6vw,64px)/1.1 'Manrope',sans-serif; letter-spacing:-.035em; }
+      .blog-cover p { margin:0; color:#e0e0e0; font-size:17px; line-height:1.55; }
+      .blog-cover p a { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+      .page { width:min(1150px,calc(100% - 48px)); margin:auto; padding:76px 0 90px; }
+      .eyebrow { color:var(--blue); font-size:11px; text-transform:uppercase; letter-spacing:.2em; font-weight:700; }
+      h1 { font:700 clamp(46px,7vw,78px)/1.02 'Manrope',sans-serif; letter-spacing:-.06em; max-width:790px; margin:17px 0 18px; }
+      .intro { color:#b6c0cd; font-size:16px; line-height:1.75; max-width:640px; margin:0 0 48px; }
+      .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+      .article-card { overflow:hidden; border:1px solid var(--line); border-radius:5px; background:rgba(255,255,255,.025); transition:transform .2s,border-color .2s; }
+      .article-card:hover { transform:translateY(-4px); border-color:rgba(210,210,210,.42); }
+      .thumb { aspect-ratio:1.62; background-size:cover; background-position:center; position:relative; }
+      .thumb:after { content:''; position:absolute; inset:0; background:linear-gradient(0deg,rgba(0,0,0,.4),transparent 65%); }
+      .article-copy { padding:21px 22px 24px; }.category { color:var(--blue); font-size:10px; text-transform:uppercase; letter-spacing:.15em; font-weight:700; }
+      h2 { font:600 21px/1.3 'Manrope',sans-serif; letter-spacing:-.025em; margin:13px 0 10px; }.article-copy p { color:#aab6c3; font-size:13px; line-height:1.65; margin:0 0 18px; }
+      .read-link { color:#f3f6fa; font-size:12px; font-weight:700; }.read-link span { color:var(--blue); margin-left:6px; }
+      .reading { margin-top:0; border-top:0; display:grid; gap:110px; }
+      .story { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1fr); gap:48px; align-items:center; padding:0 0 64px; border-bottom:0; scroll-margin-top:30px; }
+      .story-copy { min-width:0; }
+      .story h2 { font:700 clamp(34px,3.2vw,46px)/1.08 'Manrope',sans-serif; letter-spacing:-.04em; max-width:560px; margin:0 0 18px; }
+      .story-date { display:block; color:#d0d0d0; font-size:15px; margin-bottom:24px; }
+      .story p { color:#c2c2c2; max-width:560px; font-size:16px; line-height:1.7; margin:0 0 28px; }
+      .story-image { display:block; width:100%; aspect-ratio:1.6; object-fit:cover; border-radius:6px; }
+      .read-link { display:inline-flex; min-width:135px; min-height:36px; align-items:center; justify-content:center; padding:9px 24px; border-radius:5px; background:#fff; color:#101010; font-size:13px; font-weight:700; }
+      .read-link:hover { background:#e5e5e5; }
+      .disclosure { margin-top:60px; padding-top:22px; border-top:1px solid var(--line); color:#8995a2; font-size:11px; line-height:1.7; }
+      @media(max-width:850px) { .story { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; }.story h2 { font-size:clamp(30px,4vw,40px); } }
+      @media(max-width:760px) { .blog-cover { margin-top:-72px; }.blog-cover-copy { padding:0 24px; }.blog-cover h1 { font-size:clamp(38px,9vw,54px); }.blog-cover p { font-size:15px; } }
+      @media(max-width:600px) { .page { width:calc(100% - 34px); padding:55px 0 65px; }.intro { font-size:14px; margin-bottom:32px; }.story { grid-template-columns:1fr; gap:24px; padding-bottom:36px; }.story-copy { order:1; }.story-image { order:2; aspect-ratio:1.5; }.story h2 { font-size:clamp(30px,8vw,40px); }.story p { font-size:14px; } }
+      @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; }.article-card { transition:none; } }
+    </style>
+  </head>
+  <body>
+    <SiteHeader />
+    <div class="blog-cover">
+      <img src={blogBackground.src} alt="" aria-hidden="true" />
+      <div class="blog-cover-copy">
+        <h1>Novinky Starlink</h1>
+        <p>Přihlaste se k odběru e-mailových novinek Starlink.</p>
+      </div>
+    </div>
+    <main class="page">
+      <section class="reading" aria-label="Články">
+        {articles.map((article) => (
+          <article class="story" id={article.id}>
+            <div class="story-copy">
+              <h2>{article.title}</h2>
+              <time class="story-date">{article.date}</time>
+              <p>{article.body}</p>
+              <a class="read-link" href={`/blog/${article.id}`}>Přečíst více</a>
+            </div>
+            <img class="story-image" src={article.image} alt={article.alt} loading="lazy" />
+          </article>
+        ))}
+      </section>
+    </main>
+  </body>
+</html>

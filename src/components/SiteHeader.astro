@@ -1,0 +1,48 @@
+---
+const affiliateUrl = 'https://www.starlink.com/';
+const currentPath = Astro.url.pathname;
+import '../styles/site-header.css';
+---
+
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Starlink, úvod">STARLINK</a>
+  <nav class="main-nav" aria-label="Hlavní navigace">
+    <details class="nav-dropdown" class:is-active={currentPath === '/' || currentPath.startsWith('/pouziti/')}>
+      <summary class="nav-item" aria-current={currentPath === '/' || currentPath.startsWith('/pouziti/') ? 'page' : undefined}>Použití<span class="chevron"></span></summary>
+      <div class="submenu">
+        <a class="submenu-link" href="/pouziti/pro-domacnost"><strong>Pro domácnost</strong><span>Vysokorychlostní internet pro domácnost</span></a>
+        <a class="submenu-link" href="/pouziti/na-cesty"><strong>Na cesty</strong><span>Spolehlivé připojení doma i na cestách</span></a>
+      </div>
+    </details>
+    <a class="nav-item" href="/prislusenstvi" aria-current={currentPath.startsWith('/prislusenstvi') ? 'page' : undefined}>Příslušenství</a>
+    <a class="nav-item" href="/blog" aria-current={currentPath.startsWith('/blog') ? 'page' : undefined}>Blog</a>
+    <a class="nav-item" href="/speedtest" aria-current={currentPath === '/speedtest' ? 'page' : undefined}>Speedtest</a>
+    <a class="nav-item" href="/cenik" aria-current={currentPath === '/cenik' ? 'page' : undefined}>Ceník</a>
+  </nav>
+</header>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('.site-header .nav-dropdown').forEach((dropdown) => {
+    const summary = dropdown.querySelector('summary');
+    let pinnedOpen = false;
+
+    dropdown.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse' && !pinnedOpen) dropdown.open = true;
+    });
+    dropdown.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse' && !pinnedOpen) dropdown.open = false;
+    });
+    summary?.addEventListener('click', (event) => {
+      event.preventDefault();
+      pinnedOpen = !pinnedOpen;
+      dropdown.open = pinnedOpen;
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (!dropdown.contains(event.target as Node)) {
+        pinnedOpen = false;
+        dropdown.open = false;
+      }
+    });
+  });
+</script>
+

@@ -1,0 +1,536 @@
+---
+const affiliateUrl = 'https://www.starlink.com/';
+import SiteHeader from './SiteHeader.astro';
+import heroImage from '../../maindiv.webp';
+import travelImage from '../../pro domacnost/picture2.webp';
+import campingImage from '../../pro domacnost/picture5.webp';
+import sailingImage from '../../pro domacnost/picture4.png';
+import internationalImage from '../../pro domacnost/picture1.png';
+import roadTripImage from '../../na cesty/v4_van_in_mountains.webp';
+import nightCampingImage from '../../na cesty/5af11b28-0ae2-4d82-9656-fbd63f5204f2.webp';
+import roamCampingNightImage from '../../na cesty/roam_camping_night.webp';
+import boatCallImage from '../../na cesty/boat_video_phone_call.webp';
+import travelAuroraImage from '../../na cesty/4af36ad5-bfb9-4c92-8b0e-ef96692df372.webp';
+import movingImage from '../../na cesty/boat_on_water.webp';
+import weatherImage from '../../na cesty/28a531f7-17cd-4e4a-8b92-63b4a8974713.webp';
+import trialImage from '../../na cesty/mini_norway_loft.webp';
+import homeTrialImage from '../../pro domacnost/picture6.webp';
+const { extended = false, useTravelImages = false } = Astro.props;
+---
+<style is:global>
+      :root { color-scheme:dark; --ink:#f7f8fb; --line:rgba(255,255,255,.16); --blue:#a8d7ff; }
+      * { box-sizing:border-box; }
+      html { scroll-behavior:smooth; scrollbar-gutter:stable; }
+      body { margin:0; color:var(--ink); background:#05080d; font-family:'DM Sans',sans-serif; }
+      a { color:inherit; text-decoration:none; }
+      .hero-wrap { min-height:100svh; position:relative; isolation:isolate; overflow:hidden; background:radial-gradient(ellipse at 82% 36%,rgba(29,39,62,.42),transparent 23%),radial-gradient(ellipse at 59% 78%,rgba(14,29,49,.38),transparent 26%),#03060b; }
+      .hero-wrap--extended .hero { transform:translateY(-56px); }
+      .roaming-info { position:relative; isolation:isolate; overflow:hidden; margin-top:-112px; padding:0 24px 42px; background:#000; }
+      .roaming-info::before { content:''; position:absolute; z-index:-1; inset:0; pointer-events:none; opacity:.34; background:radial-gradient(circle at 5% 16%,#b5c5d8 0 1px,transparent 1.5px),radial-gradient(circle at 19% 34%,#b5c5d8 0 1px,transparent 1.5px),radial-gradient(circle at 37% 10%,#b5c5d8 0 1px,transparent 1.5px),radial-gradient(circle at 58% 28%,#b5c5d8 0 1px,transparent 1.5px),radial-gradient(circle at 79% 13%,#b5c5d8 0 1px,transparent 1.5px),radial-gradient(circle at 94% 31%,#b5c5d8 0 1px,transparent 1.5px); }
+      .roaming-inner { width:min(1088px,100%); margin:0 auto; }
+      .roaming-benefits { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px 24px; margin:0 32px 34px; color:#f1f1f1; font-size:14px; }
+      .roaming-benefit { display:flex; align-items:center; gap:10px; white-space:nowrap; }
+      .roaming-check { color:#f1f1f1; font-size:16px; }
+      .roaming-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+      .roaming-card { min-height:262px; padding:26px 31px 25px; border-radius:16px; background:#111; display:flex; flex-direction:column; }
+      .roaming-card h2 { margin:0; color:#f6f6f6; font:800 22px/1.2 'Manrope',sans-serif; letter-spacing:-.025em; }
+      .roaming-description { margin:11px 0 0; color:#b5b5b5; font-size:13px; line-height:1.85; }
+      .roaming-card ul { margin:8px 0 0; padding-left:20px; color:#b5b5b5; font-size:14px; line-height:2.1; }
+      .roaming-price { margin-top:auto; padding-top:20px; }
+      .roaming-price-label { display:block; margin-bottom:7px; color:#8f8f8f; font-size:10px; font-weight:700; }
+      .roaming-price-value { color:#e7e7e7; font:700 44px/1 'Manrope',sans-serif; letter-spacing:-.045em; }
+      .roaming-price-period { color:#aaa; font-size:18px; }
+      .roaming-disclaimer { margin:18px 0 0; color:#777; font-size:10px; line-height:1.55; text-align:center; }
+      .roaming-speed-note { margin:8px 0 0; color:#777; font-size:12px; line-height:1.5; text-align:center; }
+      .residential-info { position:relative; isolation:isolate; overflow:hidden; margin-top:-112px; padding:0 30px 130px; background:#000; }
+      .residential-inner { width:min(1536px,100%); margin:0 auto; }
+      .residential-benefits { display:flex; justify-content:center; flex-wrap:wrap; gap:14px 28px; margin:0 0 34px; color:#f1f1f1; font-size:14px; }
+      .residential-benefit { display:flex; align-items:center; gap:10px; white-space:nowrap; }
+      .residential-check { color:#f1f1f1; font-size:16px; }
+      .residential-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+      .residential-card { min-height:270px; padding:26px 31px; border-radius:16px; background:#111; }
+      .residential-card h2 { margin:0; color:#f6f6f6; font:800 22px/1.2 'Manrope',sans-serif; letter-spacing:-.025em; }
+      .residential-card p { margin:12px 0 16px; color:#b5b5b5; font-size:13px; line-height:1.8; }
+      .residential-card ul { margin:0; padding-left:20px; color:#b5b5b5; font-size:14px; line-height:2.1; }
+      .residential-disclaimer { margin:18px 0 0; color:#777; font-size:10px; line-height:1.55; text-align:center; }
+      .residential-speed-note { margin:8px 0 0; color:#777; font-size:12px; line-height:1.5; text-align:center; }
+      .travel-section { position:relative; isolation:isolate; overflow:hidden; width:min(100% - 72px,1380px); margin:0 auto; padding:142px 0 70px; background:#000; }
+      .travel-section::before { content:''; position:absolute; z-index:-1; width:720px; height:720px; left:50%; top:-180px; transform:translateX(-50%); border-radius:50%; pointer-events:none; opacity:.2; background:repeating-radial-gradient(ellipse at center,transparent 0 17px,rgba(210,220,235,.35) 18px 19px); mask-image:radial-gradient(ellipse,black 0%,transparent 72%); }
+      .travel-section h2 { margin:0 auto 62px; color:#f4f4f4; text-align:center; font:700 clamp(32px,4vw,60px)/1.12 'Manrope',sans-serif; letter-spacing:-.04em; }
+      .travel-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; }
+      .travel-item { min-width:0; }
+      .travel-item img { display:block; width:100%; aspect-ratio:1.5; object-fit:cover; border-radius:16px; }
+      .travel-item p { margin:16px 0 0; color:#aaa; font-size:14px; line-height:1.65; }
+      .travel-item strong { color:#f5f5f5; }
+      .flex-tariffs { position:relative; isolation:isolate; display:grid; place-items:center; min-height:560px; overflow:hidden; padding:170px 24px 110px; background:#000; text-align:center; }
+      .flex-tariffs-inner { width:min(740px,100%); }
+      .flex-tariffs h2 { margin:0 0 16px; color:#f5f5f5; font:700 clamp(38px,4vw,58px)/1.1 'Manrope',sans-serif; letter-spacing:-.04em; }
+      .flex-tariffs p { margin:0; color:#aaa; font-size:17px; line-height:1.7; }
+      .international-travel { position:relative; isolation:isolate; display:flex; align-items:center; min-height:100svh; overflow:hidden; padding:90px max(24px,calc((100vw - 1148px)/2)); background:#111 var(--international-bg) center 54%/cover no-repeat; }
+      .international-travel::before { content:''; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(8,10,16,.76),rgba(8,10,16,.46) 46%,rgba(8,10,16,.08)),linear-gradient(0deg,rgba(0,0,0,.26),transparent 40%); }
+      .international-copy { width:min(620px,100%); margin-top:-24px; }
+      .international-travel--home::before { background:linear-gradient(270deg,rgba(8,10,16,.72),rgba(8,10,16,.34) 48%,rgba(8,10,16,.04)),linear-gradient(0deg,rgba(0,0,0,.2),transparent 40%); }
+      .international-travel--home .international-copy { margin-left:auto; margin-right:4%; }
+      .international-copy h2 { margin:0 0 10px; color:#f7f7f7; font:700 clamp(38px,4vw,60px)/1.1 'Manrope',sans-serif; letter-spacing:-.04em; }
+      .international-copy p { margin:0; max-width:600px; color:#dedede; font-size:17px; line-height:1.7; }
+      .international-start { display:inline-flex; min-width:94px; min-height:38px; align-items:center; justify-content:center; margin-top:42px; padding:0 20px; border-radius:4px; background:#fff; color:#111; font-size:13px; font-weight:700; transition:background .2s ease; }
+      .international-start:hover { background:#e9e9e9; }
+      .home-connectivity { padding:64px 24px; background:#000; }
+      .home-connectivity-inner { width:min(1148px,100%); min-height:484px; margin:0 auto; display:grid; grid-template-columns:1fr 1.05fr; align-items:center; gap:56px; }
+      .home-connectivity-copy h2 { margin:0 0 18px; color:#f5f5f5; font:700 clamp(32px,3vw,46px)/1.08 'Manrope',sans-serif; letter-spacing:-.04em; }
+      .home-connectivity-copy p { margin:0; color:#aaa; font-size:16px; line-height:1.65; }
+      .home-connectivity img { display:block; width:100%; height:380px; object-fit:cover; border-radius:9px; }
+      .home-mini-section { position:relative; isolation:isolate; display:flex; align-items:center; min-height:100svh; overflow:hidden; padding:90px max(24px,calc((100vw - 1148px)/2)); background:#111 var(--home-mini-bg) center/cover no-repeat; }
+      .home-mini-section::before { content:''; position:absolute; z-index:-1; inset:0; background:linear-gradient(270deg,rgba(20,21,23,.82),rgba(20,21,23,.46) 48%,rgba(20,21,23,.06)),linear-gradient(0deg,rgba(0,0,0,.2),transparent 40%); }
+      .home-mini-copy { width:min(620px,100%); margin-left:auto; margin-right:4%; }
+      .home-mini-copy h2 { margin:0 0 10px; color:#f7f7f7; font:700 clamp(42px,4vw,60px)/1.1 'Manrope',sans-serif; letter-spacing:-.04em; }
+      .home-mini-copy p { margin:0; color:#ddd; font-size:17px; line-height:1.7; }
+      .home-performance { position:relative; isolation:isolate; display:flex; align-items:center; min-height:100svh; overflow:hidden; padding:90px max(24px,calc((100vw - 1148px)/2)); background:#17191b var(--home-performance-bg) center/cover no-repeat; }
+      .home-performance::before { content:''; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(17,18,21,.68),rgba(17,18,21,.38) 46%,rgba(17,18,21,.03)),linear-gradient(0deg,rgba(0,0,0,.24),transparent 42%); }
+      .home-performance-copy { width:min(620px,100%); }
+      .home-performance-copy h2 { margin:0 0 12px; color:#f7f7f7; font:700 clamp(42px,4vw,60px)/1.1 'Manrope',sans-serif; letter-spacing:-.04em; }
+      .home-performance-copy p { margin:0; color:#e0e0e0; font-size:17px; line-height:1.7; }
+      .home-performance-copy .international-start { margin-top:38px; }
+      .remote-work { padding:64px 24px; background:#000; }
+      .remote-work-inner { width:min(1148px,100%); min-height:484px; margin:0 auto; display:grid; grid-template-columns:1fr 1.05fr; align-items:center; gap:56px; }
+      .remote-work-copy h2 { margin:0 0 18px; color:#f5f5f5; font:700 clamp(32px,3vw,46px)/1.08 'Manrope',sans-serif; letter-spacing:-.04em; }
+      .remote-work-copy p { margin:0; color:#aaa; font-size:16px; line-height:1.65; }
+      .remote-work img { display:block; width:100%; height:420px; object-fit:cover; border-radius:9px; }
+      .use-in-motion { position:relative; isolation:isolate; display:flex; align-items:center; min-height:760px; overflow:hidden; padding:90px max(24px,calc((100vw - 1148px)/2)); background:#071321 var(--motion-bg) center/cover no-repeat; }
+      .use-in-motion::before { content:''; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(5,15,28,.76),rgba(5,15,28,.36) 54%,rgba(5,15,28,.04)),linear-gradient(0deg,rgba(2,8,15,.28),transparent 40%); }
+      .use-in-motion-copy { width:min(560px,100%); }
+      .use-in-motion-copy h2 { margin:0 0 14px; color:#f7f8fb; font:700 clamp(40px,4vw,60px)/1.1 'Manrope',sans-serif; letter-spacing:-.045em; }
+      .use-in-motion-copy p { margin:0; color:#d5dde5; font-size:17px; line-height:1.6; }
+      .use-in-motion-copy .international-start { margin-top:28px; }
+      .sailing-info { position:relative; isolation:isolate; overflow:hidden; padding:64px 24px; background:#000; }
+      .sailing-info::before { content:''; position:absolute; z-index:-1; width:720px; height:720px; left:53%; top:50%; transform:translate(-50%,-50%) rotate(18deg); opacity:.19; pointer-events:none; background:repeating-radial-gradient(ellipse at 48% 50%,transparent 0 15px,rgba(170,175,185,.38) 16px 17px,transparent 18px 24px); }
+      .sailing-info-inner { width:min(1148px,100%); min-height:570px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:64px; }
+      .sailing-info img { display:block; width:100%; height:570px; object-fit:cover; border-radius:9px; }
+      .sailing-info-copy h2 { margin:0 0 16px; color:#f5f5f5; font:700 clamp(34px,3vw,48px)/1.1 'Manrope',sans-serif; letter-spacing:-.04em; }
+      .sailing-info-copy p { margin:0 0 25px; color:#aaa; font-size:16px; line-height:1.7; }
+      .reliability-section { position:relative; isolation:isolate; display:flex; align-items:center; min-height:100svh; overflow:hidden; padding:90px max(24px,calc((100vw - 1148px)/2)); background:#202226 var(--reliability-bg) center/cover no-repeat; }
+      .reliability-section::before { content:''; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(17,18,21,.78),rgba(17,18,21,.48) 45%,rgba(17,18,21,.08)),linear-gradient(0deg,rgba(0,0,0,.2),transparent 40%); }
+      .reliability-copy { width:min(620px,100%); }
+      .reliability-copy h2 { margin:0 0 10px; color:#f7f7f7; font:700 clamp(40px,4vw,60px)/1.1 'Manrope',sans-serif; letter-spacing:-.04em; }
+      .reliability-copy p { margin:0; max-width:620px; color:#ddd; font-size:17px; line-height:1.7; }
+      .reliability-copy .international-start { margin-top:42px; }
+      .testimonials { position:relative; isolation:isolate; overflow:hidden; padding:86px 24px 110px; background:#000; text-align:center; }
+      .testimonials::before { content:''; position:absolute; z-index:-1; width:760px; height:760px; left:50%; top:46%; transform:translate(-50%,-50%) rotate(-12deg) scaleX(1.12); opacity:.2; pointer-events:none; background:repeating-radial-gradient(ellipse at 48% 48%,transparent 0 15px,rgba(170,175,185,.36) 16px 17px,transparent 18px 24px); mask-image:radial-gradient(ellipse,black 0%,transparent 73%); }
+      .testimonials h2 { margin:0 auto 62px; color:#f6f6f6; font:700 clamp(34px,3.2vw,48px)/1.12 'Manrope',sans-serif; letter-spacing:-.035em; }
+      .testimonial-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:44px; width:min(1250px,100%); margin:0 auto; }
+      .testimonial h3 { margin:0 0 16px; color:#f5f5f5; font:700 21px/1.35 'Manrope',sans-serif; }
+      .testimonial blockquote { margin:0; color:#ddd; font-size:15px; font-style:italic; line-height:1.65; }
+      .testimonial figcaption { margin-top:18px; color:#888; font-size:13px; }
+      .trial-section { position:relative; isolation:isolate; overflow:hidden; padding:76px 24px; background:#000; }
+      .trial-section::before { content:''; position:absolute; z-index:-1; width:760px; height:760px; left:54%; top:50%; transform:translate(-50%,-50%) rotate(16deg); opacity:.19; pointer-events:none; background:repeating-radial-gradient(ellipse at 48% 50%,transparent 0 15px,rgba(170,175,185,.38) 16px 17px,transparent 18px 24px); }
+      .trial-section-inner { width:min(1148px,100%); min-height:470px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:64px; }
+      .trial-section img { display:block; width:100%; height:338px; object-fit:cover; border-radius:9px; }
+      .trial-copy h2 { margin:0 0 15px; color:#f5f5f5; font:700 clamp(34px,3vw,48px)/1.1 'Manrope',sans-serif; letter-spacing:-.04em; }
+      .trial-copy p { margin:0; color:#aaa; font-size:16px; line-height:1.7; }
+      .trial-copy .international-start { margin-top:30px; }
+      .hero-wrap::before { content:''; position:absolute; inset:-12%; z-index:0; pointer-events:none; opacity:.82; filter:blur(24px); background:radial-gradient(ellipse 34% 9% at 34% 27%,rgba(49,79,119,.38),transparent 78%),radial-gradient(ellipse 12% 31% at 24% 39%,rgba(35,65,101,.48),transparent 76%),radial-gradient(ellipse 26% 12% at 43% 47%,rgba(20,46,76,.46),transparent 80%),radial-gradient(ellipse 9% 22% at 18% 56%,rgba(28,53,85,.38),transparent 76%),radial-gradient(ellipse 19% 7% at 49% 34%,rgba(69,91,125,.22),transparent 80%); background-size:100% 100%; animation:blue-nebula-drift 36s ease-in-out infinite alternate; animation-delay:var(--blue-nebula-delay,0s); }
+      .gray-nebula { position:absolute; inset:-12%; z-index:0; pointer-events:none; opacity:.54; filter:blur(26px); background:radial-gradient(ellipse 31% 10% at 69% 30%,rgba(174,184,199,.3),transparent 78%),radial-gradient(ellipse 12% 26% at 79% 41%,rgba(133,145,163,.38),transparent 76%),radial-gradient(ellipse 24% 11% at 61% 47%,rgba(105,117,137,.32),transparent 80%),radial-gradient(ellipse 9% 20% at 84% 55%,rgba(190,197,208,.2),transparent 76%); animation:gray-nebula-drift 42s ease-in-out infinite alternate; animation-delay:var(--gray-nebula-delay,0s); }
+      .nebula-flow { position:absolute; inset:-15%; z-index:0; pointer-events:none; opacity:.48; filter:blur(27px); mix-blend-mode:screen; background:radial-gradient(ellipse 30% 12% at 34% 38%,rgba(49,78,119,.48),transparent 78%),radial-gradient(ellipse 11% 33% at 44% 45%,rgba(30,57,91,.44),transparent 76%),radial-gradient(ellipse 20% 8% at 25% 52%,rgba(72,91,122,.24),transparent 80%); background-size:125% 125%; animation:nebula-flow-morph 45s ease-in-out infinite alternate; animation-delay:var(--nebula-flow-delay,0s); }
+      @keyframes nebula-flow-morph { 0% { transform:translate3d(-7vw,-4vh,0) rotate(-13deg) scale(.72); opacity:.24; } 50% { transform:translate3d(7vw,5vh,0) rotate(11deg) scale(1.3); opacity:.68; } 100% { transform:translate3d(-4vw,7vh,0) rotate(-8deg) scale(.86); opacity:.32; } }
+      @keyframes blue-nebula-drift { 0% { transform:translate3d(-5vw,-3vh,0) scale(.78) rotate(-7deg); opacity:.54; } 50% { transform:translate3d(7vw,4vh,0) scale(1.28) rotate(8deg); opacity:1; } 100% { transform:translate3d(-3vw,6vh,0) scale(.9) rotate(-5deg); opacity:.62; } }
+      @keyframes gray-nebula-drift { 0% { transform:translate3d(3vw,-3vh,0) scale(.86) rotate(5deg); opacity:.38; } 50% { transform:translate3d(-5vw,3vh,0) scale(1.16) rotate(-6deg); opacity:.65; } 100% { transform:translate3d(2vw,5vh,0) scale(.94) rotate(4deg); opacity:.44; } }
+      .hero-wrap::after { content:''; position:absolute; inset:0; z-index:2; pointer-events:none; background:linear-gradient(to bottom,transparent 58%,rgba(0,0,0,.42) 78%,#000 100%); }
+      .snowfall { position:absolute; inset:0; z-index:1; width:100%; height:100%; pointer-events:none; }
+      .hero-wrap > .site-header { position:relative; z-index:4; }
+      .hero { position:relative; z-index:3; }
+      .hero { width:min(100% - 72px,1540px); min-height:calc(100svh - 90px); margin:auto; display:grid; grid-template-columns:.9fr 1.1fr; align-items:center; gap:2vw; padding:24px 0 102px; }
+      .hero-copy { padding-left:2px; margin-top:14px; min-width:0; }
+      .hero h1 { width:700px; max-width:none; font:700 clamp(48px,4.7vw,90px)/1.01 'Manrope',sans-serif; letter-spacing:-.055em; margin:0; background:linear-gradient(90deg,#fff 0%,#f3f3f3 54%,#aaa 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; text-shadow:none; }
+      .hero-cards { display:grid; gap:15px; }
+      .offer-card-shell { position:relative; }
+      .offer-card { display:block; height:clamp(230px,15.5vw,298px); min-height:220px; overflow:hidden; position:relative; border:1px solid rgba(210,210,210,.42); border-radius:5px; background-size:cover; background-position:center; box-shadow:0 12px 40px rgba(0,0,0,.2); cursor:pointer; }
+      .offer-snow-cap { position:absolute; top:-9px; left:-5px; right:-5px; z-index:2; height:13px; pointer-events:none; background:linear-gradient(180deg,#fff 0%,#f4f9ff 48%,rgba(222,237,250,.92) 72%,rgba(222,237,250,0) 100%); clip-path:polygon(0 68%,.5% 55%,1.5% 42%,2.8% 31%,4.2% 25%,5.6% 26%,7% 33%,8% 41%,10% 12%,15% 27%,20% 8%,25% 24%,31% 12%,37% 30%,43% 9%,49% 24%,55% 7%,61% 26%,67% 12%,73% 29%,79% 9%,85% 24%,91% 11%,96% 27%,97.5% 22%,98.7% 19%,99.5% 20%,100% 29%,100% 68%,99.5% 78%,98.5% 88%,97.2% 94%,96% 94%,95.5% 86%,95.4% 77%,96% 100%,4% 100%,2.4% 98%,.8% 96%,0 90%); filter:drop-shadow(0 1px 2px rgba(255,255,255,.5)); }
+      .offer-background { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 74%; filter:brightness(1.12) saturate(1.12); transform:scale(1.045); transform-origin:center; transition:transform .7s cubic-bezier(.2,.7,.2,1); }
+      .offer-card:before { content:''; position:absolute; z-index:1; inset:0; background:linear-gradient(90deg,rgba(8,15,27,.28),rgba(8,15,27,.08) 53%,transparent 82%),linear-gradient(0deg,rgba(4,8,14,.05),transparent 65%); }
+      .offer-card:after { content:''; position:absolute; z-index:1; inset:0; opacity:0; pointer-events:none; background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.24) 100%); transition:opacity .35s ease; }
+      .offer-card:hover:after, .offer-card:focus-within:after { opacity:1; }
+      .offer-card:hover .offer-background, .offer-card:focus-within .offer-background { transform:scale(1); }
+      .offer-card { background-position:center 74%; }
+      .offer-content { position:absolute; top:31px; left:29px; z-index:3; max-width:calc(100% - 170px); }
+      .offer-content h2 { font:700 clamp(25px,2vw,37px)/1.1 'Manrope',sans-serif; margin:0 0 12px; letter-spacing:-.04em; white-space:nowrap; }
+      .offer-content p { font-size:16px; line-height:1.5; max-width:230px; margin:0; text-shadow:0 1px 8px rgba(0,0,0,.42); }
+      .choose { position:absolute; top:31px; right:29px; z-index:3; min-height:39px; display:inline-flex; gap:14px; align-items:center; padding:0 17px; border-radius:4px; background:#fff; color:#101318; font-size:15px; font-weight:800; box-shadow:0 3px 12px rgba(0,0,0,.18); transition:transform .2s,background .2s; }
+      .choose-arrow { font-size:23px; font-weight:400; line-height:10px; }
+      @media(max-width:1050px) { .hero { width:calc(100% - 48px); gap:4vw; }.hero h1 { width:100%; font-size:clamp(51px,6.1vw,76px); }.offer-content { left:22px; top:24px; }.choose { top:24px; right:22px; } }
+      @media(max-width:760px) {
+        .hero-wrap { min-height:auto; }
+        .hero { width:calc(100% - 34px); min-height:calc(100svh - 72px); display:flex; flex-direction:column; align-items:stretch; justify-content:center; gap:34px; padding:45px 0 55px; }
+        .hero-copy { margin:0; }.hero h1 { width:auto; max-width:590px; font-size:clamp(48px,12vw,76px); }.hero-cards { gap:12px; }.offer-card { height:clamp(220px,58vw,290px); min-height:210px; }.offer-content { left:20px; top:21px; max-width:calc(100% - 110px); }.offer-content h2 { font-size:clamp(18px,4vw,26px); }.offer-content p { font-size:14px; max-width:175px; }.choose { top:20px; right:18px; padding:0 12px; min-height:36px; font-size:14px; gap:8px; }
+        .more-section { padding:72px 18px 26px; }.cards { grid-template-columns:1fr; }.card { min-height:0; border-right:0; border-bottom:1px solid var(--line); padding:25px 22px; }.card:last-child { border-bottom:0; }.card h3 { margin-top:18px; }.disclosure { width:calc(100% - 36px); }
+      }
+      @media(max-width:760px) { .travel-section { width:calc(100% - 34px); padding:48px 0 56px; }.travel-section h2 { margin-bottom:32px; }.travel-grid { grid-template-columns:1fr; gap:28px; }.travel-item img { aspect-ratio:1.55; }.travel-item p { margin-top:12px; font-size:13px; } }
+      @media(max-width:760px) { .flex-tariffs { min-height:460px; padding:120px 22px 80px; }.flex-tariffs p { font-size:15px; } }
+      @media(max-width:760px) { .international-travel { min-height:760px; padding:90px 24px; background-position:58% center; }.international-travel::before { background:linear-gradient(90deg,rgba(8,10,16,.76),rgba(8,10,16,.32)),linear-gradient(0deg,rgba(0,0,0,.38),transparent 55%); }.international-copy { margin-top:-70px; }.international-copy h2 { font-size:clamp(36px,9vw,54px); }.international-copy p { font-size:15px; }.international-start { margin-top:32px; } }
+      @media(max-width:760px) { .home-connectivity { padding:42px 18px; }.home-connectivity-inner { grid-template-columns:1fr; gap:26px; }.home-connectivity img { height:auto; aspect-ratio:1.5; }.home-connectivity-copy h2 { font-size:36px; }.home-connectivity-copy p { font-size:15px; } }
+      @media(max-width:760px) { .home-mini-section { min-height:760px; padding:80px 24px; background-position:35% center; }.home-mini-section::before { background:linear-gradient(90deg,rgba(20,21,23,.66),rgba(20,21,23,.38)),linear-gradient(0deg,rgba(0,0,0,.3),transparent 45%); }.home-mini-copy { margin:0; }.home-mini-copy h2 { font-size:clamp(40px,10vw,56px); }.home-mini-copy p { font-size:15px; } }
+      @media(max-width:760px) { .home-performance { min-height:760px; padding:80px 24px; background-position:62% center; }.home-performance::before { background:linear-gradient(90deg,rgba(17,18,21,.76),rgba(17,18,21,.33)),linear-gradient(0deg,rgba(0,0,0,.32),transparent 45%); }.home-performance-copy h2 { font-size:clamp(40px,10vw,56px); }.home-performance-copy p { font-size:15px; }.home-performance-copy .international-start { margin-top:30px; } }
+      @media(max-width:760px) { .remote-work { padding:42px 18px; }.remote-work-inner { grid-template-columns:1fr; gap:26px; }.remote-work img { height:auto; aspect-ratio:1.35; }.use-in-motion { min-height:680px; padding:80px 24px; background-position:62% center; }.use-in-motion::before { background:linear-gradient(90deg,rgba(5,15,28,.78),rgba(5,15,28,.25)),linear-gradient(0deg,rgba(2,8,15,.36),transparent 45%); }.use-in-motion-copy h2 { font-size:clamp(38px,9vw,54px); }.use-in-motion-copy p { font-size:15px; } }
+      @media(max-width:760px) { .sailing-info { padding:44px 18px; }.sailing-info-inner { grid-template-columns:1fr; gap:28px; }.sailing-info img { height:auto; aspect-ratio:1/1; }.sailing-info-copy h2 { font-size:36px; }.sailing-info-copy p { font-size:15px; } }
+      @media(max-width:760px) { .reliability-section { min-height:760px; padding:80px 24px; background-position:65% center; }.reliability-section::before { background:linear-gradient(90deg,rgba(17,18,21,.78),rgba(17,18,21,.32)),linear-gradient(0deg,rgba(0,0,0,.34),transparent 45%); }.reliability-copy h2 { font-size:clamp(38px,9vw,54px); }.reliability-copy p { font-size:15px; }.reliability-copy .international-start { margin-top:32px; } }
+      @media(max-width:760px) { .testimonials { padding:64px 22px 74px; }.testimonials h2 { margin-bottom:40px; }.testimonial-grid { grid-template-columns:1fr; gap:40px; }.testimonial h3 { font-size:19px; }.testimonial blockquote { font-size:14px; } }
+      @media(max-width:760px) { .trial-section { padding:48px 18px; }.trial-section-inner { grid-template-columns:1fr; gap:28px; }.trial-section img { height:auto; aspect-ratio:1.5; }.trial-copy h2 { font-size:36px; }.trial-copy p { font-size:15px; } }
+      @media(min-width:761px) and (max-width:1050px) { .travel-grid { gap:20px; }.travel-item p { font-size:13px; } }
+      @media(max-width:760px) { .hero-wrap--extended .hero { transform:translateY(-36px); }.roaming-info { margin-top:-56px; padding:0 18px 30px; }.roaming-benefits { justify-content:flex-start; margin:0 0 24px; gap:13px 20px; font-size:12px; }.roaming-cards { grid-template-columns:1fr; gap:12px; }.roaming-card { min-height:240px; padding:24px 22px; }.roaming-card h2 { font-size:20px; }.roaming-price-value { font-size:38px; }.roaming-price-period { font-size:16px; }.roaming-disclaimer { font-size:9px; } }
+      @media(max-width:760px) { .residential-info { margin-top:-56px; padding:0 18px 80px; }.residential-benefits { justify-content:flex-start; margin:0 0 24px; gap:13px 20px; font-size:12px; }.residential-cards { grid-template-columns:1fr; gap:12px; }.residential-card { min-height:230px; padding:24px 22px; }.residential-card h2 { font-size:20px; }.residential-disclaimer { font-size:9px; } }
+      @media(max-width:380px) { .offer-content p { max-width:145px; }.choose { right:12px; top:15px; } }
+      @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; }.choose,.offer-background,.offer-card:after { transition:none; }.hero-wrap::before,.gray-nebula,.nebula-flow { animation:none; } }
+    </style>
+
+<div class:list={['hero-wrap', { 'hero-wrap--extended': extended }]} id="top">
+      <canvas class="snowfall" aria-hidden="true"></canvas>
+      <div class="nebula-flow" aria-hidden="true"></div>
+      <div class="gray-nebula" aria-hidden="true"></div>
+      <SiteHeader />
+      <main class="hero">
+        <div class="hero-copy"><h1>Rychlý a cenově dostupný internet</h1></div>
+        <div class="hero-cards" id="domacnosti">
+          <div class="offer-card-shell">
+            <span class="offer-snow-cap" aria-hidden="true"></span>
+            <a class="offer-card" href={affiliateUrl} rel="sponsored" aria-label="Přejít na Starlink internet">
+            <img class="offer-background" src={heroImage.src} alt="" />
+            <div class="offer-content"><h2>Starlink internet</h2><p>Spolehlivý vysokorychlostní internet pro domácnosti.</p></div>
+            <span class="choose">Vybrat <span class="choose-arrow">›</span></span>
+            </a>
+          </div>
+        </div>
+      </main>
+    </div>
+    {extended && useTravelImages && (
+      <section class="roaming-info" aria-label="Roamingové tarify">
+        <div class="roaming-inner">
+          <div class="roaming-benefits">
+            <span class="roaming-benefit"><span class="roaming-check">✓</span>Stačí zapojit a zapnout</span>
+            <span class="roaming-benefit"><span class="roaming-check">✓</span>Použití za pohybu</span>
+            <span class="roaming-benefit"><span class="roaming-check">✓</span>Pozastavení kdykoli díky pohotovostnímu režimu</span>
+            <span class="roaming-benefit"><span class="roaming-check">✓</span>30denní zkušební období</span>
+          </div>
+          <div class="roaming-cards">
+            <article class="roaming-card">
+              <h2>Roaming – 100 GB</h2>
+              <p class="roaming-description">Až 300 Mb/s a více po dobu přibližně 1 týdne běžného používání. Spolehlivé připojení pro příležitostné výlety, kempování a dovolené. Po využití roamingových dat získáte neomezená nízkorychlostní data.</p>
+              <ul><li>100 GB vysokorychlostních dat</li><li>Poté neomezená data s nižší rychlostí</li></ul>
+            </article>
+            <article class="roaming-card">
+              <h2>Roaming – neomezený</h2>
+              <p class="roaming-description">Až 300+ Mb/s. Naše nejvýkonnější internetové připojení na cestách s neomezenými vysokorychlostními daty. Zahrnuje mezinárodní cestování ve více než 160 zemích a teritoriích.</p>
+              <ul><li>Neomezená vysokorychlostní data</li><li>Cestování ve více než 160 zemích a teritoriích</li></ul>
+            </article>
+          </div>
+          <p class="roaming-disclaimer">Uživatelé plánu Roam 100 GB získají 100 GB vysokorychlostních dat a poté neomezená data s nízkou rychlostí. Omezení týkající se mezinárodního cestování, pobřežního pokrytí a používání za pohybu najdete v častých dotazech zde. Pohotovostní režim umožňuje za malý měsíční poplatek nouzové zprávy a snadnou opětovnou aktivaci v místech bez signálu.</p>
+          <p class="roaming-speed-note">Uvedené rychlosti jsou maximální dostupné rychlosti, nejsou zaručeny a v době vysokého vytížení budou nižší.</p>
+        </div>
+      </section>
+    )}
+    {extended && !useTravelImages && (
+      <section class="residential-info" aria-label="Tarify pro domácnost">
+        <div class="residential-inner">
+          <div class="residential-benefits">
+            <span class="residential-benefit"><span class="residential-check">✓</span>Stačí zapojit a zapnout</span>
+            <span class="residential-benefit"><span class="residential-check">✓</span>Odolný vůči počasí</span>
+            <span class="residential-benefit"><span class="residential-check">✓</span>Neomezená data</span>
+            <span class="residential-benefit"><span class="residential-check">✓</span>30denní zkušební období</span>
+          </div>
+          <div class="residential-cards">
+            <article class="residential-card">
+              <h2>Domácnost – 100 Mb/s</h2>
+              <p>Spolehlivé a cenově dostupné domácí připojení pro každodenní používání.</p>
+              <ul><li>Neomezená data</li><li>Kvalitní Wi-Fi</li></ul>
+            </article>
+            <article class="residential-card">
+              <h2>Domácnost – 200 Mb/s</h2>
+              <p>Rychlé a spolehlivé připojení pro pohodlné používání internetu doma.</p>
+              <ul><li>Neomezená data</li><li>Výkonná Wi-Fi</li></ul>
+            </article>
+            <article class="residential-card">
+              <h2>Domácnost – nejvyšší rychlost</h2>
+              <p>Naše nejvýkonnější domácí připojení s maximální dostupnou rychlostí.</p>
+              <ul><li>Až 400 Mb/s a více</li><li>Neomezená data</li><li>Nejlepší Wi-Fi</li></ul>
+            </article>
+          </div>
+          <p class="residential-disclaimer">Tarify s rychlostí 100 Mb/s a 200 Mb/s jsou dostupné pouze ve vybraných oblastech. Dostupná rychlost a priorita připojení závisí na zvoleném tarifu a místních podmínkách.</p>
+          <p class="residential-speed-note">Uvedené rychlosti jsou maximální dostupné rychlosti, nejsou zaručeny a v době vysokého vytížení mohou být nižší.</p>
+        </div>
+      </section>
+    )}
+    {extended && useTravelImages && (
+      <section class="travel-section" aria-labelledby="travel-heading">
+        <h2 id="travel-heading">Internet na cestování, výlety a dojíždění</h2>
+        <div class="travel-grid">
+          <article class="travel-item">
+            <img src={useTravelImages ? roadTripImage.src : travelImage.src} alt="Dodávka cestuje po horské silnici" loading="lazy" />
+            <p><strong>Cestování.</strong> Vezměte si internet s sebou na cesty kamkoli do více než 160 zemí, území a dalších trhů po celém světě.</p>
+          </article>
+          <article class="travel-item">
+            <img src={useTravelImages ? nightCampingImage.src : campingImage.src} alt="Kempování u ohně s přenosným Starlinkem" loading="lazy" />
+            <p><strong>Kempování.</strong> Kempování s vysokorychlostním internetem i v těch nejodlehlejších oblastech světa.</p>
+          </article>
+          <article class="travel-item">
+            <img src={useTravelImages ? boatCallImage.src : sailingImage.src} alt="Videohovor z lodi na otevřené vodě" loading="lazy" />
+            <p><strong>Plavba lodí.</strong> Připojení v teritoriálních a vnitrozemských vodách s možností pokrytí na otevřeném oceánu.</p>
+          </article>
+        </div>
+      </section>
+    )}
+    {extended && useTravelImages && (
+      <section class="flex-tariffs" aria-labelledby="flex-tariffs-heading">
+        <div class="flex-tariffs-inner">
+          <h2 id="flex-tariffs-heading">Flexibilní tarify</h2>
+          <p>Službu můžete kdykoli pozastavit a znovu obnovit pomocí pohotovostního režimu, který za nízký měsíční poplatek umožňuje odesílání nouzových zpráv a snadnou opětovnou aktivaci v oblastech bez signálu. Služba se účtuje po jednoměsíčních obdobích, takže si ji můžete přizpůsobit svým cestovním potřebám.</p>
+        </div>
+      </section>
+    )}
+    {extended && (
+      <section class:list={['international-travel', { 'international-travel--home': !useTravelImages }]} style={`--international-bg:url("${useTravelImages ? travelAuroraImage.src : internationalImage.src}")`} aria-labelledby="international-travel-heading">
+        <div class="international-copy">
+          {useTravelImages ? (
+            <>
+              <h2 id="international-travel-heading">Mezinárodní cestování</h2>
+              <p>Roam Unlimited zahrnuje mezinárodní pokrytí ve více než 160 zemích a územích. S Roam 100GB můžete cestovat kamkoli po Evropě a Spojeném království s rychlým a spolehlivým internetem na cestách.</p>
+              <a class="international-start" href={affiliateUrl} rel="sponsored">Začít</a>
+            </>
+          ) : (
+            <>
+              <h2 id="international-travel-heading">Vysokorychlostní internet i v těch nejodlehlejších oblastech</h2>
+              <p>Prostřednictvím nejvyspělejší satelitní konstelace na světě poskytuje Starlink spolehlivé širokopásmové připojení ve více než 160 zemích, teritoriích a dalších trzích po celém světě, včetně míst, kde byl vysokorychlostní internet tradičně příliš drahý, nespolehlivý nebo zcela nedostupný.</p>
+              <a class="international-start" href={affiliateUrl} rel="sponsored">Zobrazit dostupnost</a>
+            </>
+          )}
+        </div>
+      </section>
+    )}
+    {extended && !useTravelImages && (
+      <section class="home-connectivity" aria-labelledby="home-connectivity-heading">
+        <div class="home-connectivity-inner">
+          <div class="home-connectivity-copy">
+            <h2 id="home-connectivity-heading">Zůstaňte připojeni doma i na cestách</h2>
+            <p>Jako zákazník tarifu Domácnost s nejvyšší rychlostí máte nárok na další volitelnou sadu Starlink Mini pro přenosné připojení spolu se zvýhodněnými tarify Roam pro dojíždění, cestování, kempování, plavbu na lodi, cestování obytným vozem a další aktivity.</p>
+          </div>
+          <img src={travelImage.src} alt="Přenosná sada Starlink Mini připravená na cestu" loading="lazy" />
+        </div>
+      </section>
+    )}
+    {extended && !useTravelImages && (
+      <section class="reliability-section" style={`--reliability-bg:url("${weatherImage.src}")`} aria-labelledby="home-reliability-heading">
+        <div class="reliability-copy">
+          <h2 id="home-reliability-heading">Spolehlivý a odolný</h2>
+          <p>Extrémní povětrnostní podmínky mohou způsobit významné výpadky tradičních internetových sítí. Starlink je navržen tak, aby rozpouštěl sníh a odolal sněhové krupici, silnému dešti a prudkému větru – a zajistil vám spolehlivé vysokorychlostní připojení, když ho potřebujete nejvíce.</p>
+          <a class="international-start" href={affiliateUrl} rel="sponsored">Zjistit více</a>
+        </div>
+      </section>
+    )}
+    {extended && !useTravelImages && (
+      <section class="home-mini-section" style={`--home-mini-bg:url("${sailingImage.src}")`} aria-labelledby="home-mini-heading">
+        <div class="home-mini-copy">
+          <h2 id="home-mini-heading">Starlink Mini</h2>
+          <p>Starlink Mini je kompaktní přenosná sada, která se snadno vejde do batohu a je navržena tak, aby na cestách poskytovala rychlé a spolehlivé internetové připojení. Obsahuje vestavěný Wi-Fi router, nižší spotřebu energie, vstup pro napájení stejnosměrným proudem a maximální rychlost stahování přes 200 Mb/s.</p>
+        </div>
+      </section>
+    )}
+    {extended && !useTravelImages && (
+      <section class="home-performance" style={`--home-performance-bg:url("${campingImage.src}")`} aria-labelledby="home-performance-heading">
+        <div class="home-performance-copy">
+          <h2 id="home-performance-heading">Vysokorychlostní výkon bez kompromisů</h2>
+          <p>Starlink nabízí rychlost připojení až 400+ Mb/s na většině míst po celém světě. Užijte si plynulé streamování ve 4K na více zařízeních současně, práci z domova, prohlížení sociálních sítí a mnoho dalšího.</p>
+          <a class="international-start" href={affiliateUrl} rel="sponsored">Zobrazit rychlosti</a>
+        </div>
+      </section>
+    )}
+    {extended && !useTravelImages && (
+      <section class="testimonials" aria-labelledby="home-testimonials-heading">
+        <h2 id="home-testimonials-heading">Co říkají naši zákazníci</h2>
+        <div class="testimonial-grid">
+          <figure class="testimonial">
+            <h3>Už žádné pomalé rychlosti</h3>
+            <blockquote>„Vyzkoušel jsem všechny velké poskytovatele internetu a vždy jsem měl problémy s pomalým a zpožděným připojením, místy bez signálu a úplnými výpadky. Od přechodu na Starlink máme skvělou rychlost, žádné výpadky a žádná místa bez signálu. Starlink doporučuji každému, kdo chce mít 100% skvělé připojení k internetu za všech okolností. Jediné, co mě mrzí, je, že jsem o Starlinku nevěděl dříve! Děkuji, Starlink!“</blockquote>
+            <figcaption>— Chris G., Kentucky, USA</figcaption>
+          </figure>
+          <figure class="testimonial">
+            <h3>Připojení i během bouřek</h3>
+            <blockquote>„Tam, kde v Porto Alegre žijeme, bouřky často přetěžují mobilní sítě. Během posledních 2 měsíců se nikdo nemohl připojit. Se Starlinkem jsme stále měli internet a mohli sledovat aktuální informace a mluvit s rodinou.“</blockquote>
+            <figcaption>— Lucas R., Rio Grande do Sul, Brazílie</figcaption>
+          </figure>
+          <figure class="testimonial">
+            <h3>Nezávislost na místních poskytovatelích</h3>
+            <blockquote>„Po poměrně dlouhém a děsivém tajfunu jsme přišli o internetové připojení u našeho posledního poskytovatele internetu. Jejich zákaznická podpora byla velmi byrokratická a nikam to nevedlo. Měsíc jsme byli bez připojení. Pak mi kamarád řekl o Starlinku a já si ho objednal domů. Líbí se mi nezávislost na místních poskytovatelích a jednoduchost používání Starlinku!“</blockquote>
+            <figcaption>— Robert R., Okinawa, Japonsko</figcaption>
+          </figure>
+        </div>
+      </section>
+    )}
+    {extended && !useTravelImages && (
+      <section class="trial-section" aria-labelledby="home-trial-heading">
+        <div class="trial-section-inner">
+          <img src={homeTrialImage.src} alt="Starlink na střeše domu" loading="lazy" />
+          <div class="trial-copy">
+            <h2 id="home-trial-heading">30denní zkušební období</h2>
+            <p>Vyzkoušejte Starlink na 30 dní, a pokud nebudete spokojeni, dostanete plnou částku zpět.</p>
+            <a class="international-start" href={affiliateUrl} rel="sponsored">Začít</a>
+          </div>
+        </div>
+      </section>
+    )}
+    {extended && useTravelImages && (
+      <>
+        <section class="remote-work" aria-labelledby="remote-work-heading">
+          <div class="remote-work-inner">
+            <div class="remote-work-copy">
+              <h2 id="remote-work-heading">Pracujte a bavte se na odlehlých místech</h2>
+              <p>Starlink připojíte během několika minut a rychle ho sbalíte, když je čas přesunout se do další destinace. Snadno navigujte, streamujte a zůstaňte online i v místech bez signálu nebo s pomalým připojením.</p>
+            </div>
+            <img src={roamCampingNightImage.src} alt="Kempování se Starlinkem v noci" loading="lazy" />
+          </div>
+        </section>
+        <section class="use-in-motion" style={`--motion-bg:url("${nightCampingImage.src}")`} aria-labelledby="use-in-motion-heading">
+          <div class="use-in-motion-copy">
+            <h2 id="use-in-motion-heading">Používejte Starlink v pohybu</h2>
+            <p>Použití v pohybu podporují tarify Roaming ve vybraných oblastech.</p>
+            <a class="international-start" href={affiliateUrl} rel="sponsored">Zjistit více</a>
+          </div>
+        </section>
+        <section class="sailing-info" aria-labelledby="sailing-info-heading">
+          <div class="sailing-info-inner">
+            <img src={movingImage.src} alt="Loď pluje po otevřeném moři" loading="lazy" />
+            <div class="sailing-info-copy">
+              <h2 id="sailing-info-heading">Starlink na vodě</h2>
+              <p>Zůstaňte připojeni k vysokorychlostnímu internetu na své lodi pomocí libovolného tarifu Starlink Roaming v pobřežních a kontinentálních vodách.</p>
+              <p>Pro časté nebo delší cesty přes otevřené moře vyzkoušejte tarif Námořní.</p>
+              <a class="international-start" href={affiliateUrl} rel="sponsored">Zjistit více</a>
+            </div>
+          </div>
+        </section>
+        <section class="reliability-section" style={`--reliability-bg:url("${weatherImage.src}")`} aria-labelledby="reliability-heading">
+          <div class="reliability-copy">
+            <h2 id="reliability-heading">Spolehlivý a odolný</h2>
+            <p>Extrémní povětrnostní podmínky mohou způsobit významné výpadky tradičních internetových sítí. Starlink je navržen tak, aby rozpouštěl sníh a odolal sněhové krupici, silnému dešti a prudkému větru – a zajistil vám spolehlivé vysokorychlostní připojení, když ho potřebujete nejvíce.</p>
+            <a class="international-start" href={affiliateUrl} rel="sponsored">Zjistit více</a>
+          </div>
+        </section>
+        <section class="testimonials" aria-labelledby="testimonials-heading">
+          <h2 id="testimonials-heading">Co říkají naši zákazníci</h2>
+          <div class="testimonial-grid">
+            <figure class="testimonial">
+              <h3>Připojení po celé Aljašce</h3>
+              <blockquote>„Právě jsme splnili sen a dokončili roadtrip z jižní Kalifornie na Aljašku po dálnici Alcan Hwy. Po celou cestu tam i zpět jsme byli připojeni v dešti, sněhu i za slunečného počasí, kvůli bezpečnosti, zábavě i práci. Skvělý pocit.“</blockquote>
+              <figcaption>— Charles D., Kalifornie, USA</figcaption>
+            </figure>
+            <figure class="testimonial">
+              <h3>Neocenitelný pomocník při cestování obytným autem</h3>
+              <blockquote>„Právě jsem začal cestovat obytným vozem, hlavně po Queenslandu. Je tu spousta oblastí, kde telefonní 4G/5G zcela chybí, a to jak ve městě, tak na venkově. Starlink je dar z nebes, funguje dokonce i během jízdy. Jsem nadšený!“</blockquote>
+              <figcaption>— Irene K. z Queenslandu v Austrálii</figcaption>
+            </figure>
+            <figure class="testimonial">
+              <h3>Bezpečně na cestách v Brazílii</h3>
+              <blockquote>„Starlink je nepostradatelným pomocníkem pro každého, kdo cestuje stejně jako já. Dřív jsem se vždycky bál, že kdyby se mi porouchalo auto, uvíznu někde na silnici. Díky Starlinku se teď cítím mnohem bezpečněji.“</blockquote>
+              <figcaption>— Rubens Costa D. z Porto Alegre v Brazílii</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="trial-section" aria-labelledby="trial-heading">
+          <div class="trial-section-inner">
+            <img src={trialImage.src} alt="Starlink u horské chaty v zimě" loading="lazy" />
+            <div class="trial-copy">
+              <h2 id="trial-heading">30denní zkušební období</h2>
+              <p>Vyzkoušejte Starlink na 30 dní, a pokud nebudete spokojeni, dostanete plnou částku zpět.</p>
+              <a class="international-start" href={affiliateUrl} rel="sponsored">Začít</a>
+            </div>
+          </div>
+        </section>
+      </>
+    )}
+    <script>
+      const canvas = document.querySelector<HTMLCanvasElement>('.snowfall');
+      const section = document.querySelector<HTMLElement>('.hero-wrap');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (section && !reducedMotion.matches) {
+        section.style.setProperty('--blue-nebula-delay', `${-Math.random() * 36}s`);
+        section.style.setProperty('--nebula-flow-delay', `${-Math.random() * 45}s`);
+        section.style.setProperty('--gray-nebula-delay', `${-Math.random() * 42}s`);
+      }
+
+      if (canvas && section && !reducedMotion.matches) {
+        const context = canvas.getContext('2d');
+        if (context) {
+          const stars: { x: number; y: number; radius: number; speed: number; drift: number; phase: number; opacity: number; blur: number; distant: boolean }[] = [];
+          let width = 0;
+          let height = 0;
+          let frame = 0;
+          const softFlake = document.createElement('canvas');
+          softFlake.width = 96;
+          softFlake.height = 96;
+          const softContext = softFlake.getContext('2d');
+          if (softContext) {
+            softContext.filter = 'blur(12px)';
+            softContext.beginPath();
+            softContext.arc(48, 48, 9, 0, Math.PI * 2);
+            softContext.fillStyle = '#fff';
+            softContext.fill();
+            softContext.filter = 'none';
+          }
+
+          const resize = () => {
+            const bounds = section.getBoundingClientRect();
+            const ratio = Math.min(window.devicePixelRatio || 1, 2);
+            width = bounds.width;
+            height = bounds.height;
+            canvas.width = width * ratio;
+            canvas.height = height * ratio;
+            context.setTransform(ratio, 0, 0, ratio, 0, 0);
+            const count = Math.min(1500, Math.max(600, Math.round(width)));
+            stars.length = 0;
+            for (let i = 0; i < count; i++) {
+              const distantFlake = Math.random() < 0.04;
+              const radius = distantFlake
+                ? 4 + Math.random() * 2
+                : Math.random() < 0.38 ? 0.35 + Math.random() * 0.8 : 1.1 + Math.random() * 1.6;
+              stars.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius,
+                speed: distantFlake ? 0.08 + Math.random() * 0.12 : 0.45 + Math.random() * 0.8,
+                drift: -0.16 + Math.random() * 0.32,
+                phase: Math.random() * Math.PI * 2,
+                opacity: distantFlake ? 0.38 + Math.random() * 0.18 : 0.1 + Math.random() * 0.32,
+                blur: distantFlake ? 9 + Math.random() * 7 : radius > 1 ? 2 + Math.random() * 5 : 0,
+                distant: distantFlake,
+              });
+            }
+          };
+
+          const draw = () => {
+            context.clearRect(0, 0, width, height);
+            for (const star of stars) {
+              star.y += star.speed;
+              star.x += star.drift + Math.sin(star.phase + star.y * 0.012) * 0.18;
+              if (star.y > height + 8) { star.y = -8; star.x = Math.random() * width; }
+              if (star.x < -8) star.x = width + 8;
+              if (star.x > width + 8) star.x = -8;
+              if (star.distant) {
+                const size = star.radius * 8;
+                context.globalAlpha = star.opacity;
+                context.drawImage(softFlake, star.x - size / 2, star.y - size / 2, size, size);
+                context.globalAlpha = 1;
+              } else {
+                context.beginPath();
+                context.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                context.fillStyle = `rgba(255,255,255,${Math.min(0.55, star.opacity + 0.04)})`;
+                context.fill();
+              }
+            }
+            frame = requestAnimationFrame(draw);
+          };
+
+          resize();
+          draw();
+          window.addEventListener('resize', resize, { passive: true });
+          reducedMotion.addEventListener('change', (event) => {
+            if (event.matches) cancelAnimationFrame(frame);
+            else draw();
+          });
+        }
+      }
+    </script>

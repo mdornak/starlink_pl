@@ -1,0 +1,199 @@
+---
+import SiteHeader from '../../components/SiteHeader.astro';
+
+export function getStaticPaths() {
+  const articles = [
+  {
+    slug: 'satelitni-internet',
+    title: 'Bezpečnost ve vesmíru: sdílení dat na nízké oběžné dráze',
+    category: 'Bezpečnost ve vesmíru',
+    description: 'Proč je sdílení přesných informací o poloze a manévrech satelitů důležité pro bezpečný provoz na nízké oběžné dráze Země.',
+    published: '2026-10-06',
+    date: '6. října 2026',
+    image: 'https://pbs.twimg.com/media/GyStjxdbkAAS-9E.jpg',
+    imageAlt: 'Satelity na oběžné dráze Země',
+    sections: [
+      {
+        heading: 'Proč je sdílení informací důležité',
+        paragraphs: [
+          'Na nízké oběžné dráze se pohybuje stále více družic. Provozovatelé proto potřebují spolehlivé informace o jejich poloze, plánovaných změnách dráhy a případných omezeních. Když týmy pracují s přesnými a aktuálními údaji, mohou lépe vyhodnotit možné přiblížení a včas naplánovat další kroky.',
+          'Bezpečný provoz je společná odpovědnost. Jednotlivé družice patří různým organizacím, ale všechny sdílejí stejné prostředí. Dobrá koordinace pomáhá chránit fungující zařízení a omezovat vznik kosmického odpadu.'
+        ]
+      },
+      {
+        heading: 'Co si provozovatelé potřebují předávat',
+        paragraphs: [
+          'Základem jsou kvalitní údaje o poloze a dráze, včetně jejich časového označení a informace o přesnosti. Důležité jsou také plánované manévry, stav družice a kontaktní místo pro rychlé řešení nečekané situace. Data mají největší hodnotu tehdy, když jsou dostupná včas a ve formátu, kterému ostatní účastníci rozumějí.',
+          'Samotná data nestačí. Provozovatelé potřebují jasné postupy, jak upozornění přijímat, potvrzovat a předávat dál. Pravidelná komunikace snižuje riziko, že si různé týmy vyloží stejnou situaci odlišně.'
+        ]
+      },
+      {
+        heading: 'Jak vzniká bezpečnostní plán',
+        paragraphs: [
+          'Když výpočty ukážou možné přiblížení, týmy porovnají dostupná měření a posoudí jejich nejistotu. Následuje rozhodnutí, zda je třeba upravit dráhu, kdy manévr provést a jak o něm informovat ostatní. Plán musí počítat také s tím, že nové informace mohou situaci změnit.',
+          'Důležitou roli hrají společné technické standardy a ověřené komunikační kanály. Ty umožňují rychle sdílet varování a zároveň zachovat přehled o tom, kdo za další krok odpovídá.'
+        ]
+      },
+      {
+        heading: 'Bezpečnější oběžná dráha je společný cíl',
+        paragraphs: [
+          'S rostoucím počtem družic roste i význam otevřené a odpovědné spolupráce. Přesná data, srozumitelné postupy a rychlá komunikace pomáhají předcházet nebezpečným přiblížením a udržovat oběžnou dráhu použitelnou pro další mise.'
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'umisteni-anteny',
+    title: 'Kam umístit anténu, aby měla dobrý výhled na oblohu',
+    category: 'Praktický průvodce',
+    description: 'Praktický průvodce výběrem místa pro anténu: výhled na oblohu, překážky, napájení, kabeláž i bezpečná montáž.',
+    published: '2026-09-22',
+    date: '22. září 2026',
+    image: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=85',
+    imageAlt: 'Chata v horské krajině',
+    sections: [
+      {
+        heading: 'Začněte kontrolou výhledu',
+        paragraphs: [
+          'Satelitní připojení potřebuje co nejvolnější výhled na oblohu. Stromy, komíny, okraje střechy i okolní budovy mohou anténě překážet. I překážka, která zakrývá jen malou část oblohy, může způsobovat krátké výpadky během hovoru, videa nebo online práce.',
+          'Nejdřív si vybrané místo ověřte v aplikaci Starlink podle jejích aktuálních pokynů. Kontrolu proveďte z místa, kde bude anténa skutečně stát, a zvažte také okolní stromy, které mohou během roku změnit výšku nebo hustotu.'
+        ]
+      },
+      {
+        heading: 'Vhodná místa kolem domu',
+        paragraphs: [
+          'Často se nabízí otevřená část zahrady, terasa nebo střecha. Střešní umístění může zlepšit výhled přes okolní překážky, vyžaduje ale bezpečný přístup a správné upevnění. Na zahradě bývá instalace jednodušší a anténu lze případně přesunout, místo však nesmí být zakryté stromy nebo budovami.',
+          'Vyberte místo, kde stojan bezpečně dosedne a kde do antény ani kabelu nebudou narážet lidé, vozidla nebo zahradní vybavení.'
+        ]
+      },
+      {
+        heading: 'Napájení a vedení kabelu',
+        paragraphs: [
+          'Před montáží promyslete cestu kabelu od antény k routeru. Vyhněte se místům, kde by se kabel skřípl v okně nebo dveřích, vedl přes frekventovaný průchod či byl vystaven poškození. Prostup do budovy utěsněte vhodným způsobem a dodržte pokyny výrobce.',
+          'Router umístěte na místo s dobrým pokrytím domácnosti a v dosahu napájení. Dlouhé nebo komplikované vedení kabelu si naplánujte ještě před vrtáním či upevňováním držáku.'
+        ]
+      },
+      {
+        heading: 'Bezpečná a stabilní montáž',
+        paragraphs: [
+          'Při montáži na střechu dodržujte bezpečnostní pravidla a použijte držák odpovídající povrchu i zařízení. Pokud si nejste jistí únosností nebo utěsněním střechy, obraťte se na odborníka. Po instalaci zkontrolujte, že se anténa může volně orientovat a že kabel není napnutý.',
+          'Dobře zvolené místo kombinuje volný výhled, bezpečné upevnění a rozumnou trasu kabelu. Když se po instalaci objeví výpadky, znovu zkontrolujte okolní překážky a doporučení v aplikaci.'
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'pripojeni-na-cestach',
+    title: 'Internet na cestách: co zvážit před odjezdem',
+    category: 'Na cestách',
+    description: 'Jak si připravit satelitní internet na cestu: ověření dostupnosti, napájení, umístění antény a bezpečné používání.',
+    published: '2026-08-05',
+    date: '5. srpna 2026',
+    image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85',
+    imageAlt: 'Otevřená krajina při západu slunce',
+    sections: [
+      {
+        heading: 'Ověřte si dostupnost a podmínky',
+        paragraphs: [
+          'Před odjezdem zkontrolujte dostupnost služby v cílové oblasti a podmínky svého tarifu. Pokrytí, povolené použití i dostupné funkce se mohou lišit podle země a místa. U cesty přes více států si informace ověřte pro každou část trasy.',
+          'Pokud plánujete používat připojení při pohybu, ověřte si, zda to váš tarif a konkrétní situace umožňují. Pravidla se mohou měnit, proto se před cestou řiďte aktuálními informacemi poskytovatele.'
+        ]
+      },
+      {
+        heading: 'Naplánujte napájení a uložení vybavení',
+        paragraphs: [
+          'Promyslete, odkud budete zařízení napájet a zda máte potřebné kabely, adaptéry nebo zdroj energie. Možnosti se liší podle konkrétní sady. Před cestou si ověřte kompatibilitu příslušenství a připravte vybavení tak, aby se během jízdy neposouvalo.',
+          'Přenosnou anténu i router chraňte před nárazy a vlhkostí podle pokynů výrobce. Kabely ukládejte volně, bez ostrých ohybů a tak, aby se konektory nepoškodily.'
+        ]
+      },
+      {
+        heading: 'Vyberte vhodné místo při zastávce',
+        paragraphs: [
+          'Pro stabilní spojení potřebuje anténa otevřený výhled na oblohu. Při zastávce se vyhněte hustým stromům, vysokým budovám a místům, kde by anténa překážela ostatním. Použijte stabilní povrch a zajistěte, aby zařízení nemohlo spadnout nebo se posunout.',
+          'V obytném voze nebo při kempování myslete také na vedení kabelu, napájení a bezpečný pohyb kolem vybavení. Anténu ani kabel nenechávejte tam, kde by o ně někdo mohl zakopnout.'
+        ]
+      },
+      {
+        heading: 'Připravte se ještě doma',
+        paragraphs: [
+          'Před odjezdem zařízení zapněte a ověřte, že máte potřebné součásti a přístup k účtu i aplikaci. Uložte si důležité pokyny a zkontrolujte, jak službu spravovat. Krátká příprava doma vám usnadní instalaci na cestě a pomůže rychleji řešit případné potíže.'
+        ]
+      }
+    ]
+  }
+  ];
+  return articles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.description,
+  image: article.image,
+  datePublished: article.published,
+  inLanguage: 'cs-CZ',
+  author: { '@type': 'Organization', name: 'Starlink' },
+  publisher: { '@type': 'Organization', name: 'Starlink' }
+};
+---
+
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#05080d" />
+    <meta name="description" content={article.description} />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={article.title} />
+    <meta property="og:description" content={article.description} />
+    <meta property="og:image" content={article.image} />
+    <meta property="article:published_time" content={article.published} />
+    <meta property="og:locale" content="cs_CZ" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Starlink</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <style is:global>
+      :root { color-scheme:dark; --ink:#f7f8fb; --line:rgba(255,255,255,.14); --blue:#a8d7ff; }
+      * { box-sizing:border-box; }
+      body { margin:0; color:var(--ink); background:#000; font-family:'DM Sans',sans-serif; }
+      a { color:inherit; text-decoration:none; }
+      .article-page { width:min(900px,calc(100% - 48px)); margin:0 auto; padding:56px 0 100px; }
+      .product-detail-back { display:inline-flex; align-items:center; gap:10px; width:max-content; max-width:100%; padding:8px 12px; border-radius:5px; color:#f5f5f5; font-size:15px; font-weight:700; transition:background-color .18s ease; }
+      .product-detail-back:hover,.product-detail-back:focus-visible { background:#202020; outline:none; }
+      .product-detail-back span { font-size:28px; font-weight:400; line-height:1; }
+      h1 { margin:14px 0 20px; color:#f8f8f8; font:700 36px/1.2 'Manrope',sans-serif; letter-spacing:-.03em; text-align:center; }
+      .article-date { display:block; margin-bottom:30px; color:#9ca6b1; font-size:14px; }
+      .article-lead { margin:0 0 34px; color:#AFAFAF; font-size:16px; line-height:1.65; }
+      .article-image { display:block; width:100%; max-height:520px; aspect-ratio:1.7; margin:0 0 54px; object-fit:cover; border-radius:7px; }
+      .article-body h2 { margin:46px 0 14px; color:#f4f6f8; font:700 34px/1.2 'Manrope',sans-serif; letter-spacing:-.03em; text-align:center; }
+      .article-body p { margin:0 0 20px; color:#AFAFAF; font-size:16px; line-height:1.85; }
+      @media(max-width:600px) { .article-page { width:calc(100% - 36px); padding:36px 0 70px; }h1 { font-size:30px; }.article-body h2 { margin-top:36px; font-size:28px; }.article-lead { font-size:15px; }.article-image { aspect-ratio:1.3; margin-bottom:40px; }.article-body p { font-size:15px; line-height:1.75; } }
+    </style>
+  </head>
+  <body>
+    <SiteHeader />
+    <main class="article-page">
+      <article>
+        <a class="product-detail-back" href="/blog"><span aria-hidden="true">‹</span> Blog</a>
+        <h1>{article.title}</h1>
+        <time class="article-date" datetime={article.published}>{article.date}</time>
+        <p class="article-lead">{article.description}</p>
+        <img class="article-image" src={article.image} alt={article.imageAlt} />
+        <div class="article-body">
+          {article.sections.map((section) => (
+            <section>
+              <h2>{section.heading}</h2>
+              {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            </section>
+          ))}
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

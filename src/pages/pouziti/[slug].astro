@@ -1,0 +1,55 @@
+---
+import LandingHero from '../../components/LandingHero.astro';
+
+const useCases = [
+  { slug: 'pro-domacnost', name: 'Pro domácnost', description: 'Vysokorychlostní internet pro domácnost.' },
+  { slug: 'na-cesty', name: 'Na cesty', description: 'Spolehlivé vysokorychlostní připojení doma i na cestách.' },
+];
+
+export function getStaticPaths() {
+  const paths = [
+    { slug: 'pro-domacnost', name: 'Pro domácnost', description: 'Vysokorychlostní internet pro domácnost.' },
+    { slug: 'na-cesty', name: 'Na cesty', description: 'Spolehlivé vysokorychlostní připojení doma i na cestách.' },
+  ];
+  return paths.map((useCase) => ({ params: { slug: useCase.slug }, props: { useCase } }));
+}
+
+const { useCase } = Astro.props;
+const affiliateUrl = 'https://www.starlink.com/';
+---
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#05080d" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="description" content={`${useCase.name}: ${useCase.description}. Informace o možnostech připojení Starlink.`} />
+    <title>Starlink</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style is:global>
+      :root { color-scheme:dark; --ink:#f7f8fb; --line:rgba(255,255,255,.13); --blue:#a8d7ff; }
+      * { box-sizing:border-box; }
+      html { scrollbar-gutter:stable; }
+      body { min-height:100vh; margin:0; color:var(--ink); background:#000; font-family:'DM Sans',sans-serif; }
+      a { color:inherit; text-decoration:none; }
+      main { min-height:calc(100vh - 82px); width:min(1300px,calc(100% - 48px)); margin:auto; display:flex; flex-direction:column; justify-content:center; padding:75px 0; }
+      .eyebrow { color:var(--blue); font-size:11px; text-transform:uppercase; letter-spacing:.2em; font-weight:700; }
+      h1 { font:600 clamp(48px,7vw,86px)/1.04 'Manrope',sans-serif; letter-spacing:-.06em; max-width:860px; margin:18px 0 21px; }
+      .description { color:#c0cbd7; max-width:630px; font-size:20px; line-height:1.6; margin:0; }
+      .actions { display:flex; gap:23px; align-items:center; flex-wrap:wrap; margin-top:36px; }
+      .button { min-height:49px; padding:0 20px; display:inline-flex; gap:17px; align-items:center; color:#08121c; background:#f4f7fb; border-radius:4px; font-size:13px; font-weight:700; transition:transform .18s,background .18s; }.button:hover { transform:translateY(-2px); background:#c9e8ff; }
+      .secondary { color:#c8d2dc; font-size:13px; border-bottom:1px solid #718092; padding:9px 0; }
+      .other-uses { margin-top:95px; padding-top:24px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:10px; }
+      .other-uses a { border:1px solid var(--line); border-radius:3px; padding:9px 12px; color:#c5cfda; font-size:11px; transition:border-color .18s,color .18s; }.other-uses a:hover { border-color:rgba(168,215,255,.7); color:#fff; }
+      @media(max-width:600px) { main { min-height:calc(100vh - 90px); width:calc(100% - 36px); padding:55px 0; }.description { font-size:17px; }.actions { margin-top:28px; }.button { width:100%; justify-content:space-between; }.other-uses { margin-top:70px; } }
+    </style>
+  </head>
+  <body>
+    <LandingHero extended useTravelImages={useCase.slug === 'na-cesty'} />
+  </body>
+</html>
