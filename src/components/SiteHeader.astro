@@ -1,6 +1,6 @@
 ---
 const affiliateUrl = 'https://www.starlink.com/';
-const currentPath = Astro.url.pathname;
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 import '../styles/site-header.css';
 ---
 
