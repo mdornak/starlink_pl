@@ -10,13 +10,8 @@ import '../styles/site-header.css';
     <span></span><span></span><span></span>
   </button>
   <nav class="main-nav" aria-label="Main navigation">
-    <details class="nav-dropdown" class:is-active={currentPath === '/' || currentPath.startsWith('/use-cases/')}>
-      <summary class="nav-item" aria-current={currentPath === '/' || currentPath.startsWith('/use-cases/') ? 'page' : undefined}>Plans<span class="chevron"></span></summary>
-      <div class="submenu">
-        <a class="submenu-link" href="/use-cases/home-internet"><strong>Home Internet</strong><span>High-speed internet for your home</span></a>
-        <a class="submenu-link" href="/use-cases/travel-internet"><strong>Travel</strong><span>Reliable internet at home and on the go</span></a>
-      </div>
-    </details>
+    <a class="nav-item" href="/use-cases/home-internet" aria-current={currentPath === '/use-cases/home-internet' ? 'page' : undefined}>Home Internet</a>
+    <a class="nav-item" href="/use-cases/travel-internet" aria-current={currentPath === '/use-cases/travel-internet' ? 'page' : undefined}>Travel</a>
     <a class="nav-item" href="/blog" aria-current={currentPath.startsWith('/blog') ? 'page' : undefined}>Blog</a>
     <a class="nav-item" href="/speed-test" aria-current={currentPath === '/speed-test' ? 'page' : undefined}>Speed Test</a>
     <a class="nav-item" href="/pricing" aria-current={currentPath === '/pricing' ? 'page' : undefined}>Pricing</a>
@@ -31,17 +26,8 @@ import '../styles/site-header.css';
     </button>
   </div>
   <nav class="mobile-menu-nav" aria-label="Mobile navigation">
-    <div class="mobile-menu-group">
-      <span class="mobile-menu-label">Plans</span>
-      <a class="mobile-menu-link" href="/use-cases/home-internet">
-        <strong>Home Internet</strong>
-        <span>High-speed internet for your home</span>
-      </a>
-      <a class="mobile-menu-link" href="/use-cases/travel-internet">
-        <strong>Travel</strong>
-        <span>Reliable internet at home and on the go</span>
-      </a>
-    </div>
+    <a class="mobile-menu-link" href="/use-cases/home-internet">Home Internet</a>
+    <a class="mobile-menu-link" href="/use-cases/travel-internet">Travel</a>
     <a class="mobile-menu-link" href="/blog">Blog</a>
     <a class="mobile-menu-link" href="/speed-test">Speed Test</a>
     <a class="mobile-menu-link" href="/pricing">Pricing</a>
@@ -74,27 +60,5 @@ import '../styles/site-header.css';
     if (window.innerWidth > 760 && mobileMenu && !mobileMenu.hidden) setMobileMenuOpen(false);
   });
 
-  document.querySelectorAll<HTMLDetailsElement>('.site-header .nav-dropdown').forEach((dropdown) => {
-    const summary = dropdown.querySelector('summary');
-    let pinnedOpen = false;
-
-    dropdown.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'mouse' && !pinnedOpen) dropdown.open = true;
-    });
-    dropdown.addEventListener('pointerleave', (event) => {
-      if (event.pointerType === 'mouse' && !pinnedOpen) dropdown.open = false;
-    });
-    summary?.addEventListener('click', (event) => {
-      event.preventDefault();
-      pinnedOpen = !pinnedOpen;
-      dropdown.open = pinnedOpen;
-    });
-    document.addEventListener('pointerdown', (event) => {
-      if (!dropdown.contains(event.target as Node)) {
-        pinnedOpen = false;
-        dropdown.open = false;
-      }
-    });
-  });
 </script>
 
