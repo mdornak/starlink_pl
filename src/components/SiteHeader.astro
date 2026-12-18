@@ -5,42 +5,42 @@ import '../styles/site-header.css';
 ---
 
 <header class="site-header">
-  <a class="brand" href="/" aria-label="Starlink, úvod">STARLINK</a>
-  <button class="mobile-menu-toggle" type="button" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mobile-menu">
+  <a class="brand" href="/" aria-label="Starlink home">STARLINK</a>
+  <button class="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
     <span></span><span></span><span></span>
   </button>
-  <nav class="main-nav" aria-label="Hlavní navigace">
+  <nav class="main-nav" aria-label="Main navigation">
     <details class="nav-dropdown" class:is-active={currentPath === '/' || currentPath.startsWith('/use-cases/')}>
-      <summary class="nav-item" aria-current={currentPath === '/' || currentPath.startsWith('/use-cases/') ? 'page' : undefined}>Použití<span class="chevron"></span></summary>
+      <summary class="nav-item" aria-current={currentPath === '/' || currentPath.startsWith('/use-cases/') ? 'page' : undefined}>Plans<span class="chevron"></span></summary>
       <div class="submenu">
-        <a class="submenu-link" href="/use-cases/home-internet"><strong>Pro domácnost</strong><span>Vysokorychlostní internet pro domácnost</span></a>
-        <a class="submenu-link" href="/use-cases/travel-internet"><strong>Na cesty</strong><span>Spolehlivé připojení doma i na cestách</span></a>
+        <a class="submenu-link" href="/use-cases/home-internet"><strong>Home Internet</strong><span>High-speed internet for your home</span></a>
+        <a class="submenu-link" href="/use-cases/travel-internet"><strong>Travel</strong><span>Reliable internet at home and on the go</span></a>
       </div>
     </details>
-    <a class="nav-item" href="/accessories" aria-current={currentPath.startsWith('/accessories') ? 'page' : undefined}>Příslušenství</a>
+    <a class="nav-item" href="/accessories" aria-current={currentPath.startsWith('/accessories') ? 'page' : undefined}>Accessories</a>
     <a class="nav-item" href="/blog" aria-current={currentPath.startsWith('/blog') ? 'page' : undefined}>Blog</a>
-    <a class="nav-item" href="/speed-test" aria-current={currentPath === '/speed-test' ? 'page' : undefined}>Speedtest</a>
-    <a class="nav-item" href="/pricing" aria-current={currentPath === '/pricing' ? 'page' : undefined}>Ceník</a>
+    <a class="nav-item" href="/speed-test" aria-current={currentPath === '/speed-test' ? 'page' : undefined}>Speed Test</a>
+    <a class="nav-item" href="/pricing" aria-current={currentPath === '/pricing' ? 'page' : undefined}>Pricing</a>
   </nav>
 </header>
 
 <div class="mobile-menu" id="mobile-menu" hidden>
   <div class="mobile-menu-topbar">
-    <a class="mobile-menu-brand" href="/" aria-label="Starlink, úvod">STARLINK</a>
-    <button class="mobile-menu-close" type="button" aria-label="Zavřít menu">
+    <a class="mobile-menu-brand" href="/" aria-label="Starlink home">STARLINK</a>
+    <button class="mobile-menu-close" type="button" aria-label="Close menu">
       <span></span><span></span>
     </button>
   </div>
-  <nav class="mobile-menu-nav" aria-label="Mobilní navigace">
+  <nav class="mobile-menu-nav" aria-label="Mobile navigation">
     <div class="mobile-menu-group">
-      <span class="mobile-menu-label">Použití</span>
-      <a class="mobile-menu-link" href="/use-cases/home-internet">Pro domácnost</a>
-      <a class="mobile-menu-link" href="/use-cases/travel-internet">Na cesty</a>
+      <span class="mobile-menu-label">Plans</span>
+      <a class="mobile-menu-link" href="/use-cases/home-internet">Home Internet</a>
+      <a class="mobile-menu-link" href="/use-cases/travel-internet">Travel</a>
     </div>
-    <a class="mobile-menu-link" href="/accessories">Příslušenství</a>
+    <a class="mobile-menu-link" href="/accessories">Accessories</a>
     <a class="mobile-menu-link" href="/blog">Blog</a>
-    <a class="mobile-menu-link" href="/speed-test">Speedtest</a>
-    <a class="mobile-menu-link" href="/pricing">Ceník</a>
+    <a class="mobile-menu-link" href="/speed-test">Speed Test</a>
+    <a class="mobile-menu-link" href="/pricing">Pricing</a>
   </nav>
 </div>
 

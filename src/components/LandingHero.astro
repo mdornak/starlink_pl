@@ -187,91 +187,91 @@ const { extended = false, useTravelImages = false } = Astro.props;
       <div class="gray-nebula" aria-hidden="true"></div>
       <SiteHeader />
       <main class="hero">
-        <div class="hero-copy"><h1>Rychlý a cenově dostupný internet</h1></div>
+        <div class="hero-copy"><h1>Fast, affordable internet</h1></div>
         <div class="hero-cards" id="domacnosti">
           <div class="offer-card-shell">
             <span class="offer-snow-cap" aria-hidden="true"></span>
-            <a class="offer-card" href={affiliateUrl} rel="sponsored" aria-label="Přejít na Starlink internet">
+            <a class="offer-card" href={affiliateUrl} rel="sponsored" aria-label="Explore Starlink internet">
             <img class="offer-background" src={heroImage.src} alt="" />
-            <div class="offer-content"><h2>Starlink internet</h2><p>Spolehlivý vysokorychlostní internet pro domácnosti.</p></div>
-            <span class="choose">Vybrat <span class="choose-arrow">›</span></span>
+            <div class="offer-content"><h2>Starlink Internet</h2><p>Reliable high-speed internet for your home.</p></div>
+            <span class="choose">Get started <span class="choose-arrow">›</span></span>
             </a>
           </div>
         </div>
       </main>
     </div>
     {extended && useTravelImages && (
-      <section class="roaming-info" aria-label="Roamingové tarify">
+      <section class="roaming-info" aria-label="Roaming plans">
         <div class="roaming-inner">
           <div class="roaming-benefits">
-            <span class="roaming-benefit"><span class="roaming-check">✓</span>Stačí zapojit a zapnout</span>
-            <span class="roaming-benefit"><span class="roaming-check">✓</span>Použití za pohybu</span>
-            <span class="roaming-benefit"><span class="roaming-check">✓</span>Pozastavení kdykoli díky pohotovostnímu režimu</span>
-            <span class="roaming-benefit"><span class="roaming-check">✓</span>30denní zkušební období</span>
+            <span class="roaming-benefit"><span class="roaming-check">✓</span>Plug in and get online</span>
+            <span class="roaming-benefit"><span class="roaming-check">✓</span>Use it on the move</span>
+            <span class="roaming-benefit"><span class="roaming-check">✓</span>Pause anytime with Standby Mode</span>
+            <span class="roaming-benefit"><span class="roaming-check">✓</span>30-day trial</span>
           </div>
           <div class="roaming-cards">
             <article class="roaming-card">
-              <h2>Roaming – 100 GB</h2>
-              <p class="roaming-description">Až 300 Mb/s a více po dobu přibližně 1 týdne běžného používání. Spolehlivé připojení pro příležitostné výlety, kempování a dovolené. Po využití roamingových dat získáte neomezená nízkorychlostní data.</p>
-              <ul><li>100 GB vysokorychlostních dat</li><li>Poté neomezená data s nižší rychlostí</li></ul>
+              <h2>Roam 100 GB</h2>
+              <p class="roaming-description">Get up to 300 Mbps and more—enough for about a week of typical use. Stay connected on weekend trips, camping trips and holidays. Once you use your Roam data, unlimited low-speed data keeps you online.</p>
+              <ul><li>100 GB of high-speed data</li><li>Then unlimited data at reduced speeds</li></ul>
             </article>
             <article class="roaming-card">
-              <h2>Roaming – neomezený</h2>
-              <p class="roaming-description">Až 300+ Mb/s. Naše nejvýkonnější internetové připojení na cestách s neomezenými vysokorychlostními daty. Zahrnuje mezinárodní cestování ve více než 160 zemích a teritoriích.</p>
-              <ul><li>Neomezená vysokorychlostní data</li><li>Cestování ve více než 160 zemích a teritoriích</li></ul>
+              <h2>Roam Unlimited</h2>
+              <p class="roaming-description">Get speeds of 300+ Mbps with our fastest on-the-go internet and unlimited high-speed data. Includes international travel in more than 160 countries and territories.</p>
+              <ul><li>Unlimited high-speed data</li><li>Travel in more than 160 countries and territories</li></ul>
             </article>
           </div>
-          <p class="roaming-disclaimer">Uživatelé plánu Roam 100 GB získají 100 GB vysokorychlostních dat a poté neomezená data s nízkou rychlostí. Omezení týkající se mezinárodního cestování, pobřežního pokrytí a používání za pohybu najdete v častých dotazech zde. Pohotovostní režim umožňuje za malý měsíční poplatek nouzové zprávy a snadnou opětovnou aktivaci v místech bez signálu.</p>
-          <p class="roaming-speed-note">Uvedené rychlosti jsou maximální dostupné rychlosti, nejsou zaručeny a v době vysokého vytížení budou nižší.</p>
+          <p class="roaming-disclaimer">Roam 100 GB includes 100 GB of high-speed data, followed by unlimited low-speed data. For limits on international travel, coastal coverage and use in motion, see the FAQs. Standby Mode is available for a small monthly fee and supports emergency messaging and easy reactivation in areas without coverage.</p>
+          <p class="roaming-speed-note">Speeds shown are maximum available speeds, are not guaranteed and may be lower during periods of high network demand.</p>
         </div>
       </section>
     )}
     {extended && !useTravelImages && (
-      <section class="residential-info" aria-label="Tarify pro domácnost">
+      <section class="residential-info" aria-label="Home Internet plans">
         <div class="residential-inner">
           <div class="residential-benefits">
-            <span class="residential-benefit"><span class="residential-check">✓</span>Stačí zapojit a zapnout</span>
-            <span class="residential-benefit"><span class="residential-check">✓</span>Odolný vůči počasí</span>
-            <span class="residential-benefit"><span class="residential-check">✓</span>Neomezená data</span>
-            <span class="residential-benefit"><span class="residential-check">✓</span>30denní zkušební období</span>
+            <span class="residential-benefit"><span class="residential-check">✓</span>Plug in and get online</span>
+            <span class="residential-benefit"><span class="residential-check">✓</span>Weather resistant</span>
+            <span class="residential-benefit"><span class="residential-check">✓</span>Unlimited data</span>
+            <span class="residential-benefit"><span class="residential-check">✓</span>30-day trial</span>
           </div>
           <div class="residential-cards">
             <article class="residential-card">
-              <h2>Domácnost – 100 Mb/s</h2>
-              <p>Spolehlivé a cenově dostupné domácí připojení pro každodenní používání.</p>
-              <ul><li>Neomezená data</li><li>Kvalitní Wi-Fi</li></ul>
+              <h2>Home Internet – 100 Mbps</h2>
+              <p>Reliable, affordable home internet for everyday use.</p>
+              <ul><li>Unlimited data</li><li>Quality Wi-Fi</li></ul>
             </article>
             <article class="residential-card">
-              <h2>Domácnost – 200 Mb/s</h2>
-              <p>Rychlé a spolehlivé připojení pro pohodlné používání internetu doma.</p>
-              <ul><li>Neomezená data</li><li>Výkonná Wi-Fi</li></ul>
+              <h2>Home Internet – 200 Mbps</h2>
+              <p>Fast, reliable internet for everything you do at home.</p>
+              <ul><li>Unlimited data</li><li>Powerful Wi-Fi</li></ul>
             </article>
             <article class="residential-card">
-              <h2>Domácnost – nejvyšší rychlost</h2>
-              <p>Naše nejvýkonnější domácí připojení s maximální dostupnou rychlostí.</p>
-              <ul><li>Až 400 Mb/s a více</li><li>Neomezená data</li><li>Nejlepší Wi-Fi</li></ul>
+              <h2>Home Internet – highest speed</h2>
+              <p>Our most powerful home connection, with the fastest speeds available.</p>
+              <ul><li>Up to 400 Mbps and more</li><li>Unlimited data</li><li>Our best Wi-Fi</li></ul>
             </article>
           </div>
-          <p class="residential-disclaimer">Tarify s rychlostí 100 Mb/s a 200 Mb/s jsou dostupné pouze ve vybraných oblastech. Dostupná rychlost a priorita připojení závisí na zvoleném tarifu a místních podmínkách.</p>
-          <p class="residential-speed-note">Uvedené rychlosti jsou maximální dostupné rychlosti, nejsou zaručeny a v době vysokého vytížení mohou být nižší.</p>
+          <p class="residential-disclaimer">100 Mbps and 200 Mbps plans are available only in select areas. Available speeds and network priority depend on your plan and local conditions.</p>
+          <p class="residential-speed-note">Speeds shown are maximum available speeds, are not guaranteed and may be lower during periods of high network demand.</p>
         </div>
       </section>
     )}
     {extended && useTravelImages && (
       <section class="travel-section" aria-labelledby="travel-heading">
-        <h2 id="travel-heading">Internet na cestování, výlety a dojíždění</h2>
+        <h2 id="travel-heading">Internet for travel, camping and commuting</h2>
         <div class="travel-grid">
           <article class="travel-item">
-            <img src={useTravelImages ? roadTripImage.src : travelImage.src} alt="Dodávka cestuje po horské silnici" loading="lazy" />
-            <p><strong>Cestování.</strong> Vezměte si internet s sebou na cesty kamkoli do více než 160 zemí, území a dalších trhů po celém světě.</p>
+            <img src={useTravelImages ? roadTripImage.src : travelImage.src} alt="Van travelling along a mountain road" loading="lazy" />
+            <p><strong>Travel.</strong> Take your internet with you to more than 160 countries, territories and markets around the world.</p>
           </article>
           <article class="travel-item">
-            <img src={useTravelImages ? nightCampingImage.src : campingImage.src} alt="Kempování u ohně s přenosným Starlinkem" loading="lazy" />
-            <p><strong>Kempování.</strong> Kempování s vysokorychlostním internetem i v těch nejodlehlejších oblastech světa.</p>
+            <img src={useTravelImages ? nightCampingImage.src : campingImage.src} alt="Camping by a fire with portable Starlink" loading="lazy" />
+            <p><strong>Camping.</strong> Enjoy high-speed internet, even in some of the most remote places.</p>
           </article>
           <article class="travel-item">
-            <img src={useTravelImages ? boatCallImage.src : sailingImage.src} alt="Videohovor z lodi na otevřené vodě" loading="lazy" />
-            <p><strong>Plavba lodí.</strong> Připojení v teritoriálních a vnitrozemských vodách s možností pokrytí na otevřeném oceánu.</p>
+            <img src={useTravelImages ? boatCallImage.src : sailingImage.src} alt="Video call from a boat on open water" loading="lazy" />
+            <p><strong>Boating.</strong> Stay connected in territorial and inland waters, with coverage available on the open ocean.</p>
           </article>
         </div>
       </section>
@@ -279,8 +279,8 @@ const { extended = false, useTravelImages = false } = Astro.props;
     {extended && useTravelImages && (
       <section class="flex-tariffs" aria-labelledby="flex-tariffs-heading">
         <div class="flex-tariffs-inner">
-          <h2 id="flex-tariffs-heading">Flexibilní tarify</h2>
-          <p>Službu můžete kdykoli pozastavit a znovu obnovit pomocí pohotovostního režimu, který za nízký měsíční poplatek umožňuje odesílání nouzových zpráv a snadnou opětovnou aktivaci v oblastech bez signálu. Služba se účtuje po jednoměsíčních obdobích, takže si ji můžete přizpůsobit svým cestovním potřebám.</p>
+          <h2 id="flex-tariffs-heading">Flexible plans</h2>
+          <p>Pause and resume your service anytime with Standby Mode. For a low monthly fee, you can send emergency messages and easily reactivate service in areas without coverage. Service is billed in one-month periods, so you can adjust it to your travel plans.</p>
         </div>
       </section>
     )}
@@ -289,15 +289,15 @@ const { extended = false, useTravelImages = false } = Astro.props;
         <div class="international-copy">
           {useTravelImages ? (
             <>
-              <h2 id="international-travel-heading">Mezinárodní cestování</h2>
-              <p>Roam Unlimited zahrnuje mezinárodní pokrytí ve více než 160 zemích a územích. S Roam 100GB můžete cestovat kamkoli po Evropě a Spojeném království s rychlým a spolehlivým internetem na cestách.</p>
-              <a class="international-start" href={affiliateUrl} rel="sponsored">Začít</a>
+              <h2 id="international-travel-heading">International travel</h2>
+              <p>Roam Unlimited includes international coverage in more than 160 countries and territories. With Roam 100 GB, travel across Europe and the United Kingdom with fast, reliable internet on the go.</p>
+              <a class="international-start" href={affiliateUrl} rel="sponsored">Get started</a>
             </>
           ) : (
             <>
-              <h2 id="international-travel-heading">Vysokorychlostní internet i v těch nejodlehlejších oblastech</h2>
-              <p>Prostřednictvím nejvyspělejší satelitní konstelace na světě poskytuje Starlink spolehlivé širokopásmové připojení ve více než 160 zemích, teritoriích a dalších trzích po celém světě, včetně míst, kde byl vysokorychlostní internet tradičně příliš drahý, nespolehlivý nebo zcela nedostupný.</p>
-              <a class="international-start" href={affiliateUrl} rel="sponsored">Zobrazit dostupnost</a>
+              <h2 id="international-travel-heading">High-speed internet, even in remote areas</h2>
+              <p>Powered by the world’s most advanced satellite constellation, Starlink delivers reliable broadband in more than 160 countries, territories and markets—including places where high-speed internet has traditionally been too expensive, unreliable or unavailable.</p>
+              <a class="international-start" href={affiliateUrl} rel="sponsored">Check availability</a>
             </>
           )}
         </div>
@@ -307,19 +307,19 @@ const { extended = false, useTravelImages = false } = Astro.props;
       <section class="home-connectivity" aria-labelledby="home-connectivity-heading">
         <div class="home-connectivity-inner">
           <div class="home-connectivity-copy">
-            <h2 id="home-connectivity-heading">Zůstaňte připojeni doma i na cestách</h2>
-            <p>Jako zákazník tarifu Domácnost s nejvyšší rychlostí máte nárok na další volitelnou sadu Starlink Mini pro přenosné připojení spolu se zvýhodněnými tarify Roam pro dojíždění, cestování, kempování, plavbu na lodi, cestování obytným vozem a další aktivity.</p>
+            <h2 id="home-connectivity-heading">Stay connected at home and on the go</h2>
+            <p>Home Internet customers on the highest-speed plan can add a Starlink Mini kit for portable connectivity, along with discounted Roam plans for commuting, travelling, camping, boating, RV trips and more.</p>
           </div>
-          <img src={travelImage.src} alt="Přenosná sada Starlink Mini připravená na cestu" loading="lazy" />
+          <img src={travelImage.src} alt="Portable Starlink Mini kit ready for a trip" loading="lazy" />
         </div>
       </section>
     )}
     {extended && !useTravelImages && (
       <section class="reliability-section" style={`--reliability-bg:url("${weatherImage.src}")`} aria-labelledby="home-reliability-heading">
         <div class="reliability-copy">
-          <h2 id="home-reliability-heading">Spolehlivý a odolný</h2>
-          <p>Extrémní povětrnostní podmínky mohou způsobit významné výpadky tradičních internetových sítí. Starlink je navržen tak, aby rozpouštěl sníh a odolal sněhové krupici, silnému dešti a prudkému větru – a zajistil vám spolehlivé vysokorychlostní připojení, když ho potřebujete nejvíce.</p>
-          <a class="international-start" href={affiliateUrl} rel="sponsored">Zjistit více</a>
+          <h2 id="home-reliability-heading">Reliable and resilient</h2>
+          <p>Extreme weather can cause major outages for traditional internet networks. Starlink is designed to melt snow and withstand sleet, heavy rain and strong winds—so you can count on reliable high-speed internet when you need it most.</p>
+          <a class="international-start" href={affiliateUrl} rel="sponsored">Learn more</a>
         </div>
       </section>
     )}
@@ -327,37 +327,37 @@ const { extended = false, useTravelImages = false } = Astro.props;
       <section class="home-mini-section" style={`--home-mini-bg:url("${sailingImage.src}")`} aria-labelledby="home-mini-heading">
         <div class="home-mini-copy">
           <h2 id="home-mini-heading">Starlink Mini</h2>
-          <p>Starlink Mini je kompaktní přenosná sada, která se snadno vejde do batohu a je navržena tak, aby na cestách poskytovala rychlé a spolehlivé internetové připojení. Obsahuje vestavěný Wi-Fi router, nižší spotřebu energie, vstup pro napájení stejnosměrným proudem a maximální rychlost stahování přes 200 Mb/s.</p>
+          <p>Starlink Mini is a compact, portable kit that fits easily in a backpack and brings fast, reliable internet on the go. It includes a built-in Wi-Fi router, lower power consumption and a DC power input, with maximum download speeds over 200 Mbps.</p>
         </div>
       </section>
     )}
     {extended && !useTravelImages && (
       <section class="home-performance" style={`--home-performance-bg:url("${campingImage.src}")`} aria-labelledby="home-performance-heading">
         <div class="home-performance-copy">
-          <h2 id="home-performance-heading">Vysokorychlostní výkon bez kompromisů</h2>
-          <p>Starlink nabízí rychlost připojení až 400+ Mb/s na většině míst po celém světě. Užijte si plynulé streamování ve 4K na více zařízeních současně, práci z domova, prohlížení sociálních sítí a mnoho dalšího.</p>
-          <a class="international-start" href={affiliateUrl} rel="sponsored">Zobrazit rychlosti</a>
+          <h2 id="home-performance-heading">High-speed performance, without compromise</h2>
+          <p>Starlink delivers speeds up to 400+ Mbps in many locations around the world. Stream in 4K on multiple devices, work from home, browse social media and do more.</p>
+          <a class="international-start" href={affiliateUrl} rel="sponsored">See speeds</a>
         </div>
       </section>
     )}
     {extended && !useTravelImages && (
       <section class="testimonials" aria-labelledby="home-testimonials-heading">
-        <h2 id="home-testimonials-heading">Co říkají naši zákazníci</h2>
+        <h2 id="home-testimonials-heading">What our customers say</h2>
         <div class="testimonial-grid">
           <figure class="testimonial">
-            <h3>Už žádné pomalé rychlosti</h3>
-            <blockquote>„Vyzkoušel jsem všechny velké poskytovatele internetu a vždy jsem měl problémy s pomalým a zpožděným připojením, místy bez signálu a úplnými výpadky. Od přechodu na Starlink máme skvělou rychlost, žádné výpadky a žádná místa bez signálu. Starlink doporučuji každému, kdo chce mít 100% skvělé připojení k internetu za všech okolností. Jediné, co mě mrzí, je, že jsem o Starlinku nevěděl dříve! Děkuji, Starlink!“</blockquote>
+            <h3>No more slow speeds</h3>
+            <blockquote>“I’ve tried all the major internet providers and always had slow, laggy connections, dead spots and complete outages. Since switching to Starlink, we’ve had great speeds, no outages and no dead spots. I recommend Starlink to anyone who wants a great connection, wherever they are. My only regret is not finding out about Starlink sooner. Thank you, Starlink!”</blockquote>
             <figcaption>— Chris G., Kentucky, USA</figcaption>
           </figure>
           <figure class="testimonial">
-            <h3>Připojení i během bouřek</h3>
-            <blockquote>„Tam, kde v Porto Alegre žijeme, bouřky často přetěžují mobilní sítě. Během posledních 2 měsíců se nikdo nemohl připojit. Se Starlinkem jsme stále měli internet a mohli sledovat aktuální informace a mluvit s rodinou.“</blockquote>
-            <figcaption>— Lucas R., Rio Grande do Sul, Brazílie</figcaption>
+            <h3>Connected through storms</h3>
+            <blockquote>“Where we live in Porto Alegre, storms often overload mobile networks. For two months, no one could get online. With Starlink, we still had internet and could follow the news and talk with family.”</blockquote>
+            <figcaption>— Lucas R., Rio Grande do Sul, Brazil</figcaption>
           </figure>
           <figure class="testimonial">
-            <h3>Nezávislost na místních poskytovatelích</h3>
-            <blockquote>„Po poměrně dlouhém a děsivém tajfunu jsme přišli o internetové připojení u našeho posledního poskytovatele internetu. Jejich zákaznická podpora byla velmi byrokratická a nikam to nevedlo. Měsíc jsme byli bez připojení. Pak mi kamarád řekl o Starlinku a já si ho objednal domů. Líbí se mi nezávislost na místních poskytovatelích a jednoduchost používání Starlinku!“</blockquote>
-            <figcaption>— Robert R., Okinawa, Japonsko</figcaption>
+            <h3>Freedom from local providers</h3>
+            <blockquote>“After a long, frightening typhoon, we lost our internet connection with our previous provider. Their customer support was bureaucratic and got us nowhere. We were offline for a month. Then a friend told me about Starlink, so I ordered it for home. I love the independence from local providers and how easy Starlink is to use!”</blockquote>
+            <figcaption>— Robert R., Okinawa, Japan</figcaption>
           </figure>
         </div>
       </section>
@@ -365,11 +365,11 @@ const { extended = false, useTravelImages = false } = Astro.props;
     {extended && !useTravelImages && (
       <section class="trial-section" aria-labelledby="home-trial-heading">
         <div class="trial-section-inner">
-          <img src={homeTrialImage.src} alt="Starlink na střeše domu" loading="lazy" />
+          <img src={homeTrialImage.src} alt="Starlink on a house roof" loading="lazy" />
           <div class="trial-copy">
-            <h2 id="home-trial-heading">30denní zkušební období</h2>
-            <p>Vyzkoušejte Starlink na 30 dní, a pokud nebudete spokojeni, dostanete plnou částku zpět.</p>
-            <a class="international-start" href={affiliateUrl} rel="sponsored">Začít</a>
+          <h2 id="home-trial-heading">30-day trial</h2>
+            <p>Try Starlink for 30 days. If you’re not satisfied, get a full refund.</p>
+            <a class="international-start" href={affiliateUrl} rel="sponsored">Get started</a>
           </div>
         </div>
       </section>
@@ -379,64 +379,64 @@ const { extended = false, useTravelImages = false } = Astro.props;
         <section class="remote-work" aria-labelledby="remote-work-heading">
           <div class="remote-work-inner">
             <div class="remote-work-copy">
-              <h2 id="remote-work-heading">Pracujte a bavte se na odlehlých místech</h2>
-              <p>Starlink připojíte během několika minut a rychle ho sbalíte, když je čas přesunout se do další destinace. Snadno navigujte, streamujte a zůstaňte online i v místech bez signálu nebo s pomalým připojením.</p>
+              <h2 id="remote-work-heading">Work and play in remote places</h2>
+              <p>Set up Starlink in minutes and pack it away just as quickly when it’s time to move on. Navigate, stream and stay online in places with little or no cellular coverage.</p>
             </div>
-            <img src={roamCampingNightImage.src} alt="Kempování se Starlinkem v noci" loading="lazy" />
+            <img src={roamCampingNightImage.src} alt="Camping with Starlink at night" loading="lazy" />
           </div>
         </section>
         <section class="use-in-motion" style={`--motion-bg:url("${nightCampingImage.src}")`} aria-labelledby="use-in-motion-heading">
           <div class="use-in-motion-copy">
-            <h2 id="use-in-motion-heading">Používejte Starlink v pohybu</h2>
-            <p>Použití v pohybu podporují tarify Roaming ve vybraných oblastech.</p>
-            <a class="international-start" href={affiliateUrl} rel="sponsored">Zjistit více</a>
+            <h2 id="use-in-motion-heading">Use Starlink in motion</h2>
+            <p>Roam plans support use in motion in select areas.</p>
+            <a class="international-start" href={affiliateUrl} rel="sponsored">Learn more</a>
           </div>
         </section>
         <section class="sailing-info" aria-labelledby="sailing-info-heading">
           <div class="sailing-info-inner">
-            <img src={movingImage.src} alt="Loď pluje po otevřeném moři" loading="lazy" />
+            <img src={movingImage.src} alt="A boat sailing on open water" loading="lazy" />
             <div class="sailing-info-copy">
-              <h2 id="sailing-info-heading">Starlink na vodě</h2>
-              <p>Zůstaňte připojeni k vysokorychlostnímu internetu na své lodi pomocí libovolného tarifu Starlink Roaming v pobřežních a kontinentálních vodách.</p>
-              <p>Pro časté nebo delší cesty přes otevřené moře vyzkoušejte tarif Námořní.</p>
-              <a class="international-start" href={affiliateUrl} rel="sponsored">Zjistit více</a>
+              <h2 id="sailing-info-heading">Starlink on the water</h2>
+              <p>Stay connected on your boat with high-speed internet using any Starlink Roam plan in coastal and inland waters.</p>
+              <p>For frequent or extended trips across open water, explore a Maritime plan.</p>
+              <a class="international-start" href={affiliateUrl} rel="sponsored">Learn more</a>
             </div>
           </div>
         </section>
         <section class="reliability-section" style={`--reliability-bg:url("${weatherImage.src}")`} aria-labelledby="reliability-heading">
           <div class="reliability-copy">
-            <h2 id="reliability-heading">Spolehlivý a odolný</h2>
-            <p>Extrémní povětrnostní podmínky mohou způsobit významné výpadky tradičních internetových sítí. Starlink je navržen tak, aby rozpouštěl sníh a odolal sněhové krupici, silnému dešti a prudkému větru – a zajistil vám spolehlivé vysokorychlostní připojení, když ho potřebujete nejvíce.</p>
-            <a class="international-start" href={affiliateUrl} rel="sponsored">Zjistit více</a>
+            <h2 id="reliability-heading">Reliable and resilient</h2>
+            <p>Extreme weather can cause major outages for traditional internet networks. Starlink is designed to melt snow and withstand sleet, heavy rain and strong winds—so you can count on reliable high-speed internet when you need it most.</p>
+            <a class="international-start" href={affiliateUrl} rel="sponsored">Learn more</a>
           </div>
         </section>
         <section class="testimonials" aria-labelledby="testimonials-heading">
-          <h2 id="testimonials-heading">Co říkají naši zákazníci</h2>
+          <h2 id="testimonials-heading">What our customers say</h2>
           <div class="testimonial-grid">
             <figure class="testimonial">
-              <h3>Připojení po celé Aljašce</h3>
-              <blockquote>„Právě jsme splnili sen a dokončili roadtrip z jižní Kalifornie na Aljašku po dálnici Alcan Hwy. Po celou cestu tam i zpět jsme byli připojeni v dešti, sněhu i za slunečného počasí, kvůli bezpečnosti, zábavě i práci. Skvělý pocit.“</blockquote>
-              <figcaption>— Charles D., Kalifornie, USA</figcaption>
+              <h3>Connected across Alaska</h3>
+              <blockquote>“We just fulfilled a dream and completed a road trip from Southern California to Alaska along the Alcan Highway. We stayed connected the whole way there and back—in rain, snow and sunshine—for safety, fun and work. It felt great.”</blockquote>
+              <figcaption>— Charles D., California, USA</figcaption>
             </figure>
             <figure class="testimonial">
-              <h3>Neocenitelný pomocník při cestování obytným autem</h3>
-              <blockquote>„Právě jsem začal cestovat obytným vozem, hlavně po Queenslandu. Je tu spousta oblastí, kde telefonní 4G/5G zcela chybí, a to jak ve městě, tak na venkově. Starlink je dar z nebes, funguje dokonce i během jízdy. Jsem nadšený!“</blockquote>
-              <figcaption>— Irene K. z Queenslandu v Austrálii</figcaption>
+              <h3>A must-have for RV travel</h3>
+              <blockquote>“I’ve just started travelling in an RV, mostly around Queensland. There are plenty of places with no 4G or 5G service, in town and in the country. Starlink is a godsend, and it even works while we’re on the move. I love it!”</blockquote>
+              <figcaption>— Irene K., Queensland, Australia</figcaption>
             </figure>
             <figure class="testimonial">
-              <h3>Bezpečně na cestách v Brazílii</h3>
-              <blockquote>„Starlink je nepostradatelným pomocníkem pro každého, kdo cestuje stejně jako já. Dřív jsem se vždycky bál, že kdyby se mi porouchalo auto, uvíznu někde na silnici. Díky Starlinku se teď cítím mnohem bezpečněji.“</blockquote>
-              <figcaption>— Rubens Costa D. z Porto Alegre v Brazílii</figcaption>
+              <h3>Peace of mind on the road in Brazil</h3>
+              <blockquote>“Starlink is a must-have for anyone who travels like I do. I used to worry that if my car broke down, I’d be stranded somewhere on the road. With Starlink, I feel much safer.”</blockquote>
+              <figcaption>— Rubens Costa D., Porto Alegre, Brazil</figcaption>
             </figure>
           </div>
         </section>
         <section class="trial-section" aria-labelledby="trial-heading">
           <div class="trial-section-inner">
-            <img src={trialImage.src} alt="Starlink u horské chaty v zimě" loading="lazy" />
+            <img src={trialImage.src} alt="Starlink outside a mountain cabin in winter" loading="lazy" />
             <div class="trial-copy">
-              <h2 id="trial-heading">30denní zkušební období</h2>
-              <p>Vyzkoušejte Starlink na 30 dní, a pokud nebudete spokojeni, dostanete plnou částku zpět.</p>
-              <a class="international-start" href={affiliateUrl} rel="sponsored">Začít</a>
+              <h2 id="trial-heading">30-day trial</h2>
+              <p>Try Starlink for 30 days. If you’re not satisfied, get a full refund.</p>
+              <a class="international-start" href={affiliateUrl} rel="sponsored">Get started</a>
             </div>
           </div>
         </section>
