@@ -2,13 +2,13 @@
 import SiteHeader from '../components/SiteHeader.astro';
 
 const homePlans = [
-  { name: 'Rezidenční 100', description: 'Připojení pro běžné používání doma.', price: '745', highlights: ['Snadná instalace svépomocí', 'Vhodné pro práci i zábavu', 'Funguje i mimo dosah kabelové sítě', 'Potřebuje volný výhled na oblohu'], features: ['Stahování až 100 Mb/s', 'Neomezená data', 'Pro pevnou adresu'] },
-  { name: 'Rezidenční 200', description: 'Pro domácnost s více zařízeními.', price: '1 010', highlights: ['Snadná instalace svépomocí', 'Pro více současně připojených zařízení', 'Vhodné pro práci, streamování i hry', 'Potřebuje volný výhled na oblohu'], features: ['Stahování až 200 Mb/s', 'Neomezená data', 'Pro pevnou adresu'], featured: true },
-  { name: 'Rezidenční Max 500+ Mb/s', description: 'Vyšší priorita při vytížení sítě.', price: '1 545', highlights: ['Snadná instalace svépomocí', 'Vyšší priorita při vytížení sítě', 'Pro náročnější online provoz', 'Dostupnost závisí na lokalitě'], features: ['Maximální dostupná rychlost', 'Neomezená data', 'Pro pevnou adresu'] },
+  { name: 'Residential 100', description: 'Internet for everyday use at home.', price: '745', highlights: ['Easy self-installation', 'Great for work and entertainment', 'Works beyond the reach of cable networks', 'Requires a clear view of the sky'], features: ['Download speeds up to 100 Mbps', 'Unlimited data', 'For a fixed address'] },
+  { name: 'Residential 200', description: 'For homes with more connected devices.', price: '1 010', highlights: ['Easy self-installation', 'Connect more devices at once', 'Great for work, streaming and gaming', 'Requires a clear view of the sky'], features: ['Download speeds up to 200 Mbps', 'Unlimited data', 'For a fixed address'], featured: true },
+  { name: 'Residential Max 500+ Mbps', description: 'Higher priority when the network is busy.', price: '1 545', highlights: ['Easy self-installation', 'Higher priority when the network is busy', 'For demanding online use', 'Availability depends on your location'], features: ['Fastest speed available', 'Unlimited data', 'For a fixed address'] },
 ];
 const roamPlans = [
-  { name: 'Roam 100 GB', description: 'Pro občasné cesty a výlety.', price: '1 120', highlights: ['Snadná instalace svépomocí', 'Určeno pro použití na cestách', 'Službu spravujete v aplikaci', 'Pokrytí závisí na dostupnosti služby Roam'], features: ['100 GB vysokorychlostních dat', 'Poté neomezená data s nízkou rychlostí', 'Dle podmínek a pokrytí služby Roam'] },
-  { name: 'Roam Neomezený', description: 'Pro časté cestování.', price: '2 345', highlights: ['Snadná instalace svépomocí', 'Určeno pro časté cestování', 'Službu spravujete v aplikaci', 'Pokrytí závisí na dostupnosti služby Roam'], features: ['Neomezená data Roam', 'Pro cesty a pobyt mimo domov', 'Dle podmínek a pokrytí služby Roam'], featured: true },
+  { name: 'Roam 100 GB', description: 'For occasional trips and getaways.', price: '1 120', highlights: ['Easy self-installation', 'Designed for travel', 'Manage your service in the app', 'Coverage depends on Roam availability'], features: ['100 GB of high-speed data', 'Then unlimited data at reduced speeds', 'Subject to Roam terms and coverage'] },
+  { name: 'Roam Unlimited', description: 'For frequent travel.', price: '2 345', highlights: ['Easy self-installation', 'Designed for frequent travel', 'Manage your service in the app', 'Coverage depends on Roam availability'], features: ['Unlimited Roam data', 'For trips and stays away from home', 'Subject to Roam terms and coverage'], featured: true },
 ];
 const affiliateUrl = 'https://www.starlink.com/';
 ---
@@ -22,7 +22,7 @@ const affiliateUrl = 'https://www.starlink.com/';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="description" content="Přehled internetových tarifů Starlink pro domácnost i na cesty." />
+    <meta name="description" content="Explore Starlink internet plans for home and travel." />
     <title>Starlink</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -61,10 +61,10 @@ const affiliateUrl = 'https://www.starlink.com/';
     <SiteHeader />
     <main>
       <div class="topline">
-        <div class="heading"><h1>Plány služeb</h1></div>
-        <div class="switcher" role="group" aria-label="Typ připojení">
-          <button type="button" data-plan="home" aria-pressed="true">Pro domácnost</button>
-          <button type="button" data-plan="roam" aria-pressed="false">Na cesty</button>
+        <div class="heading"><h1>Internet plans</h1></div>
+        <div class="switcher" role="group" aria-label="Connection type">
+          <button type="button" data-plan="home" aria-pressed="true">Home</button>
+          <button type="button" data-plan="roam" aria-pressed="false">Travel</button>
         </div>
       </div>
       <div class="plans" id="plans" data-type="home">
@@ -72,10 +72,10 @@ const affiliateUrl = 'https://www.starlink.com/';
           <article class:list={['plan-card', { featured: plan.featured }]}>
             <h2 class="plan-title">{plan.name}</h2>
             <p class="plan-description">{plan.description}</p>
-            <div class="price"><strong>{plan.price} Kč</strong><span>/ měsíc</span></div>
+            <div class="price"><strong>{plan.price} CZK</strong><span>/ month</span></div>
             <ul class="features">{plan.features.map((feature) => <li>{feature}</li>)}</ul>
-            <div class="highlights"><p class="highlights-label">Klíčové funkce</p><div class="highlights-list">{plan.highlights.map((item) => <span>{item}</span>)}</div></div>
-            <a class="choose" href={affiliateUrl} rel="sponsored">Začít</a>
+            <div class="highlights"><p class="highlights-label">Highlights</p><div class="highlights-list">{plan.highlights.map((item) => <span>{item}</span>)}</div></div>
+            <a class="choose" href={affiliateUrl} rel="sponsored">Get started</a>
           </article>
         ))}
       </div>
@@ -85,10 +85,10 @@ const affiliateUrl = 'https://www.starlink.com/';
         <article class:list={['plan-card', { featured: plan.featured }]}>
           <h2 class="plan-title">{plan.name}</h2>
           <p class="plan-description">{plan.description}</p>
-          <div class="price"><strong>{plan.price} Kč</strong><span>/ měsíc</span></div>
+          <div class="price"><strong>{plan.price} CZK</strong><span>/ month</span></div>
           <ul class="features">{plan.features.map((feature) => <li>{feature}</li>)}</ul>
-          <div class="highlights"><p class="highlights-label">Klíčové funkce</p><div class="highlights-list">{plan.highlights.map((item) => <span>{item}</span>)}</div></div>
-          <a class="choose" href={affiliateUrl} rel="sponsored">Začít</a>
+          <div class="highlights"><p class="highlights-label">Highlights</p><div class="highlights-list">{plan.highlights.map((item) => <span>{item}</span>)}</div></div>
+          <a class="choose" href={affiliateUrl} rel="sponsored">Get started</a>
         </article>
       ))}
     </template>
