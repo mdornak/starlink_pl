@@ -6,6 +6,9 @@ import '../styles/site-header.css';
 
 <header class="site-header">
   <a class="brand" href="/" aria-label="Starlink, úvod">STARLINK</a>
+  <button class="mobile-menu-toggle" type="button" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span><span></span><span></span>
+  </button>
   <nav class="main-nav" aria-label="Hlavní navigace">
     <details class="nav-dropdown" class:is-active={currentPath === '/' || currentPath.startsWith('/pouziti/')}>
       <summary class="nav-item" aria-current={currentPath === '/' || currentPath.startsWith('/pouziti/') ? 'page' : undefined}>Použití<span class="chevron"></span></summary>
@@ -21,7 +24,52 @@ import '../styles/site-header.css';
   </nav>
 </header>
 
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <div class="mobile-menu-topbar">
+    <a class="mobile-menu-brand" href="/" aria-label="Starlink, úvod">STARLINK</a>
+    <button class="mobile-menu-close" type="button" aria-label="Zavřít menu">
+      <span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-menu-nav" aria-label="Mobilní navigace">
+    <div class="mobile-menu-group">
+      <span class="mobile-menu-label">Použití</span>
+      <a class="mobile-menu-link" href="/pouziti/pro-domacnost">Pro domácnost</a>
+      <a class="mobile-menu-link" href="/pouziti/na-cesty">Na cesty</a>
+    </div>
+    <a class="mobile-menu-link" href="/prislusenstvi">Příslušenství</a>
+    <a class="mobile-menu-link" href="/blog">Blog</a>
+    <a class="mobile-menu-link" href="/speedtest">Speedtest</a>
+    <a class="mobile-menu-link" href="/cenik">Ceník</a>
+  </nav>
+</div>
+
 <script>
+  const menuToggle = document.querySelector<HTMLButtonElement>('.mobile-menu-toggle');
+  const mobileMenu = document.querySelector<HTMLDivElement>('#mobile-menu');
+  const menuClose = document.querySelector<HTMLButtonElement>('.mobile-menu-close');
+
+  const setMobileMenuOpen = (isOpen: boolean) => {
+    if (!menuToggle || !mobileMenu) return;
+    mobileMenu.hidden = !isOpen;
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    document.body.classList.toggle('menu-open', isOpen);
+    if (isOpen) menuClose?.focus();
+    else menuToggle.focus();
+  };
+
+  menuToggle?.addEventListener('click', () => setMobileMenuOpen(true));
+  menuClose?.addEventListener('click', () => setMobileMenuOpen(false));
+  mobileMenu?.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
+    link.addEventListener('click', () => setMobileMenuOpen(false));
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mobileMenu && !mobileMenu.hidden) setMobileMenuOpen(false);
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 760 && mobileMenu && !mobileMenu.hidden) setMobileMenuOpen(false);
+  });
+
   document.querySelectorAll<HTMLDetailsElement>('.site-header .nav-dropdown').forEach((dropdown) => {
     const summary = dropdown.querySelector('summary');
     let pinnedOpen = false;
