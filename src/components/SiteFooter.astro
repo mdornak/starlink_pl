@@ -22,5 +22,8 @@ const { overlay = false, blackText = false, compact = false } = Astro.props;
   .site-footer--black-text { color:#000000; }
   .site-footer--compact { padding:8px 24px; }
   .site-footer--compact a { font-size:11px; }
+  @media(max-width:760px) {
+    :global(html), :global(body) { background:#000000 !important; overscroll-behavior-y:none; }
+  }
   @media(max-width:600px) { .site-footer { padding:24px 48px max(24px, env(safe-area-inset-bottom)); }.site-footer nav { justify-content:flex-end; gap:12px 22px; }.site-footer a { font-size:12px; }.site-footer--compact { padding:5px 12px max(5px, env(safe-area-inset-bottom)); }.site-footer--compact nav { gap:4px 10px; }.site-footer--compact a { font-size:10px; } }
 </style>
