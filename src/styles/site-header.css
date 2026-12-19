@@ -65,13 +65,13 @@
   .site-header .brand { font-size: 20px; }
   .site-header .main-nav { display: none; }
   .site-header .mobile-menu-toggle {
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
     margin-left: auto;
-    padding: 11px 9px;
-    border: 1px solid rgba(255,255,255,.2);
+    padding: 9px 7px;
+    border: 0;
     border-radius: 50%;
-    background: rgba(15,17,21,.58);
+    background: #3A3A3C;
     color: #fff;
     display: flex;
     flex-direction: column;
@@ -82,11 +82,11 @@
   }
   .site-header .mobile-menu-toggle span {
     display: block;
-    width: 24px;
+    width: 20px;
     height: 2px;
     margin: 0 auto;
     border-radius: 2px;
-    background: currentColor;
+    background: #A2A2A3;
   }
   .site-header .mobile-menu-toggle:focus-visible,
   .mobile-menu-close:focus-visible,
