@@ -61,8 +61,9 @@
 }
 
 @media (max-width: 760px) {
-  .site-header { height: 72px; width: calc(100% - 34px); gap: 16px; }
-  .site-header .brand { margin-left: 8px; font-size: 20px; }
+  :root { --mobile-header-side-inset: 17px; --mobile-brand-inset: 8px; }
+  .site-header { height: 72px; width: calc(100% - (var(--mobile-header-side-inset) * 2)); gap: 16px; }
+  .site-header .brand { margin-left: var(--mobile-brand-inset); font-size: 20px; }
   .site-header .main-nav { display: none; }
   .site-header .mobile-menu-toggle {
     width: 38px;
@@ -101,7 +102,7 @@
     height: 100dvh;
     box-sizing: border-box;
     overflow-y: auto;
-    padding: max(14px, env(safe-area-inset-top)) 17px max(24px, env(safe-area-inset-bottom));
+    padding: max(14px, env(safe-area-inset-top)) var(--mobile-header-side-inset) max(24px, env(safe-area-inset-bottom));
     background: rgba(38,39,42,.86);
     color: #f7f8fb;
     font-family: 'DM Sans', sans-serif;
@@ -117,7 +118,7 @@
     justify-content: space-between;
   }
   .mobile-menu-brand {
-    margin-left: 8px;
+    margin-left: var(--mobile-brand-inset);
     color: #f7f8fb;
     font: 800 20px 'Manrope', sans-serif;
     letter-spacing: .19em;
