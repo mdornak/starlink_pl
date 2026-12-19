@@ -8,7 +8,6 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@cloudflare/speedtest": "^1.17.0",
     "astro": "^5.7.0"
   }
 }

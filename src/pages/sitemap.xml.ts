@@ -7,7 +7,6 @@ export const GET: APIRoute = () => {
   const paths = [
     '/',
     '/pricing',
-    '/speed-test',
     ...useCaseSlugs.map((slug) => `/use-cases/${slug}`),
     '/blog',
     ...articleSlugs.map((slug) => `/blog/${slug}`),
