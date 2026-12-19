@@ -62,7 +62,7 @@
 
 @media (max-width: 760px) {
   :root { --mobile-header-side-inset: 17px; --mobile-brand-inset: 8px; }
-  .site-header { height: 72px; width: calc(100% - (var(--mobile-header-side-inset) * 2)); gap: 16px; }
+  .site-header { height: 72px; width: calc(100% - (var(--mobile-header-side-inset) * 2)); left: 0; gap: 16px; }
   .site-header .brand { margin-left: var(--mobile-brand-inset); font-size: 20px; }
   .site-header .main-nav { display: none; }
   .site-header .mobile-menu-toggle {
