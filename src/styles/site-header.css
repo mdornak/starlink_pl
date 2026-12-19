@@ -115,14 +115,7 @@
     min-height: 52px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-  }
-  .mobile-menu-brand {
-    margin-left: var(--mobile-brand-inset);
-    color: #f7f8fb;
-    font: 800 20px 'Manrope', sans-serif;
-    letter-spacing: .19em;
-    text-decoration: none;
+    justify-content: flex-end;
   }
   .mobile-menu-close {
     position: relative;
@@ -164,8 +157,8 @@
 }
 
 @keyframes mobile-menu-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
 }
 
 @media (max-width: 380px) {
