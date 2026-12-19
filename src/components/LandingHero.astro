@@ -491,9 +491,10 @@ const { extended = false, useTravelImages = false } = Astro.props;
             stars.length = 0;
             for (let i = 0; i < count; i++) {
               const distantFlake = Math.random() < 0.04;
-              const radius = distantFlake
+              const radius = (distantFlake
                 ? 4 + Math.random() * 2
-                : Math.random() < 0.38 ? 0.35 + Math.random() * 0.8 : 1.1 + Math.random() * 1.6;
+                : Math.random() < 0.38 ? 0.35 + Math.random() * 0.8 : 1.1 + Math.random() * 1.6)
+                * (isMobile.matches ? 0.9 : 1);
               stars.push({
                 x: Math.random() * width,
                 y: Math.random() * height,
