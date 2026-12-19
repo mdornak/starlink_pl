@@ -1,5 +1,6 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { getCanonicalUrl } from '../utils/canonical';
 
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
@@ -242,5 +243,6 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
         startPhase('download');
       });
     </script>
+    <SiteFooter />
   </body>
 </html>

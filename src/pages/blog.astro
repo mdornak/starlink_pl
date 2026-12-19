@@ -1,5 +1,6 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import blogBackground from '../../blog_landing_page.webp';
 import { getCanonicalUrl } from '../utils/canonical';
 
@@ -120,5 +121,6 @@ const articles = [
         ))}
       </section>
     </main>
+    <SiteFooter />
   </body>
 </html>

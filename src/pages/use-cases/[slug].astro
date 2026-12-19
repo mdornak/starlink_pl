@@ -1,5 +1,6 @@
 ---
 import LandingHero from '../../components/LandingHero.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
 import { getCanonicalUrl } from '../../utils/canonical';
 
 const useCases = [
@@ -54,5 +55,6 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
   </head>
   <body>
     <LandingHero extended useTravelImages={useCase.slug === 'travel-internet'} />
+    <SiteFooter />
   </body>
 </html>

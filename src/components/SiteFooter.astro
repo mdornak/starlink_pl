@@ -1,0 +1,21 @@
+---
+---
+
+<footer class="site-footer">
+  <nav aria-label="Footer navigation">
+    <a href="/use-cases/home-internet">Home Internet</a>
+    <a href="/use-cases/travel-internet">Travel Internet</a>
+    <a href="/blog">Blog</a>
+    <a href="/speed-test">Speedtest</a>
+    <a href="/pricing">Pricing</a>
+  </nav>
+</footer>
+
+<style>
+  .site-footer { padding:28px 20px max(28px, env(safe-area-inset-bottom)); background:#050505; color:#b9bdc2; }
+  .site-footer nav { width:min(100%, 1380px); margin:0 auto; display:flex; flex-wrap:wrap; justify-content:center; gap:14px 32px; }
+  .site-footer a { color:inherit; font:500 14px/1.5 'DM Sans',sans-serif; text-decoration:none; transition:color .18s ease; }
+  .site-footer a:hover, .site-footer a:focus-visible { color:#fff; }
+  .site-footer a:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+  @media(max-width:600px) { .site-footer { padding:24px 18px max(24px, env(safe-area-inset-bottom)); }.site-footer nav { justify-content:flex-start; gap:12px 22px; }.site-footer a { font-size:13px; } }
+</style>

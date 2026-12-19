@@ -1,5 +1,6 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { getCanonicalUrl } from '../utils/canonical';
 
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
@@ -111,5 +112,6 @@ const affiliateUrl = 'https://www.starlink.com/';
         });
       });
     </script>
+    <SiteFooter />
   </body>
 </html>

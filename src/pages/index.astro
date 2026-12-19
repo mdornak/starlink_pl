@@ -1,5 +1,6 @@
 ---
 import LandingHero from '../components/LandingHero.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { getCanonicalUrl } from '../utils/canonical';
 
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
@@ -23,5 +24,6 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
   </head>
   <body>
     <LandingHero />
+    <SiteFooter />
   </body>
 </html>
