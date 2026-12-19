@@ -79,6 +79,23 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
       .caption { color:#758597; font-size:11px; text-align:center; line-height:1.65; margin:19px auto 0; max-width:540px; }.caption a { color:#bcdfff; text-decoration:underline; text-underline-offset:3px; }
       .variation-note { width:min(820px,100%); margin:auto auto 0; padding-top:28px; color:#91918C; font-size:11px; line-height:1.6; text-align:center; }
       @media(max-width:700px) { main { width:calc(100% - 32px); padding:51px 0 12px; }.intro { margin-bottom:27px; }.intro p { font-size:13px; }.panel-top { padding:16px; }.panel-content { grid-template-columns:1fr; gap:22px; padding:25px 18px 26px; }.gauge { width:min(58vw,290px); }.gauge-value { font-size:clamp(60px,13vw,84px); }.gauge-value.is-prompt { font-size:clamp(30px,8vw,46px); }.gauge-unit { font-size:14px; }.gauge-label { font-size:9px; }.test-panel .metrics { width:100%; gap:8px; margin-top:18px; }.test-panel .metric { min-height:72px; padding:9px 5px; gap:0; }.test-panel .metric-icon,.test-panel .spark { display:none; }.test-panel .metric-name { font-size:9px; letter-spacing:.06em; }.test-panel .metric-reading { font-size:18px; }.reference-metrics { width:100%; gap:8px; }.reference-heading { margin-top:20px; font-size:9px; }.reference-heading span { font-size:10px; }.start-row { padding-top:1px; }.start-button { width:100%; } }
+      @media(max-width:700px) {
+        html, body { height:100%; overflow:hidden; }
+        body { height:100dvh; min-height:0; }
+        .site-header { flex:0 0 72px; }
+        main { width:calc(100% - 32px); min-height:0; flex:1 1 auto; overflow:hidden; padding:8px 0 4px; }
+        .test-panel { flex:1; display:flex; align-items:center; }
+        .test-panel .panel-content { width:100%; gap:0; padding:0; }
+        .gauge { width:min(48vw,240px); }
+        .gauge-value { font-size:clamp(50px,11vw,70px); }
+        .gauge-value.is-prompt { font-size:clamp(24px,6.8vw,38px); }
+        .test-panel .metrics { margin-top:7px; }
+        .test-panel .metric { min-height:56px; padding:5px 3px; }
+        .test-panel .metric-name { font-size:8px; }
+        .test-panel .metric-reading { font-size:16px; }
+        .reference-heading, .reference-heading.starlink-heading { margin:10px auto 0; padding-left:0; }
+        .reference-metrics { margin-top:6px; }
+      }
       @media(max-width:380px) { .panel-top { font-size:9px; }.metric { gap:11px; }.spark { width:54px; } }
       @media(prefers-reduced-motion:reduce) { .start-button { transition:none; }.gauge.is-ready .gauge-pulse { animation:none; opacity:.35; } }
     </style>
@@ -242,6 +259,6 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
         startPhase('download');
       });
     </script>
-    <SiteFooter blackText />
+    <SiteFooter blackText compact />
   </body>
 </html>
