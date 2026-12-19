@@ -463,6 +463,8 @@ const { extended = false, useTravelImages = false } = Astro.props;
           let width = 0;
           let height = 0;
           let frame = 0;
+          let lastFrameTime = 0;
+          const isMobile = window.matchMedia('(max-width: 760px)');
           const softFlake = document.createElement('canvas');
           softFlake.width = 96;
           softFlake.height = 96;
@@ -507,10 +509,17 @@ const { extended = false, useTravelImages = false } = Astro.props;
           };
 
           const draw = () => {
+            const now = performance.now();
+            const frameScale = isMobile.matches && lastFrameTime > 0
+              ? Math.min((now - lastFrameTime) / (1000 / 60), 2)
+              : 1;
+            lastFrameTime = now;
+            const viewportScale = isMobile.matches ? Math.min(1, height / 900) : 1;
+            const motionScale = frameScale * viewportScale;
             context.clearRect(0, 0, width, height);
             for (const star of stars) {
-              star.y += star.speed;
-              star.x += star.drift + Math.sin(star.phase + star.y * 0.012) * 0.18;
+              star.y += star.speed * motionScale;
+              star.x += (star.drift + Math.sin(star.phase + star.y * 0.012) * 0.18) * motionScale;
               if (star.y > height + 8) { star.y = -8; star.x = Math.random() * width; }
               if (star.x < -8) star.x = width + 8;
               if (star.x > width + 8) star.x = -8;
