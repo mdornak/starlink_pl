@@ -62,7 +62,7 @@
 
 @media (max-width: 760px) {
   .site-header { height: 72px; width: calc(100% - 34px); gap: 16px; }
-  .site-header .brand { font-size: 20px; }
+  .site-header .brand { margin-left: 8px; font-size: 20px; }
   .site-header .main-nav { display: none; }
   .site-header .mobile-menu-toggle {
     width: 38px;
