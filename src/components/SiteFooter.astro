@@ -1,8 +1,8 @@
 ---
-const { overlay = false } = Astro.props;
+const { overlay = false, blackText = false } = Astro.props;
 ---
 
-<footer class:list={['site-footer', { 'site-footer--overlay': overlay }]}>
+<footer class:list={['site-footer', { 'site-footer--overlay': overlay, 'site-footer--black-text': blackText }]}>
   <nav aria-label="Footer navigation">
     <a href="/use-cases/home-internet">Home Internet</a>
     <a href="/use-cases/travel-internet">Travel Internet</a>
@@ -19,5 +19,6 @@ const { overlay = false } = Astro.props;
   .site-footer a:hover, .site-footer a:focus-visible { color:#fff; }
   .site-footer a:focus-visible { outline:2px solid #fff; outline-offset:4px; }
   .site-footer--overlay { position:absolute; z-index:4; right:0; bottom:0; left:0; background:transparent; }
+  .site-footer--black-text { color:#000000; }
   @media(max-width:600px) { .site-footer { padding:24px 48px max(24px, env(safe-area-inset-bottom)); }.site-footer nav { justify-content:flex-end; gap:12px 22px; }.site-footer a { font-size:12px; } }
 </style>
