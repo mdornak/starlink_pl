@@ -38,6 +38,10 @@ import '../styles/site-header.css';
   const mobileMenu = document.querySelector<HTMLDivElement>('#mobile-menu');
   const menuClose = document.querySelector<HTMLButtonElement>('.mobile-menu-close');
 
+  if (mobileMenu && mobileMenu.parentElement !== document.body) {
+    document.body.append(mobileMenu);
+  }
+
   const setMobileMenuOpen = (isOpen: boolean) => {
     if (!menuToggle || !mobileMenu) return;
     mobileMenu.hidden = !isOpen;
