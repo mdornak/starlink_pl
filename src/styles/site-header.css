@@ -102,11 +102,13 @@
     box-sizing: border-box;
     overflow-y: auto;
     padding: max(14px, env(safe-area-inset-top)) 22px max(24px, env(safe-area-inset-bottom));
-    background: #080a0f;
+    background: rgba(43,44,47,.78);
     color: #f7f8fb;
     font-family: 'DM Sans', sans-serif;
     overscroll-behavior: contain;
     animation: mobile-menu-in .2s ease-out;
+    -webkit-backdrop-filter: blur(28px);
+    backdrop-filter: blur(28px);
   }
   .mobile-menu-topbar {
     min-height: 56px;
@@ -149,15 +151,14 @@
   }
   .mobile-menu-link {
     display: block;
-    padding: 14px 0;
-    border-bottom: 1px solid rgba(255,255,255,.13);
+    padding: 12px 0;
+    border: 0;
     color: inherit;
-    font-size: clamp(24px, 7vw, 32px);
+    font-size: 19px;
     font-weight: 600;
     line-height: 1.2;
     text-decoration: none;
   }
-  .mobile-menu-nav > .mobile-menu-link:last-child { border-bottom: 0; }
   body.menu-open { overflow: hidden; }
 }
 
