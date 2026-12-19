@@ -465,9 +465,9 @@ const { extended = false, useTravelImages = false } = Astro.props;
           const softContext = softFlake.getContext('2d');
           if (softContext) {
             const softGradient = softContext.createRadialGradient(48, 48, 0, 48, 48, 48);
-            softGradient.addColorStop(0, 'rgba(255,255,255,.62)');
-            softGradient.addColorStop(.16, 'rgba(255,255,255,.4)');
-            softGradient.addColorStop(.42, 'rgba(255,255,255,.12)');
+            softGradient.addColorStop(0, 'rgba(255,255,255,.34)');
+            softGradient.addColorStop(.16, 'rgba(255,255,255,.2)');
+            softGradient.addColorStop(.42, 'rgba(255,255,255,.05)');
             softGradient.addColorStop(1, 'rgba(255,255,255,0)');
             softContext.fillStyle = softGradient;
             softContext.fillRect(0, 0, softFlake.width, softFlake.height);
