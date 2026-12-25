@@ -34,7 +34,7 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
       main { width:min(1300px,calc(100% - 48px)); min-height:0; flex:1; display:flex; flex-direction:column; margin:auto; padding:69px 0 12px; }
       .intro { text-align:center; margin-bottom:37px; }.eyebrow { color:var(--blue); font-size:10px; text-transform:uppercase; letter-spacing:.22em; font-weight:700; display:inline-flex; align-items:center; gap:9px; }.eyebrow:before { content:''; width:19px; height:1px; background:var(--blue); }
       h1 { font:600 clamp(38px,5vw,58px)/1.1 'Manrope',sans-serif; letter-spacing:-.05em; margin:14px 0 10px; }.intro p { color:var(--muted); font-size:15px; line-height:1.6; margin:0; }
-      .test-panel { position:relative; transform:translateY(36px); border:0; border-radius:0; background:transparent; box-shadow:none; overflow:visible; }
+      .test-panel { position:relative; flex:1; display:flex; align-items:center; justify-content:center; border:0; border-radius:0; background:transparent; box-shadow:none; overflow:visible; }
       .test-panel:before { display:none; }
       .panel-top, .metrics, .start-row { display:none; }
       .panel-content { grid-template-columns:1fr; justify-items:center; padding:42px 24px; }
@@ -58,7 +58,8 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
       .test-panel .metric:nth-child(3) .metric-icon { color:#B38B2E; border-color:#B38B2E; }
       .status { display:flex; align-items:center; gap:8px; letter-spacing:.06em; }.status-dot { height:7px; width:7px; border-radius:50%; background:#8ed8bd; box-shadow:0 0 12px rgba(142,216,189,.8); }
       .panel-content { display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; padding:36px 44px 39px; position:relative; }
-      .test-panel .panel-content { grid-template-columns:1fr; justify-items:center; row-gap:0; padding:18px 0; }
+      .test-panel .panel-content { width:100%; grid-template-columns:1fr; justify-items:center; row-gap:0; padding:18px 0; }
+      .test-layout { width:min(820px,100%); display:flex; flex-direction:column; align-items:center; }
       .gauge-area { display:grid; justify-items:center; width:100%; }.gauge { width:min(50vw,340px); aspect-ratio:1; position:relative; display:grid; place-items:center; }
       .gauge { cursor:pointer; }.gauge:focus-visible { outline:2px solid rgba(109,202,255,.7); outline-offset:8px; border-radius:50%; }
       .gauge.is-ready { border-radius:50%; }
@@ -105,6 +106,7 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
       <section class="test-panel" aria-label="Ready to start an internet speed test">
         <div class="panel-top"><span>Connection test</span><span class="status"><i class="status-dot"></i> <span id="test-status" aria-live="polite">Ready</span></span></div>
         <div class="panel-content">
+          <div class="test-layout">
           <div class="gauge-area">
             <div class="gauge is-ready" role="button" tabindex="0" aria-label="Start internet speed test" aria-disabled="false">
               <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="gauge-track" cx="50" cy="50" r="43"/><circle class="gauge-pulse" cx="50" cy="50" r="43"/></svg>
@@ -117,6 +119,7 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
             <div class="metric"><div class="metric-icon" aria-hidden="true">◷</div><div class="metric-copy"><div class="metric-name">Latency</div><div class="metric-reading" id="latency-result">—<span>ms</span></div></div><svg class="spark" viewBox="0 0 80 30" aria-hidden="true"><polyline points="1,12 9,13 15,12 21,14 28,12 34,13 41,11 49,12 55,13 63,11 69,12 79,11"/></svg></div>
           </div>
           <a class="starlink-cta" href="https://www.starlink.com/">Visit Starlink.com</a>
+          </div>
           <div class="start-row"><button class="start-button" id="start-test" type="button">Start test <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
         </div>
       </section>
