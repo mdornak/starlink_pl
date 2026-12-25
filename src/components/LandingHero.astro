@@ -451,9 +451,10 @@ const { extended = false, useTravelImages = false, heading = 'Fast, affordable i
       const section = document.querySelector<HTMLElement>('.hero-wrap');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       if (section && !reducedMotion.matches) {
-        section.style.setProperty('--blue-nebula-delay', `${-Math.random() * 36}s`);
-        section.style.setProperty('--nebula-flow-delay', `${-Math.random() * 45}s`);
-        section.style.setProperty('--gray-nebula-delay', `${-Math.random() * 42}s`);
+        const mobileViewport = window.matchMedia('(max-width: 760px)').matches;
+        section.style.setProperty('--blue-nebula-delay', mobileViewport ? '-12s' : `${-Math.random() * 36}s`);
+        section.style.setProperty('--nebula-flow-delay', mobileViewport ? '-15s' : `${-Math.random() * 45}s`);
+        section.style.setProperty('--gray-nebula-delay', mobileViewport ? '-18s' : `${-Math.random() * 42}s`);
       }
 
       if (canvas && section && !reducedMotion.matches) {
