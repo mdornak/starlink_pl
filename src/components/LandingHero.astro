@@ -465,6 +465,12 @@ const { extended = false, useTravelImages = false, heading = 'Fast, affordable i
           let frame = 0;
           let lastFrameTime = 0;
           const isMobile = window.matchMedia('(max-width: 760px)');
+          let mobileRandomSeed = 1;
+          const random = () => {
+            if (!isMobile.matches) return Math.random();
+            mobileRandomSeed = (mobileRandomSeed * 1664525 + 1013904223) >>> 0;
+            return mobileRandomSeed / 4294967296;
+          };
           const softFlake = document.createElement('canvas');
           softFlake.width = 96;
           softFlake.height = 96;
@@ -487,23 +493,24 @@ const { extended = false, useTravelImages = false, heading = 'Fast, affordable i
             canvas.width = width * ratio;
             canvas.height = height * ratio;
             context.setTransform(ratio, 0, 0, ratio, 0, 0);
+            if (isMobile.matches) mobileRandomSeed = (Math.round(width) ^ 0x9e3779b9) >>> 0 || 1;
             const count = Math.min(1500, Math.max(600, Math.round(width)));
             stars.length = 0;
             for (let i = 0; i < count; i++) {
-              const distantFlake = Math.random() < 0.04;
+              const distantFlake = random() < 0.04;
               const radius = (distantFlake
-                ? 4 + Math.random() * 2
-                : Math.random() < 0.38 ? 0.35 + Math.random() * 0.8 : 1.1 + Math.random() * 1.6)
+                ? 4 + random() * 2
+                : random() < 0.38 ? 0.35 + random() * 0.8 : 1.1 + random() * 1.6)
                 * (isMobile.matches ? 0.9 : 1);
               stars.push({
-                x: Math.random() * width,
-                y: Math.random() * height,
+                x: random() * width,
+                y: random() * height,
                 radius,
-                speed: distantFlake ? 0.08 + Math.random() * 0.12 : 0.45 + Math.random() * 0.8,
-                drift: -0.16 + Math.random() * 0.32,
-                phase: Math.random() * Math.PI * 2,
-                opacity: distantFlake ? 0.38 + Math.random() * 0.18 : 0.1 + Math.random() * 0.32,
-                blur: distantFlake ? 9 + Math.random() * 7 : radius > 1 ? 2 + Math.random() * 5 : 0,
+                speed: distantFlake ? 0.08 + random() * 0.12 : 0.45 + random() * 0.8,
+                drift: -0.16 + random() * 0.32,
+                phase: random() * Math.PI * 2,
+                opacity: distantFlake ? 0.38 + random() * 0.18 : 0.1 + random() * 0.32,
+                blur: distantFlake ? 9 + random() * 7 : radius > 1 ? 2 + random() * 5 : 0,
                 distant: distantFlake,
               });
             }
@@ -521,7 +528,7 @@ const { extended = false, useTravelImages = false, heading = 'Fast, affordable i
             for (const star of stars) {
               star.y += star.speed * motionScale;
               star.x += (star.drift + Math.sin(star.phase + star.y * 0.012) * 0.18) * motionScale;
-              if (star.y > height + 8) { star.y = -8; star.x = Math.random() * width; }
+              if (star.y > height + 8) { star.y = -8; star.x = random() * width; }
               if (star.x < -8) star.x = width + 8;
               if (star.x > width + 8) star.x = -8;
               if (star.distant) {
