@@ -1,5 +1,8 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://internetstarlink.ca',
+  site: 'https://www.internetstarlink.ca',
+  redirects: {
+    '/use-cases/travel-internet': '/travel-internet',
+  },
 });

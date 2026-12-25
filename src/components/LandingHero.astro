@@ -16,7 +16,7 @@ import movingImage from '../../na cesty/boat_on_water.webp';
 import weatherImage from '../../na cesty/28a531f7-17cd-4e4a-8b92-63b4a8974713.webp';
 import trialImage from '../../na cesty/mini_norway_loft.webp';
 import homeTrialImage from '../../pro domacnost/picture6.webp';
-const { extended = false, useTravelImages = false } = Astro.props;
+const { extended = false, useTravelImages = false, heading = 'Fast, affordable internet' } = Astro.props;
 ---
 <style is:global>
       :root { color-scheme:dark; --ink:#f7f8fb; --line:rgba(255,255,255,.16); --blue:#a8d7ff; }
@@ -190,7 +190,7 @@ const { extended = false, useTravelImages = false } = Astro.props;
       <div class="gray-nebula" aria-hidden="true"></div>
       <SiteHeader />
       <main class="hero">
-        <div class="hero-copy"><h1>Fast, affordable internet</h1></div>
+        <div class="hero-copy"><h1>{heading}</h1></div>
         <div class="hero-cards" id="domacnosti">
           <div class="offer-card-shell">
             <span class="offer-snow-cap" aria-hidden="true"></span>

@@ -1,13 +1,13 @@
 import type { APIRoute } from 'astro';
-const site = 'https://internetstarlink.ca';
-const useCaseSlugs = ['home-internet', 'travel-internet'];
+const site = 'https://www.internetstarlink.ca';
 const articleSlugs = ['satellite-internet-safety', 'dish-placement', 'travel-internet-tips'];
 
 export const GET: APIRoute = () => {
   const paths = [
     '/',
     '/pricing',
-    ...useCaseSlugs.map((slug) => `/use-cases/${slug}`),
+    '/use-cases/home-internet',
+    '/travel-internet',
     '/blog',
     ...articleSlugs.map((slug) => `/blog/${slug}`),
   ];

@@ -5,6 +5,8 @@ import blogBackground from '../../blog_landing_page.webp';
 import { getCanonicalUrl } from '../utils/canonical';
 
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
+const description = 'Read Starlink guides and tips about satellite internet, installation and staying connected at home and on the go.';
+const socialImage = new URL(blogBackground.src, Astro.site ?? Astro.url).href;
 
 const articles = [
   {
@@ -54,7 +56,18 @@ const articles = [
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="description" content="Guides and tips for satellite internet, installation and using your connection at home and on the go." />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Starlink" />
+    <meta property="og:title" content="Starlink Internet Guides" />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:locale" content="en_CA" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Starlink Internet Guides" />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
     <title>Starlink</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

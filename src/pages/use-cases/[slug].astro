@@ -1,17 +1,12 @@
 ---
 import LandingHero from '../../components/LandingHero.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import heroImage from '../../../maindiv.webp';
 import { getCanonicalUrl } from '../../utils/canonical';
-
-const useCases = [
-  { slug: 'home-internet', name: 'Home Internet', description: 'High-speed internet for your home.' },
-  { slug: 'travel-internet', name: 'Travel', description: 'Reliable high-speed internet at home and on the go.' },
-];
 
 export function getStaticPaths() {
   const paths = [
     { slug: 'home-internet', name: 'Home Internet', description: 'High-speed internet for your home.' },
-    { slug: 'travel-internet', name: 'Travel', description: 'Reliable high-speed internet at home and on the go.' },
   ];
   return paths.map((useCase) => ({ params: { slug: useCase.slug }, props: { useCase } }));
 }
@@ -19,6 +14,16 @@ export function getStaticPaths() {
 const { useCase } = Astro.props;
 const affiliateUrl = 'https://www.starlink.com/';
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
+const description = `${useCase.name}: ${useCase.description} Explore Starlink internet options and check availability.`;
+const socialImage = new URL(heroImage.src, Astro.site ?? Astro.url).href;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `Starlink ${useCase.name}`,
+  description,
+  url: canonicalUrl,
+  inLanguage: 'en-CA',
+};
 ---
 <!doctype html>
 <html lang="en-CA">
@@ -34,11 +39,23 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="description" content={`${useCase.name}: ${useCase.description} Learn about Starlink internet options.`} />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Starlink" />
+    <meta property="og:title" content={`Starlink ${useCase.name}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:locale" content="en_CA" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`Starlink ${useCase.name}`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
     <title>Starlink</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <style is:global>
       :root { color-scheme:dark; --ink:#f7f8fb; --line:rgba(255,255,255,.13); --blue:#a8d7ff; }
       * { box-sizing:border-box; }
@@ -58,7 +75,7 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
     </style>
   </head>
   <body>
-    <LandingHero extended useTravelImages={useCase.slug === 'travel-internet'} />
+    <LandingHero extended heading="High-speed internet for your home" />
     <SiteFooter />
   </body>
 </html>
