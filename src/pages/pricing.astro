@@ -75,7 +75,6 @@ const affiliateUrl = 'https://www.starlink.com/';
       .choose { position:relative; width:100%; min-height:40px; margin-top:auto; padding:0 21px; display:flex; justify-content:center; align-items:center; border:1px solid #868686; border-radius:4px; background:transparent; color:#fff; font-size:14px; font-weight:700; transition:background .18s,color .18s,border-color .18s; }
       .choose:hover,.featured .choose { background:#f5f7fa; border-color:#f5f7fa; color:#101821; }
       .plan-card:not(.featured) .choose:hover { background:#252525; border-color:#fff; color:#fff; }
-      .fine-print { margin:23px 0 0; color:#8290a0; font-size:11px; line-height:1.7; max-width:850px; }
       @media(max-width:900px) { main { width:calc(100% - 40px); }.plans { grid-template-columns:repeat(2,minmax(0,1fr)); }.plans .plan-card:last-child { grid-column:span 2; }.plans .plan-card:last-child .plan-description { min-height:0; } }
       @media(max-width:620px) { main { width:calc(100% - 32px); padding:43px 0 52px; }.topline { align-items:center; flex-direction:column; gap:18px; margin-bottom:20px; }.subtitle { font-size:13px; }.switcher { width:100%; max-width:380px; box-sizing:border-box; }.switcher button { flex:1; padding:0 14px; }.plans,.plans[data-type="roam"] { grid-template-columns:1fr; max-width:none; gap:12px; }.plans .plan-card:last-child { grid-column:auto; }.plan-card { min-height:0; padding:25px 22px 21px; }.plan-title { font-size:20px; }.plan-description { min-height:0; }.price { margin:28px 0 20px; }.price strong { font-size:20px; }.features { margin-bottom:26px; gap:11px; }.choose { min-height:40px; } }
       @media(prefers-reduced-motion:reduce) { .switcher button,.choose { transition:none; } }
@@ -103,7 +102,6 @@ const affiliateUrl = 'https://www.starlink.com/';
           </article>
         ))}
       </div>
-      <p class="fine-print">Prices are in Canadian dollars before tax. Plans and final pricing vary by service address; check availability and current offers with Starlink.</p>
     </main>
     <template id="roam-plans">
       {roamPlans.map((plan) => (
