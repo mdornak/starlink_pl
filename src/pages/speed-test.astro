@@ -91,14 +91,15 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
         .gauge-area { flex:1; align-content:center; }
         .gauge { width:min(60vw,300px); }
         .gauge-value { font-size:clamp(50px,11vw,70px); }
-        .gauge-value.is-prompt { font-size:clamp(24px,6.8vw,38px); }
+        .gauge-value.is-prompt { font-size:clamp(32px,9vw,48px); }
         .test-panel .metrics { margin-top:7px; }
         .test-panel .metric { min-height:56px; padding:5px 3px; background:transparent; }
-        .test-panel .metric-name { font-size:8px; }
+        .test-panel .metric-name { font-size:10px; }
         .test-panel .metrics .metric:nth-child(1) .metric-name { color:#91B693; }
         .test-panel .metrics .metric:nth-child(2) .metric-name { color:#3E7FDE; }
         .test-panel .metrics .metric:nth-child(3) .metric-name { color:#B38B2E; }
-        .test-panel .metric-reading { font-size:16px; }
+        .test-panel .metric-reading { font-size:18px; }
+        .test-panel .metric-reading span { font-size:13px; }
         .starlink-cta { display:flex; width:100%; }
       }
       @media(max-width:380px) { .panel-top { font-size:9px; }.metric { gap:11px; }.spark { width:54px; } }
