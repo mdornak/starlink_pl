@@ -10,6 +10,8 @@ import '../styles/site-header.css';
     <span></span><span></span><span></span>
   </button>
   <nav class="main-nav" aria-label="Main navigation">
+    <a class="nav-item" href="/use-cases/home-internet" aria-current={currentPath === '/use-cases/home-internet' ? 'page' : undefined}>Home Internet</a>
+    <a class="nav-item" href="/travel-internet" aria-current={currentPath === '/travel-internet' ? 'page' : undefined}>Travel Internet</a>
     <a class="nav-item" href="/blog" aria-current={currentPath.startsWith('/blog') ? 'page' : undefined}>Blog</a>
     <a class="nav-item" href="/pricing" aria-current={currentPath === '/pricing' ? 'page' : undefined}>Pricing</a>
   </nav>
@@ -22,6 +24,8 @@ import '../styles/site-header.css';
     </button>
   </div>
   <nav class="mobile-menu-nav" aria-label="Mobile navigation">
+    <a class="mobile-menu-link" href="/use-cases/home-internet">Home Internet</a>
+    <a class="mobile-menu-link" href="/travel-internet">Travel Internet</a>
     <a class="mobile-menu-link" href="/blog">Blog</a>
     <a class="mobile-menu-link" href="/pricing">Pricing</a>
   </nav>
