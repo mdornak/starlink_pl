@@ -56,9 +56,6 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
       .test-panel .spark { display:none; }
       .test-panel .metric:first-child .metric-icon { color:#91B693; border-color:#91B693; }
       .test-panel .metric:nth-child(3) .metric-icon { color:#B38B2E; border-color:#B38B2E; }
-      .reference-heading { width:min(820px,100%); margin:28px auto 0; padding-left:66px; color:#919191; font-size:10px; font-weight:600; letter-spacing:.14em; text-align:left; text-transform:uppercase; }
-      .gauge-area + .reference-heading { margin-top:100px; }
-      .reference-heading span { display:block; margin-top:5px; color:#737f8c; font-size:11px; font-weight:400; letter-spacing:0; text-transform:none; }
       .status { display:flex; align-items:center; gap:8px; letter-spacing:.06em; }.status-dot { height:7px; width:7px; border-radius:50%; background:#8ed8bd; box-shadow:0 0 12px rgba(142,216,189,.8); }
       .panel-content { display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; padding:36px 44px 39px; position:relative; }
       .test-panel .panel-content { grid-template-columns:1fr; justify-items:center; row-gap:0; padding:18px 0; }
@@ -78,10 +75,10 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
       .spark { width:79px; height:30px; opacity:.68; }.spark polyline { fill:none; stroke:#75c8ff; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
       .start-row { grid-column:1/-1; display:flex; justify-content:center; padding-top:4px; }.start-button { border:0; border-radius:5px; background:#f4f7fb; color:#0a1119; padding:15px 25px; display:inline-flex; align-items:center; justify-content:center; gap:12px; font:700 14px 'DM Sans',sans-serif; box-shadow:0 5px 22px rgba(0,0,0,.22); transition:transform .2s,background .2s,opacity .2s; cursor:pointer; }.start-button:hover:not(:disabled) { transform:translateY(-2px); background:#c9e8ff; }.start-button:disabled { opacity:.62; cursor:default; }.start-button svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.8; }
       .caption { color:#758597; font-size:11px; text-align:center; line-height:1.65; margin:19px auto 0; max-width:540px; }.caption a { color:#bcdfff; text-decoration:underline; text-underline-offset:3px; }
-      .starlink-cta { display:inline-flex; align-items:center; justify-content:center; min-height:44px; margin:22px auto 0; padding:0 24px; border-radius:5px; background:#f4f7fb; color:#0a1119; font:700 14px 'DM Sans',sans-serif; transition:background .18s,transform .18s; }
+      .starlink-cta { display:inline-flex; align-items:center; justify-content:center; min-height:44px; margin:36px auto 0; padding:0 24px; border-radius:5px; background:#f4f7fb; color:#0a1119; font:700 14px 'DM Sans',sans-serif; transition:background .18s,transform .18s; }
       .starlink-cta:hover { background:#c9e8ff; transform:translateY(-1px); }
       .variation-note { width:min(820px,100%); margin:auto auto 0; padding-top:28px; color:#91918C; font-size:11px; line-height:1.6; text-align:center; }
-      @media(max-width:700px) { main { width:calc(100% - 32px); padding:51px 0 12px; }.intro { margin-bottom:27px; }.intro p { font-size:13px; }.panel-top { padding:16px; }.panel-content { grid-template-columns:1fr; gap:22px; padding:25px 18px 26px; }.gauge { width:min(58vw,290px); }.gauge-value { font-size:clamp(60px,13vw,84px); }.gauge-value.is-prompt { font-size:clamp(30px,8vw,46px); }.gauge-unit { font-size:14px; }.gauge-label { font-size:9px; }.test-panel .metrics { width:100%; gap:8px; margin-top:18px; }.test-panel .metric { min-height:72px; padding:9px 5px; gap:0; }.test-panel .metric-icon,.test-panel .spark { display:none; }.test-panel .metric-name { font-size:9px; letter-spacing:.06em; }.test-panel .metric-reading { font-size:18px; }.reference-heading { margin-top:20px; font-size:9px; }.reference-heading span { font-size:10px; }.start-row { padding-top:1px; }.start-button { width:100%; } }
+      @media(max-width:700px) { main { width:calc(100% - 32px); padding:51px 0 12px; }.intro { margin-bottom:27px; }.intro p { font-size:13px; }.panel-top { padding:16px; }.panel-content { grid-template-columns:1fr; gap:22px; padding:25px 18px 26px; }.gauge { width:min(58vw,290px); }.gauge-value { font-size:clamp(60px,13vw,84px); }.gauge-value.is-prompt { font-size:clamp(30px,8vw,46px); }.gauge-unit { font-size:14px; }.gauge-label { font-size:9px; }.test-panel .metrics { width:100%; gap:8px; margin-top:18px; }.test-panel .metric { min-height:72px; padding:9px 5px; gap:0; }.test-panel .metric-icon,.test-panel .spark { display:none; }.test-panel .metric-name { font-size:9px; letter-spacing:.06em; }.test-panel .metric-reading { font-size:18px; }.start-row { padding-top:1px; }.start-button { width:100%; } }
       @media(max-width:700px) {
         html, body { height:100%; overflow:hidden; }
         body { height:100dvh; min-height:0; }
@@ -96,7 +93,7 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
         .test-panel .metric { min-height:56px; padding:5px 3px; }
         .test-panel .metric-name { font-size:8px; }
         .test-panel .metric-reading { font-size:16px; }
-        .reference-heading { margin:10px auto 0; padding-left:0; }
+        .starlink-cta { display:flex; width:100%; }
       }
       @media(max-width:380px) { .panel-top { font-size:9px; }.metric { gap:11px; }.spark { width:54px; } }
       @media(prefers-reduced-motion:reduce) { .start-button { transition:none; }.gauge.is-ready .gauge-pulse { animation:none; opacity:.35; } }
@@ -114,7 +111,6 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
               <div class="gauge-center"><div class="gauge-value is-prompt" id="download-main">Start</div><div class="gauge-unit" id="gauge-unit" hidden>Mbps</div><div class="gauge-label" id="gauge-label" hidden>Download speed</div></div>
             </div>
           </div>
-          <div class="reference-heading">Your internet:</div>
           <div class="metrics" aria-label="Measured values will appear after you start the test">
             <div class="metric"><div class="transfer-content"><div class="metric-icon" aria-hidden="true">↓</div><div class="metric-copy"><div class="metric-name">Download</div><div class="metric-reading" id="download-result">—<span>Mbps</span></div></div><div class="transfer-progress download-progress" aria-hidden="true"><span></span></div></div></div>
             <div class="metric"><div class="transfer-content"><div class="metric-icon" aria-hidden="true">↑</div><div class="metric-copy"><div class="metric-name">Upload</div><div class="metric-reading" id="upload-result">—<span>Mbps</span></div></div><div class="transfer-progress upload-progress" aria-hidden="true"><span></span></div></div></div>
