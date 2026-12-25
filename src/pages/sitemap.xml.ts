@@ -6,6 +6,7 @@ export const GET: APIRoute = () => {
   const paths = [
     '/',
     '/pricing',
+    '/speed-test',
     '/use-cases/home-internet',
     '/travel-internet',
     '/blog',

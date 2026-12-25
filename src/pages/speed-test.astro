@@ -1,0 +1,268 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { getCanonicalUrl } from '../utils/canonical';
+
+const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
+---
+
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="theme-color" content="#05080d" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="256x256" href="/favicon-256x256.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="description" content="Measure the speed of your internet connection." />
+    <title>Starlink</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style is:global>
+      :root { color-scheme:dark; --ink:#f7f8fb; --muted:#9ba9b9; --line:rgba(255,255,255,.1); --blue:#6dcaff; }
+      * { box-sizing:border-box; }
+      html { scrollbar-gutter:stable; }
+      body { min-height:100vh; margin:0; display:flex; flex-direction:column; color:var(--ink); background:#000; font-family:'DM Sans',sans-serif; }
+      a { color:inherit; text-decoration:none; }
+      main { width:min(1300px,calc(100% - 48px)); min-height:0; flex:1; display:flex; flex-direction:column; margin:auto; padding:69px 0 12px; }
+      .intro { text-align:center; margin-bottom:37px; }.eyebrow { color:var(--blue); font-size:10px; text-transform:uppercase; letter-spacing:.22em; font-weight:700; display:inline-flex; align-items:center; gap:9px; }.eyebrow:before { content:''; width:19px; height:1px; background:var(--blue); }
+      h1 { font:600 clamp(38px,5vw,58px)/1.1 'Manrope',sans-serif; letter-spacing:-.05em; margin:14px 0 10px; }.intro p { color:var(--muted); font-size:15px; line-height:1.6; margin:0; }
+      .test-panel { position:relative; border:0; border-radius:0; background:transparent; box-shadow:none; overflow:visible; }
+      .test-panel:before { display:none; }
+      .panel-top, .metrics, .start-row { display:none; }
+      .panel-content { grid-template-columns:1fr; justify-items:center; padding:42px 24px; }
+      .panel-top { display:flex; justify-content:space-between; align-items:center; padding:19px 24px; border-bottom:1px solid var(--line); color:#aab8c7; font-size:11px; letter-spacing:.11em; text-transform:uppercase; position:relative; }
+      .test-panel > .panel-top, .test-panel .start-row { display:none; }
+      .test-panel .metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; width:min(820px,100%); margin-top:24px; }
+      .test-panel .metric { justify-content:center; min-height:78px; padding:12px; border:0; }
+      .test-panel .metric-copy { flex:none; text-align:center; }
+      @media(min-width:701px) { .test-panel .metrics .metric { justify-content:flex-start; padding-left:66px; }.test-panel .metrics .metric-copy { flex:1; text-align:left; } }
+      @media(min-width:701px) { .test-panel .reference-metrics .metric { justify-content:flex-start; padding-left:66px; }.test-panel .reference-metrics .metric-copy { flex:1; text-align:left; } }
+      .test-panel .metrics .metric:first-child { position:relative; }
+      .transfer-content { position:relative; display:inline-flex; align-items:center; gap:16px; width:max-content; }
+      .test-panel .metrics .transfer-content .metric-copy { flex:none; }
+      .transfer-progress { position:absolute; left:0; right:0; bottom:-8px; height:2px; border-radius:2px; background:#292929; overflow:hidden; opacity:0; transition:opacity .15s ease; }
+      .transfer-progress span { display:block; width:0; height:100%; border-radius:inherit; background:#91B693; }
+      .upload-progress span { background:#3E7FDE; }
+      .metrics.is-downloading .download-progress,.metrics.is-uploading .upload-progress { opacity:1; }
+      .metrics.is-downloading .download-progress span,.metrics.is-uploading .upload-progress span { animation:transfer-progress 7s linear forwards; }
+      @keyframes transfer-progress { to { width:100%; } }
+      .test-panel .spark { display:none; }
+      .test-panel .metric:first-child .metric-icon { color:#91B693; border-color:#91B693; }
+      .test-panel .metric:nth-child(3) .metric-icon { color:#B38B2E; border-color:#B38B2E; }
+      .reference-heading { width:min(820px,100%); margin:28px auto 0; padding-left:66px; color:#919191; font-size:10px; font-weight:600; letter-spacing:.14em; text-align:left; text-transform:uppercase; }
+      .reference-heading.starlink-heading { margin-top:42px; }
+      .gauge-area + .reference-heading { margin-top:100px; }
+      .reference-heading span { display:block; margin-top:5px; color:#737f8c; font-size:11px; font-weight:400; letter-spacing:0; text-transform:none; }
+      .reference-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; width:min(820px,100%); margin:12px auto 0; }
+      .status { display:flex; align-items:center; gap:8px; letter-spacing:.06em; }.status-dot { height:7px; width:7px; border-radius:50%; background:#8ed8bd; box-shadow:0 0 12px rgba(142,216,189,.8); }
+      .panel-content { display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; padding:36px 44px 39px; position:relative; }
+      .test-panel .panel-content { grid-template-columns:1fr; justify-items:center; row-gap:0; padding:18px 0; }
+      .gauge-area { display:grid; justify-items:center; width:100%; }.gauge { width:min(50vw,340px); aspect-ratio:1; position:relative; display:grid; place-items:center; }
+      .gauge { cursor:pointer; }.gauge:focus-visible { outline:2px solid rgba(109,202,255,.7); outline-offset:8px; border-radius:50%; }
+      .gauge.is-ready { border-radius:50%; }
+      .gauge.is-ready::after { content:''; position:absolute; inset:7%; z-index:0; border-radius:50%; background:transparent; pointer-events:none; transition:background-color .2s ease; }
+      .gauge.is-ready:hover::after { background-color:#141414; }
+      .gauge-pulse { fill:none; stroke:#fff; stroke-width:.9; opacity:0; transform-box:fill-box; transform-origin:center; }
+      .gauge.is-ready .gauge-pulse { animation:ready-ring-pulse 4s linear infinite; }
+      @keyframes ready-ring-pulse { 0% { transform:scale(1); stroke-width:.9; stroke:rgba(255,255,255,1); opacity:1; } 35% { stroke:rgba(255,255,255,.7); opacity:.65; } 50%,100% { transform:scale(1.2); stroke-width:0; stroke:rgba(255,255,255,.7); opacity:0; } }
+      .gauge svg { position:absolute; z-index:1; inset:0; width:100%; height:100%; transform:rotate(-90deg); }.gauge-track { fill:none; stroke:#fff; stroke-width:.9; }.gauge-progress { display:none; }
+      .gauge-center { position:relative; z-index:2; text-align:center; margin-top:-1px; }.gauge-value { font:500 clamp(64px,7vw,88px)/1 'Manrope',sans-serif; letter-spacing:-.07em; color:#f6f9fc; white-space:nowrap; }.gauge-unit { color:#919191; font-size:15px; margin-top:8px; letter-spacing:.06em; }.gauge-label { color:#919191; font-size:10px; text-transform:uppercase; letter-spacing:.2em; margin-top:13px; }
+      .gauge-value.is-prompt { font-size:clamp(32px,4.25vw,52px); letter-spacing:-.04em; }
+      .metrics { display:grid; gap:12px; }.metric { min-height:96px; padding:17px 19px; border:1px solid rgba(255,255,255,.085); border-radius:8px; background:rgba(255,255,255,.025); display:flex; align-items:center; gap:16px; }
+      .metric-icon { width:36px; height:36px; flex:none; border:1px solid #3E7FDE; border-radius:50%; display:grid; place-items:center; color:#3E7FDE; background:transparent; font-size:18px; }.metric-copy { flex:1; }.metric-name { color:#b8b8b8; font-size:11px; text-transform:uppercase; letter-spacing:.12em; }.metric-reading { color:#f3f6fa; font:500 24px 'Manrope',sans-serif; margin-top:4px; }.metric-reading span { color:#a3a3a3; font:400 12px 'DM Sans',sans-serif; margin-left:3px; }
+      .spark { width:79px; height:30px; opacity:.68; }.spark polyline { fill:none; stroke:#75c8ff; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+      .start-row { grid-column:1/-1; display:flex; justify-content:center; padding-top:4px; }.start-button { border:0; border-radius:5px; background:#f4f7fb; color:#0a1119; padding:15px 25px; display:inline-flex; align-items:center; justify-content:center; gap:12px; font:700 14px 'DM Sans',sans-serif; box-shadow:0 5px 22px rgba(0,0,0,.22); transition:transform .2s,background .2s,opacity .2s; cursor:pointer; }.start-button:hover:not(:disabled) { transform:translateY(-2px); background:#c9e8ff; }.start-button:disabled { opacity:.62; cursor:default; }.start-button svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.8; }
+      .caption { color:#758597; font-size:11px; text-align:center; line-height:1.65; margin:19px auto 0; max-width:540px; }.caption a { color:#bcdfff; text-decoration:underline; text-underline-offset:3px; }
+      .variation-note { width:min(820px,100%); margin:auto auto 0; padding-top:28px; color:#91918C; font-size:11px; line-height:1.6; text-align:center; }
+      @media(max-width:700px) { main { width:calc(100% - 32px); padding:51px 0 12px; }.intro { margin-bottom:27px; }.intro p { font-size:13px; }.panel-top { padding:16px; }.panel-content { grid-template-columns:1fr; gap:22px; padding:25px 18px 26px; }.gauge { width:min(58vw,290px); }.gauge-value { font-size:clamp(60px,13vw,84px); }.gauge-value.is-prompt { font-size:clamp(30px,8vw,46px); }.gauge-unit { font-size:14px; }.gauge-label { font-size:9px; }.test-panel .metrics { width:100%; gap:8px; margin-top:18px; }.test-panel .metric { min-height:72px; padding:9px 5px; gap:0; }.test-panel .metric-icon,.test-panel .spark { display:none; }.test-panel .metric-name { font-size:9px; letter-spacing:.06em; }.test-panel .metric-reading { font-size:18px; }.reference-metrics { width:100%; gap:8px; }.reference-heading { margin-top:20px; font-size:9px; }.reference-heading span { font-size:10px; }.start-row { padding-top:1px; }.start-button { width:100%; } }
+      @media(max-width:700px) {
+        html, body { height:100%; overflow:hidden; }
+        body { height:100dvh; min-height:0; }
+        .site-header { flex:0 0 72px; }
+        main { width:calc(100% - 32px); min-height:0; flex:1 1 auto; overflow:hidden; padding:8px 0 4px; }
+        .test-panel { flex:1; display:flex; align-items:center; }
+        .test-panel .panel-content { width:100%; gap:0; padding:0; }
+        .gauge { width:min(48vw,240px); }
+        .gauge-value { font-size:clamp(50px,11vw,70px); }
+        .gauge-value.is-prompt { font-size:clamp(24px,6.8vw,38px); }
+        .test-panel .metrics { margin-top:7px; }
+        .test-panel .metric { min-height:56px; padding:5px 3px; }
+        .test-panel .metric-name { font-size:8px; }
+        .test-panel .metric-reading { font-size:16px; }
+        .reference-heading, .reference-heading.starlink-heading { margin:10px auto 0; padding-left:0; }
+        .reference-metrics { margin-top:6px; }
+      }
+      @media(max-width:380px) { .panel-top { font-size:9px; }.metric { gap:11px; }.spark { width:54px; } }
+      @media(prefers-reduced-motion:reduce) { .start-button { transition:none; }.gauge.is-ready .gauge-pulse { animation:none; opacity:.35; } }
+    </style>
+  </head>
+  <body>
+    <SiteHeader />
+    <main>
+      <section class="test-panel" aria-label="Ready to start an internet speed test">
+        <div class="panel-top"><span>Connection test</span><span class="status"><i class="status-dot"></i> <span id="test-status" aria-live="polite">Ready</span></span></div>
+        <div class="panel-content">
+          <div class="gauge-area">
+            <div class="gauge is-ready" role="button" tabindex="0" aria-label="Start internet speed test" aria-disabled="false">
+              <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="gauge-track" cx="50" cy="50" r="43"/><circle class="gauge-pulse" cx="50" cy="50" r="43"/></svg>
+              <div class="gauge-center"><div class="gauge-value is-prompt" id="download-main">Start</div><div class="gauge-unit" id="gauge-unit" hidden>Mbps</div><div class="gauge-label" id="gauge-label" hidden>Download speed</div></div>
+            </div>
+          </div>
+          <div class="reference-heading">Your internet:</div>
+          <div class="metrics" aria-label="Measured values will appear after you start the test">
+            <div class="metric"><div class="transfer-content"><div class="metric-icon" aria-hidden="true">↓</div><div class="metric-copy"><div class="metric-name">Download</div><div class="metric-reading" id="download-result">—<span>Mbps</span></div></div><div class="transfer-progress download-progress" aria-hidden="true"><span></span></div></div></div>
+            <div class="metric"><div class="transfer-content"><div class="metric-icon" aria-hidden="true">↑</div><div class="metric-copy"><div class="metric-name">Upload</div><div class="metric-reading" id="upload-result">—<span>Mbps</span></div></div><div class="transfer-progress upload-progress" aria-hidden="true"><span></span></div></div></div>
+            <div class="metric"><div class="metric-icon" aria-hidden="true">◷</div><div class="metric-copy"><div class="metric-name">Latency</div><div class="metric-reading" id="latency-result">—<span>ms</span></div></div><svg class="spark" viewBox="0 0 80 30" aria-hidden="true"><polyline points="1,12 9,13 15,12 21,14 28,12 34,13 41,11 49,12 55,13 63,11 69,12 79,11"/></svg></div>
+          </div>
+          <div class="reference-heading starlink-heading">Starlink internet:</div>
+          <div class="reference-metrics" aria-label="Typical Starlink speeds">
+            <div class="metric"><div class="metric-icon" aria-hidden="true">&#8595;</div><div class="metric-copy"><div class="metric-name">Download</div><div class="metric-reading">200<span>Mbps</span></div></div></div>
+            <div class="metric"><div class="metric-icon" aria-hidden="true">&#8593;</div><div class="metric-copy"><div class="metric-name">Upload</div><div class="metric-reading">30<span>Mbps</span></div></div></div>
+            <div class="metric"><div class="metric-icon" aria-hidden="true">◷</div><div class="metric-copy"><div class="metric-name">Latency</div><div class="metric-reading">25<span>ms</span></div></div></div>
+          </div>
+          <div class="start-row"><button class="start-button" id="start-test" type="button">Start test <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
+        </div>
+      </section>
+    </main>
+    <script>
+      import SpeedTest from '@cloudflare/speedtest';
+
+      const startButton = document.querySelector('#start-test');
+      const gaugeUnit = document.querySelector('#gauge-unit');
+      const gaugeLabel = document.querySelector('#gauge-label');
+      const status = document.querySelector('#test-status');
+      const downloadMain = document.querySelector('#download-main');
+      const downloadResult = document.querySelector('#download-result');
+      const uploadResult = document.querySelector('#upload-result');
+      const latencyResult = document.querySelector('#latency-result');
+      const statusDot = document.querySelector('.status-dot');
+      const gaugeControl = document.querySelector('.gauge');
+
+      const startTest = () => {
+        if (startButton.disabled) return;
+        startButton.click();
+      };
+      document.querySelector('.gauge').addEventListener('click', startTest);
+      document.querySelector('.gauge').addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          startTest();
+        }
+      });
+
+      const formatSpeed = (bps) => {
+        if (typeof bps !== 'number' || !Number.isFinite(bps)) return null;
+        const mbps = bps / 1_000_000;
+        return mbps >= 100 ? Math.round(mbps).toLocaleString('en-CA') : mbps.toFixed(1);
+      };
+      const formatLatency = (ms) => typeof ms === 'number' && Number.isFinite(ms) ? `${ms.toFixed(0)}<span>ms</span>` : null;
+
+      let completedDownloadSummary;
+      const updateResults = (results, isDownload) => {
+        const download = formatSpeed(results.getDownloadBandwidth());
+        const upload = formatSpeed(results.getUploadBandwidth());
+        const latency = formatLatency(results.getUnloadedLatency());
+        if (isDownload && download) {
+          downloadMain.textContent = download;
+          downloadResult.innerHTML = `${download}<span>Mbps</span>`;
+        }
+        if (!isDownload && upload) {
+          downloadMain.textContent = upload;
+          uploadResult.innerHTML = `${upload}<span>Mbps</span>`;
+        }
+        if (latency) latencyResult.innerHTML = latency;
+      };
+      const startPhase = (type) => {
+        const isDownload = type === 'download';
+        if (!isDownload) {
+          downloadMain.textContent = '—';
+          gaugeLabel.textContent = 'Upload speed';
+        } else {
+          gaugeLabel.textContent = 'Download speed';
+        }
+        const engine = new SpeedTest({
+          autoStart: false,
+          abortRequestDuration: 15_000,
+          abortTestDuration: 7_000,
+          bandwidthFinishRequestDuration: 7_000,
+          measurements: [
+            { type: 'latency', numPackets: 1 },
+            ...(isDownload
+              ? [
+                  { type: 'download', bytes: 100_000, count: 10, bypassMinDuration: true },
+                  { type: 'download', bytes: 1_000_000, count: 100 },
+                  { type: 'download', bytes: 10_000_000, count: 100 },
+                ]
+              : [
+                  { type: 'upload', bytes: 100_000, count: 10, bypassMinDuration: true },
+                  { type: 'upload', bytes: 1_000_000, count: 100 },
+                  { type: 'upload', bytes: 10_000_000, count: 100 },
+                ]),
+          ],
+        });
+        engine.onRunningChange = (running) => {
+          if (!running) return;
+          status.textContent = isDownload ? 'Measuring download' : 'Measuring upload';
+          statusDot.style.background = '#6dcaff';
+          statusDot.style.boxShadow = '0 0 12px rgba(109,202,255,.8)';
+        };
+        engine.onResultsChange = () => updateResults(engine.results, isDownload);
+        engine.onPhaseChange = ({ measurement }) => {
+          if (measurement.type === 'latency') status.textContent = 'Measuring latency';
+          else status.textContent = isDownload ? 'Measuring download' : 'Measuring upload';
+          if (measurement.type === 'download') document.querySelector('.metrics').classList.add('is-downloading');
+          if (measurement.type === 'upload') document.querySelector('.metrics').classList.add('is-uploading');
+        };
+        engine.onFinish = (results) => {
+          document.querySelector('.metrics').classList.remove('is-downloading', 'is-uploading');
+          updateResults(results, isDownload);
+          if (isDownload) {
+            completedDownloadSummary = results.getSummary();
+            startPhase('upload');
+            return;
+          }
+          const summary = results.getSummary();
+          const hasResults = completedDownloadSummary?.download || summary.upload || completedDownloadSummary?.latency || summary.latency;
+          downloadMain.textContent = 'Spustit';
+          downloadMain.classList.add('is-prompt');
+          gaugeControl.classList.add('is-ready');
+          gaugeUnit.hidden = true;
+          gaugeLabel.hidden = true;
+          status.textContent = hasResults ? 'Test complete' : 'Test failed';
+          statusDot.style.background = hasResults ? '#8ed8bd' : '#f0a18d';
+          statusDot.style.boxShadow = 'none';
+          startButton.disabled = false;
+          document.querySelector('.gauge').setAttribute('aria-disabled', 'false');
+        };
+        engine.onError = (error) => console.warn(`Cloudflare ${type} speed test error:`, error);
+        engine.play();
+      };
+
+      startButton.addEventListener('click', () => {
+        if (startButton.disabled) return;
+        startButton.disabled = true;
+        gaugeControl.setAttribute('aria-disabled', 'true');
+        gaugeControl.classList.remove('is-ready');
+        downloadMain.classList.remove('is-prompt');
+        gaugeUnit.hidden = false;
+        gaugeLabel.hidden = false;
+        downloadMain.textContent = '—';
+        downloadResult.innerHTML = '—<span>Mbps</span>';
+        uploadResult.innerHTML = '—<span>Mbps</span>';
+        latencyResult.innerHTML = '—<span>ms</span>';
+        completedDownloadSummary = undefined;
+        document.querySelector('.metrics').classList.remove('is-downloading', 'is-uploading');
+        startPhase('download');
+      });
+    </script>
+    <SiteFooter blackText compact />
+  </body>
+</html>
