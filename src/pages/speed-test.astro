@@ -96,6 +96,9 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
         .test-panel .metrics { margin-top:7px; }
         .test-panel .metric { min-height:56px; padding:5px 3px; background:transparent; }
         .test-panel .metric-name { font-size:8px; }
+        .test-panel .metrics .metric:nth-child(1) .metric-name { color:#91B693; }
+        .test-panel .metrics .metric:nth-child(2) .metric-name { color:#3E7FDE; }
+        .test-panel .metrics .metric:nth-child(3) .metric-name { color:#B38B2E; }
         .test-panel .metric-reading { font-size:16px; }
         .starlink-cta { display:flex; width:100%; }
       }
@@ -137,6 +140,7 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
       const downloadMain = document.querySelector('#download-main');
       const gaugeUnit = document.querySelector('#gauge-unit');
       const gaugeLabel = document.querySelector('#gauge-label');
+      const mobileViewport = window.matchMedia('(max-width: 700px)');
       const status = document.querySelector('#test-status');
       const downloadResult = document.querySelector('#download-result');
       const uploadResult = document.querySelector('#upload-result');
@@ -182,9 +186,9 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
         const isDownload = type === 'download';
         if (!isDownload) {
           downloadMain.textContent = '—';
-          gaugeLabel.textContent = 'Upload speed';
+          gaugeLabel.textContent = mobileViewport.matches ? 'Upload' : 'Upload speed';
         } else {
-          gaugeLabel.textContent = 'Download speed';
+          gaugeLabel.textContent = mobileViewport.matches ? 'Download' : 'Download speed';
         }
         const engine = new SpeedTest({
           autoStart: false,
