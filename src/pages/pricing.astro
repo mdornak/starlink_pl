@@ -9,13 +9,14 @@ const description = 'Compare Starlink internet plans for reliable high-speed ser
 const socialImage = new URL(heroImage.src, Astro.site ?? Astro.url).href;
 
 const homePlans = [
-  { name: 'Residential 100', description: 'Internet for everyday use at home.', price: '745', highlights: ['Easy self-installation', 'Great for work and entertainment', 'Works beyond the reach of cable networks', 'Requires a clear view of the sky'], features: ['Download speeds up to 100 Mbps', 'Unlimited data', 'For a fixed address'] },
-  { name: 'Residential 200', description: 'For homes with more connected devices.', price: '1,010', highlights: ['Easy self-installation', 'Connect more devices at once', 'Great for work, streaming and gaming', 'Requires a clear view of the sky'], features: ['Download speeds up to 200 Mbps', 'Unlimited data', 'For a fixed address'], featured: true },
-  { name: 'Residential Max 500+ Mbps', description: 'Higher priority when the network is busy.', price: '1,545', highlights: ['Easy self-installation', 'Higher priority when the network is busy', 'For demanding online use', 'Availability depends on your location'], features: ['Fastest speed available', 'Unlimited data', 'For a fixed address'] },
+  { name: 'Residential 100', description: 'Internet for everyday use at home.', price: '75', highlights: ['Easy self-installation', 'Great for work and entertainment', 'Works beyond the reach of cable networks', 'Requires a clear view of the sky'], features: ['Download speeds up to 100 Mbps', 'Unlimited data', 'For a fixed address'] },
+  { name: 'Residential 200', description: 'For homes with more connected devices.', price: '115', highlights: ['Easy self-installation', 'Connect more devices at once', 'Great for work, streaming and gaming', 'Requires a clear view of the sky'], features: ['Download speeds up to 200 Mbps', 'Unlimited data', 'For a fixed address'], featured: true },
+  { name: 'Residential Max', description: 'Higher priority when the network is busy.', price: '150', highlights: ['Easy self-installation', 'Higher priority when the network is busy', 'For demanding online use', 'Availability depends on your location'], features: ['Download speeds up to 400+ Mbps', 'Unlimited data', 'For a fixed address'] },
 ];
 const roamPlans = [
-  { name: 'Roam 100 GB', description: 'For occasional trips and getaways.', price: '1,120', highlights: ['Easy self-installation', 'Designed for travel', 'Manage your service in the app', 'Coverage depends on Roam availability'], features: ['100 GB of high-speed data', 'Then unlimited data at reduced speeds', 'Subject to Roam terms and coverage'] },
-  { name: 'Roam Unlimited', description: 'For frequent travel.', price: '2,345', highlights: ['Easy self-installation', 'Designed for frequent travel', 'Manage your service in the app', 'Coverage depends on Roam availability'], features: ['Unlimited Roam data', 'For trips and stays away from home', 'Subject to Roam terms and coverage'], featured: true },
+  { name: 'Roam 100 GB', description: 'For occasional trips and getaways.', price: '75', highlights: ['Easy self-installation', 'Designed for travel', 'Manage your service in the app', 'Coverage depends on Roam availability'], features: ['100 GB of high-speed data', 'Then unlimited data at reduced speeds', 'Subject to Roam terms and coverage'] },
+  { name: 'Roam 300 GB', description: 'More high-speed data for regular travel.', price: '110', highlights: ['Easy self-installation', 'Designed for frequent travel', 'Manage your service in the app', 'Coverage depends on Roam availability'], features: ['300 GB of high-speed data', 'Then unlimited data at reduced speeds', 'Subject to Roam terms and coverage'], featured: true },
+  { name: 'Roam Unlimited', description: 'For frequent travel and international trips.', price: '200', highlights: ['Easy self-installation', 'Designed for frequent travel', 'Manage your service in the app', 'Coverage depends on Roam availability'], features: ['Unlimited high-speed Roam data', 'International coverage in 160+ countries and territories', 'Subject to Roam terms and coverage'] },
 ];
 const affiliateUrl = 'https://www.starlink.com/';
 ---
@@ -63,7 +64,7 @@ const affiliateUrl = 'https://www.starlink.com/';
       .switcher button { min-height:39px; padding:0 18px; border:0; border-radius:3px; color:#B5B5B5; background:transparent; font:500 13px 'DM Sans',sans-serif; cursor:pointer; transition:background .18s,color .18s; }
       .switcher button[aria-pressed="true"] { color:#fff; background:#282828; }
       .switcher button:hover:not([aria-pressed="true"]) { background:#141414; }
-      .plans { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }.plans[data-type="roam"] { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:1100px; margin-inline:auto; }
+      .plans { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }.plans[data-type="roam"] { grid-template-columns:repeat(3,minmax(0,1fr)); max-width:none; margin-inline:auto; }
       .plan-card { min-height:445px; padding:32px 30px 26px; border:0; border-radius:12px; background:#121212; display:flex; flex-direction:column; }
       .plan-card.featured { background:#121212; }
       .plan-title { font:700 clamp(19px,1.8vw,23px)/1.2 'Manrope',sans-serif; letter-spacing:-.035em; min-height:33px; margin:0; }
@@ -75,8 +76,8 @@ const affiliateUrl = 'https://www.starlink.com/';
       .choose:hover,.featured .choose { background:#f5f7fa; border-color:#f5f7fa; color:#101821; }
       .plan-card:not(.featured) .choose:hover { background:#252525; border-color:#fff; color:#fff; }
       .fine-print { margin:23px 0 0; color:#8290a0; font-size:11px; line-height:1.7; max-width:850px; }
-      @media(max-width:900px) { main { width:calc(100% - 40px); }.plans { grid-template-columns:repeat(2,minmax(0,1fr)); }.plans:not([data-type="roam"]) .plan-card:last-child { grid-column:span 2; }.plans:not([data-type="roam"]) .plan-card:last-child .plan-description { min-height:0; } }
-      @media(max-width:620px) { main { width:calc(100% - 32px); padding:43px 0 52px; }.topline { align-items:center; flex-direction:column; gap:18px; margin-bottom:20px; }.subtitle { font-size:13px; }.switcher { width:100%; max-width:380px; box-sizing:border-box; }.switcher button { flex:1; padding:0 14px; }.plans,.plans[data-type="roam"] { grid-template-columns:1fr; max-width:none; gap:12px; }.plans:not([data-type="roam"]) .plan-card:last-child { grid-column:auto; }.plan-card { min-height:0; padding:25px 22px 21px; }.plan-title { font-size:20px; }.plan-description { min-height:0; }.price { margin:28px 0 20px; }.price strong { font-size:20px; }.features { margin-bottom:26px; gap:11px; }.choose { min-height:40px; } }
+      @media(max-width:900px) { main { width:calc(100% - 40px); }.plans { grid-template-columns:repeat(2,minmax(0,1fr)); }.plans .plan-card:last-child { grid-column:span 2; }.plans .plan-card:last-child .plan-description { min-height:0; } }
+      @media(max-width:620px) { main { width:calc(100% - 32px); padding:43px 0 52px; }.topline { align-items:center; flex-direction:column; gap:18px; margin-bottom:20px; }.subtitle { font-size:13px; }.switcher { width:100%; max-width:380px; box-sizing:border-box; }.switcher button { flex:1; padding:0 14px; }.plans,.plans[data-type="roam"] { grid-template-columns:1fr; max-width:none; gap:12px; }.plans .plan-card:last-child { grid-column:auto; }.plan-card { min-height:0; padding:25px 22px 21px; }.plan-title { font-size:20px; }.plan-description { min-height:0; }.price { margin:28px 0 20px; }.price strong { font-size:20px; }.features { margin-bottom:26px; gap:11px; }.choose { min-height:40px; } }
       @media(prefers-reduced-motion:reduce) { .switcher button,.choose { transition:none; } }
     </style>
   </head>
@@ -95,20 +96,21 @@ const affiliateUrl = 'https://www.starlink.com/';
           <article class:list={['plan-card', { featured: plan.featured }]}>
             <h2 class="plan-title">{plan.name}</h2>
             <p class="plan-description">{plan.description}</p>
-            <div class="price"><strong>{plan.price} CZK</strong><span>/ month</span></div>
+            <div class="price"><strong>CA${plan.price}</strong><span>/ month</span></div>
             <ul class="features">{plan.features.map((feature) => <li>{feature}</li>)}</ul>
             <div class="highlights"><p class="highlights-label">Highlights</p><div class="highlights-list">{plan.highlights.map((item) => <span>{item}</span>)}</div></div>
             <a class="choose" href={affiliateUrl} rel="sponsored">Get started</a>
           </article>
         ))}
       </div>
+      <p class="fine-print">Prices are in Canadian dollars before tax. Plans and final pricing vary by service address; check availability and current offers with Starlink.</p>
     </main>
     <template id="roam-plans">
       {roamPlans.map((plan) => (
         <article class:list={['plan-card', { featured: plan.featured }]}>
           <h2 class="plan-title">{plan.name}</h2>
           <p class="plan-description">{plan.description}</p>
-          <div class="price"><strong>{plan.price} CZK</strong><span>/ month</span></div>
+          <div class="price"><strong>CA${plan.price}</strong><span>/ month</span></div>
           <ul class="features">{plan.features.map((feature) => <li>{feature}</li>)}</ul>
           <div class="highlights"><p class="highlights-label">Highlights</p><div class="highlights-list">{plan.highlights.map((item) => <span>{item}</span>)}</div></div>
           <a class="choose" href={affiliateUrl} rel="sponsored">Get started</a>
