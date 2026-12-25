@@ -103,7 +103,7 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
         .starlink-cta { display:flex; width:100%; }
       }
       @media(max-width:380px) { .panel-top { font-size:9px; }.metric { gap:11px; }.spark { width:54px; } }
-      @media(hover:none) { .gauge.is-ready:hover::after { background-color:transparent; }.gauge.is-ready .gauge-pulse { animation:none; opacity:0; } }
+      @media(hover:none) { .gauge.is-ready:hover::after { background-color:transparent; } }
       @media(prefers-reduced-motion:reduce) { .start-button { transition:none; }.gauge.is-ready .gauge-pulse { animation:none; opacity:.35; } }
     </style>
   </head>
