@@ -134,6 +134,7 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
       import SpeedTest from '@cloudflare/speedtest';
 
       const startButton = document.querySelector('#start-test');
+      const downloadMain = document.querySelector('#download-main');
       const gaugeUnit = document.querySelector('#gauge-unit');
       const gaugeLabel = document.querySelector('#gauge-label');
       const status = document.querySelector('#test-status');
@@ -168,9 +169,11 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
         const upload = formatSpeed(results.getUploadBandwidth());
         const latency = formatLatency(results.getUnloadedLatency());
         if (isDownload && download) {
+          downloadMain.textContent = download;
           downloadResult.innerHTML = `${download}<span>Mbps</span>`;
         }
         if (!isDownload && upload) {
+          downloadMain.textContent = upload;
           uploadResult.innerHTML = `${upload}<span>Mbps</span>`;
         }
         if (latency) latencyResult.innerHTML = latency;
@@ -178,6 +181,7 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
       const startPhase = (type) => {
         const isDownload = type === 'download';
         if (!isDownload) {
+          downloadMain.textContent = '—';
           gaugeLabel.textContent = 'Upload speed';
         } else {
           gaugeLabel.textContent = 'Download speed';
@@ -225,6 +229,8 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
           }
           const summary = results.getSummary();
           const hasResults = completedDownloadSummary?.download || summary.upload || completedDownloadSummary?.latency || summary.latency;
+          downloadMain.textContent = 'Start';
+          downloadMain.classList.add('is-prompt');
           gaugeControl.classList.add('is-ready');
           gaugeUnit.hidden = true;
           gaugeLabel.hidden = true;
@@ -243,8 +249,10 @@ const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
         startButton.disabled = true;
         gaugeControl.setAttribute('aria-disabled', 'true');
         gaugeControl.classList.remove('is-ready');
+        downloadMain.classList.remove('is-prompt');
         gaugeUnit.hidden = false;
         gaugeLabel.hidden = false;
+        downloadMain.textContent = '—';
         downloadResult.innerHTML = '—<span>Mbps</span>';
         uploadResult.innerHTML = '—<span>Mbps</span>';
         latencyResult.innerHTML = '—<span>ms</span>';
