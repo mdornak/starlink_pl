@@ -3,6 +3,30 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { getCanonicalUrl } from '../../utils/canonical';
 
+const latestArticles = [
+  {
+    slug: 'satellite-internet-safety',
+    title: 'Space safety: sharing data in low Earth orbit',
+    description: 'Why sharing accurate information about satellite positions and manoeuvres matters for safe operations in low Earth orbit.',
+    image: 'https://pbs.twimg.com/media/GyStjxdbkAAS-9E.jpg',
+    imageAlt: 'Satellites in orbit around Earth',
+  },
+  {
+    slug: 'dish-placement',
+    title: 'Where to place your dish for a clear view of the sky',
+    description: 'A practical guide to choosing a dish location, with tips on sky visibility, obstructions, power, cabling and secure mounting.',
+    image: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=85',
+    imageAlt: 'Cabin in a mountain landscape',
+  },
+  {
+    slug: 'travel-internet-tips',
+    title: 'Internet on the go: what to consider before you leave',
+    description: 'Prepare for satellite internet on a trip by checking availability, power, dish placement and safe use.',
+    image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85',
+    imageAlt: 'Open landscape at sunset',
+  },
+];
+
 export function getStaticPaths() {
   const articles = [
   {
@@ -211,7 +235,16 @@ const structuredData = {
       .article-sources ul { display:grid; gap:13px; margin:0; padding:0; list-style:none; }
       .article-sources a { display:inline-flex; align-items:baseline; gap:9px; color:#AFAFAF; font-size:15px; line-height:1.5; text-decoration:underline; text-underline-offset:4px; }
       .article-sources a::after { content:'↗'; flex:none; color:#AFAFAF; font-size:16px; text-decoration:none; }
-      @media(max-width:600px) { .article-page { width:calc(100% - 36px); padding:36px 0 70px; }h1 { font-size:30px; }.article-body h2 { margin-top:36px; font-size:28px; }.article-lead { margin-bottom:18px; font-size:15px; }.article-image { aspect-ratio:1.3; margin-bottom:40px; }.article-body p { font-size:15px; line-height:1.75; }.article-sources { margin-top:40px; }.article-sources h2 { font-size:22px; }.article-sources a { font-size:14px; } }
+      .latest-articles { margin-top:56px; }
+      .latest-articles h2 { margin:0 0 22px; color:#f4f6f8; font:700 24px/1.25 'Manrope',sans-serif; letter-spacing:-.025em; }
+      .latest-articles-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+      .latest-article-card { min-width:0; color:inherit; }
+      .latest-article-card img { display:block; width:100%; aspect-ratio:1.6; object-fit:cover; border-radius:5px; }
+      .latest-article-card h3 { margin:13px 0 8px; color:#f4f6f8; font:600 17px/1.35 'Manrope',sans-serif; letter-spacing:-.02em; }
+      .latest-article-card p { margin:0; color:#AFAFAF; font-size:14px; line-height:1.6; }
+      .latest-article-card:hover h3 { text-decoration:underline; text-underline-offset:3px; }
+      @media(max-width:760px) { .latest-articles-grid { grid-template-columns:1fr; gap:28px; }.latest-article-card { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1fr); align-items:start; gap:16px; }.latest-article-card img { grid-row:span 2; aspect-ratio:1.35; }.latest-article-card h3 { margin:0 0 7px; font-size:16px; }.latest-article-card p { font-size:13px; } }
+      @media(max-width:600px) { .article-page { width:calc(100% - 36px); padding:36px 0 70px; }h1 { font-size:30px; }.article-body h2 { margin-top:36px; font-size:28px; }.article-lead { margin-bottom:18px; font-size:15px; }.article-image { aspect-ratio:1.3; margin-bottom:40px; }.article-body p { font-size:15px; line-height:1.75; }.article-sources { margin-top:40px; }.article-sources h2,.latest-articles h2 { font-size:22px; }.article-sources a { font-size:14px; }.latest-articles { margin-top:42px; }.latest-articles-grid { grid-template-columns:1fr; gap:24px; }.latest-article-card { display:block; }.latest-article-card img { aspect-ratio:1.5; }.latest-article-card h3 { margin-top:11px; font-size:17px; }.latest-article-card p { font-size:14px; } }
     </style>
   </head>
   <body>
@@ -249,6 +282,18 @@ const structuredData = {
               <li id={`source-${index + 1}`}><a href={source.url} target="_blank" rel="noopener noreferrer">[{index + 1}] {source.title}</a></li>
             ))}
           </ul>
+        </section>
+        <section class="latest-articles" aria-labelledby="latest-articles-heading">
+          <h2 id="latest-articles-heading">Latest articles</h2>
+          <div class="latest-articles-grid">
+            {latestArticles.map((latestArticle) => (
+              <a class="latest-article-card" href={`/blog/${latestArticle.slug}`}>
+                <img src={latestArticle.image} alt={latestArticle.imageAlt} loading="lazy" />
+                <h3>{latestArticle.title}</h3>
+                <p>{latestArticle.description}</p>
+              </a>
+            ))}
+          </div>
         </section>
       </article>
     </main>
