@@ -6,7 +6,7 @@ import ukraineStarlinkImage from '../../ukraine-starlink-investigation.png';
 import { getCanonicalUrl } from '../utils/canonical';
 
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
-const description = 'Read Starlink guides and tips about satellite internet, installation and staying connected at home and on the go.';
+const description = 'Starlink news, satellite internet guides and practical tips for setup, home connectivity and travel.';
 const socialImage = new URL(blogBackground.src, Astro.site ?? Astro.url).href;
 
 const articles = [
@@ -70,16 +70,16 @@ const articles = [
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Starlink" />
-    <meta property="og:title" content="Starlink Internet Guides" />
+    <meta property="og:title" content="Starlink | Blog" />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={socialImage} />
     <meta property="og:locale" content="en_CA" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Starlink Internet Guides" />
+    <meta name="twitter:title" content="Starlink | Blog" />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
-    <title>Starlink</title>
+    <title>Starlink | Blog</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />

@@ -42,16 +42,16 @@ const structuredData = {
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Starlink" />
-    <meta property="og:title" content={`Starlink ${useCase.name}`} />
+    <meta property="og:title" content={useCase.slug === 'home-internet' ? 'Starlink | Residential' : 'Starlink | Travel'} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={socialImage} />
     <meta property="og:locale" content="en_CA" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={`Starlink ${useCase.name}`} />
+    <meta name="twitter:title" content={useCase.slug === 'home-internet' ? 'Starlink | Residential' : 'Starlink | Travel'} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
-    <title>Starlink</title>
+    <title>{useCase.slug === 'home-internet' ? 'Starlink | Residential' : 'Starlink | Travel'}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
