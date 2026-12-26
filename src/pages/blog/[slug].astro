@@ -3,32 +3,7 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { getCanonicalUrl } from '../../utils/canonical';
 
-const latestArticles = [
-  {
-    slug: 'satellite-internet-safety',
-    title: 'Space safety: sharing data in low Earth orbit',
-    description: 'Why sharing accurate information about satellite positions and manoeuvres matters for safe operations in low Earth orbit.',
-    image: 'https://pbs.twimg.com/media/GyStjxdbkAAS-9E.jpg',
-    imageAlt: 'Satellites in orbit around Earth',
-  },
-  {
-    slug: 'dish-placement',
-    title: 'Where to place your dish for a clear view of the sky',
-    description: 'A practical guide to choosing a dish location, with tips on sky visibility, obstructions, power, cabling and secure mounting.',
-    image: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=85',
-    imageAlt: 'Cabin in a mountain landscape',
-  },
-  {
-    slug: 'travel-internet-tips',
-    title: 'Internet on the go: what to consider before you leave',
-    description: 'Prepare for satellite internet on a trip by checking availability, power, dish placement and safe use.',
-    image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85',
-    imageAlt: 'Open landscape at sunset',
-  },
-];
-
-export function getStaticPaths() {
-  const articles = [
+const articles = [
   {
     slug: 'satellite-internet-safety',
     title: 'Space safety: sharing data in low Earth orbit',
@@ -163,7 +138,12 @@ export function getStaticPaths() {
       }
     ]
   }
-  ];
+];
+const latestArticles = [...articles]
+  .sort((a, b) => b.published.localeCompare(a.published))
+  .slice(0, 3);
+
+export function getStaticPaths() {
   return articles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
 }
 
