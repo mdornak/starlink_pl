@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 const site = 'https://www.internetstarlink.ca';
-const articleSlugs = ['satellite-internet-safety', 'dish-placement', 'travel-internet-tips'];
+const articleSlugs = ['ukraine-starlink-terminals-russia', 'satellite-internet-safety', 'dish-placement', 'travel-internet-tips'];
 
 export const GET: APIRoute = () => {
   const paths = [

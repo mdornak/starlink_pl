@@ -2,8 +2,47 @@
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { getCanonicalUrl } from '../../utils/canonical';
+import ukraineStarlinkImage from '../../../maindiv.webp';
 
 const articles = [
+  {
+    slug: 'ukraine-starlink-terminals-russia',
+    title: 'Ukraine detains worker over Starlink registrations linked to Russia',
+    category: 'News',
+    description: 'Ukrainian investigators say a Kyiv service-centre employee helped register 66 Starlink terminals for Russian intelligence and planned to register more.',
+    sources: [
+      { title: 'Tesla North: Ukraine worker linked to 66 Starlink terminals for Russia', url: 'https://teslanorth.com/2026/12/26/ukraine-worker-66-starlink-terminals-russia/' },
+      { title: 'Security Service of Ukraine: Suspect detained over registration of Starlink terminals', url: 'https://ssu.gov.ua/en/novyny/sbu-zatrymala-u-kyievi-vorohoho-poplichnyka-yakyi-zareiestruvav-dlia-fsb-66-starlinkiv-i-planuvav-aktyvuvaty-shche-ponad-100-terminaliv' },
+    ],
+    paragraphSources: [[1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2]],
+    published: '2026-12-26',
+    date: 'December 26, 2026',
+    image: ukraineStarlinkImage.src,
+    imageAlt: 'Starlink satellite internet equipment',
+    sections: [
+      {
+        heading: 'A new arrest in Kyiv',
+        paragraphs: [
+          'Ukraine’s Security Service (SBU) says its counterintelligence officers detained a service-centre employee in Kyiv on suspicion of helping Russian intelligence register Starlink terminals. The agency describes the arrest as a new development in a scheme it says it uncovered in July 2026.',
+          'The suspect is accused of working with people identified by investigators as Russian Federal Security Service (FSB) agents. These are allegations reported by Ukrainian authorities; the case is subject to their investigation and legal process.'
+        ]
+      },
+      {
+        heading: 'What investigators say happened',
+        paragraphs: [
+          'According to the SBU, the group arranged the activation of 66 satellite internet devices for Russian intelligence. Investigators say the Kyiv employee verified registration details and passed them to alleged accomplices, who then relayed the information to a handler in Russia.',
+          'Authorities say the suspect was also preparing to register more than 100 additional terminals. That figure describes devices they say were planned for registration, not terminals confirmed to have been activated.'
+        ]
+      },
+      {
+        heading: 'The alleged purpose and response',
+        paragraphs: [
+          'The SBU says Russian forces hoped to use the terminals to help direct missile and drone attacks against Ukraine and to identify Ukrainian electronic-warfare systems. These claims come from the Ukrainian investigation and have not been independently established in the reporting cited here.',
+          'The agency says terminals registered through the suspect’s alleged assistance have been blocked. The case highlights the role of registration checks in preventing satellite connectivity from being obtained through unauthorized channels.'
+        ]
+      }
+    ]
+  },
   {
     slug: 'satellite-internet-safety',
     title: 'Space safety: sharing data in low Earth orbit',
@@ -144,10 +183,15 @@ const latestArticles = [...articles]
   .slice(0, 3);
 
 export function getStaticPaths() {
-  return articles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+  return [
+    'ukraine-starlink-terminals-russia',
+    'satellite-internet-safety',
+    'dish-placement',
+    'travel-internet-tips',
+  ].map((slug) => ({ params: { slug } }));
 }
 
-const { article } = Astro.props;
+const article = articles.find((entry) => entry.slug === Astro.params.slug)!;
 let paragraphIndex = 0;
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
 const structuredData = {
