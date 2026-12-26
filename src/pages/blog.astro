@@ -2,7 +2,7 @@
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import blogBackground from '../../blog_landing_page.webp';
-import ukraineStarlinkImage from '../../maindiv.webp';
+import ukraineStarlinkImage from '../../ukraine-starlink-investigation.png';
 import { getCanonicalUrl } from '../utils/canonical';
 
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
@@ -17,7 +17,7 @@ const articles = [
     title: 'Ukraine detains worker over Starlink registrations linked to Russia',
     excerpt: 'Ukrainian investigators say a Kyiv service-centre employee helped register 66 Starlink terminals for Russian intelligence and planned to register more.',
     image: ukraineStarlinkImage.src,
-    alt: 'Starlink satellite internet equipment',
+    alt: 'Illustration of a Starlink terminal on a Kyiv rooftop at dusk',
     body: 'Ukraine’s Security Service says it detained a Kyiv service-centre employee suspected of helping Russian intelligence register Starlink terminals. Investigators say 66 devices had been activated in the scheme and that more than 100 additional terminals were planned. The agency says the illegally registered terminals have been blocked.',
   },
   {
