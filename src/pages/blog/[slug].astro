@@ -14,6 +14,7 @@ export function getStaticPaths() {
       { title: 'Starlink: Space Safety', url: 'https://www.starlink.com/updates/space-safety' },
       { title: 'NASA: Orbital Debris Mitigation', url: 'https://orbitaldebris.jsc.nasa.gov/mitigation/' },
     ],
+    paragraphSources: [[1], [2], [1], [1, 2], [2], [1, 2], [1, 2]],
     published: '2026-10-06',
     date: 'October 6, 2026',
     image: 'https://pbs.twimg.com/media/GyStjxdbkAAS-9E.jpg',
@@ -57,6 +58,7 @@ export function getStaticPaths() {
       { title: 'Starlink Help Center: Prepare for Install and Select a Location', url: 'https://www.starlink.com/support/article/3fbaf3ce-31f8-9f69-389f-3f1a120dd81d' },
       { title: 'Starlink Installation Guide', url: 'https://www.starlink.com/public-files/StarlinkInstallGuide_Rectangular.pdf' },
     ],
+    paragraphSources: [[1, 2], [1], [2], [2], [2], [2], [2], [1, 2]],
     published: '2026-09-22',
     date: 'September 22, 2026',
     image: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=85',
@@ -100,7 +102,9 @@ export function getStaticPaths() {
     sources: [
       { title: 'Starlink Canada: Roam', url: 'https://www.starlink.com/ca/roam' },
       { title: 'Starlink Help Center: Traveling with Starlink Roam', url: 'https://www.starlink.com/na/support/article/0dd1c2c0-7bae-8c8f-43d4-9a64eb66662f' },
+      { title: 'Starlink Help Center: Mini Kit Setup Guide', url: 'https://www.starlink.com/support/article/2ac9f147-2938-d97b-5a39-bd1fc7f6fa10' },
     ],
+    paragraphSources: [[1, 2], [1, 2], [3], [3], [3], [3], [3]],
     published: '2026-08-05',
     date: 'August 5, 2026',
     image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85',
@@ -140,6 +144,7 @@ export function getStaticPaths() {
 }
 
 const { article } = Astro.props;
+let paragraphIndex = 0;
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
 const structuredData = {
   '@context': 'https://schema.org',
@@ -195,11 +200,12 @@ const structuredData = {
       .product-detail-back:hover,.product-detail-back:focus-visible { background:#202020; outline:none; }
       .product-detail-back span { font-size:28px; font-weight:400; line-height:1; }
       h1 { margin:14px 0 20px; color:#f8f8f8; font:700 36px/1.2 'Manrope',sans-serif; letter-spacing:-.03em; text-align:center; }
-      .article-date { display:block; margin-bottom:30px; color:#9ca6b1; font-size:14px; }
+      .article-date { display:block; margin-bottom:30px; color:#AFAFAF; font-size:14px; }
       .article-lead { margin:0 0 20px; color:#AFAFAF; font-size:18px; line-height:1.6; }
       .article-image { display:block; width:100%; max-height:520px; aspect-ratio:1.7; margin:0 0 54px; object-fit:cover; border-radius:7px; }
       .article-body h2 { margin:46px 0 14px; color:#f4f6f8; font:700 34px/1.2 'Manrope',sans-serif; letter-spacing:-.03em; text-align:center; }
       .article-body p { margin:0 0 20px; color:#AFAFAF; font-size:16px; line-height:1.85; }
+      .source-citation { margin-left:4px; color:#AFAFAF; text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }
       .article-sources { margin-top:52px; }
       .article-sources h2 { margin:0 0 22px; color:#f4f6f8; font:700 24px/1.25 'Manrope',sans-serif; letter-spacing:-.025em; }
       .article-sources ul { display:grid; gap:13px; margin:0; padding:0; list-style:none; }
@@ -221,15 +227,26 @@ const structuredData = {
           {article.sections.map((section) => (
             <section>
               <h2>{section.heading}</h2>
-              {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+              {section.paragraphs.map((paragraph) => {
+                const sourceNumbers = article.paragraphSources[paragraphIndex] ?? [1];
+                paragraphIndex += 1;
+                return (
+                  <p>
+                    {paragraph}
+                    {sourceNumbers.map((sourceNumber) => (
+                      <a class="source-citation" href={`#source-${sourceNumber}`} aria-label={`Jump to source ${sourceNumber}`}>[{sourceNumber}]</a>
+                    ))}
+                  </p>
+                );
+              })}
             </section>
           ))}
         </div>
         <section class="article-sources" aria-labelledby="article-sources-heading">
           <h2 id="article-sources-heading">Sources and related information</h2>
           <ul>
-            {article.sources.map((source) => (
-              <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a></li>
+            {article.sources.map((source, index) => (
+              <li id={`source-${index + 1}`}><a href={source.url} target="_blank" rel="noopener noreferrer">[{index + 1}] {source.title}</a></li>
             ))}
           </ul>
         </section>
