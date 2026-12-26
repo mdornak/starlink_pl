@@ -10,6 +10,10 @@ export function getStaticPaths() {
     title: 'Space safety: sharing data in low Earth orbit',
     category: 'Space safety',
     description: 'Why sharing accurate information about satellite positions and manoeuvres matters for safe operations in low Earth orbit.',
+    sources: [
+      { title: 'Starlink: Space Safety', url: 'https://www.starlink.com/updates/space-safety' },
+      { title: 'NASA: Orbital Debris Mitigation', url: 'https://orbitaldebris.jsc.nasa.gov/mitigation/' },
+    ],
     published: '2026-10-06',
     date: 'October 6, 2026',
     image: 'https://pbs.twimg.com/media/GyStjxdbkAAS-9E.jpg',
@@ -49,6 +53,10 @@ export function getStaticPaths() {
     title: 'Where to place your dish for a clear view of the sky',
     category: 'How-to guide',
     description: 'A practical guide to choosing a dish location, with tips on sky visibility, obstructions, power, cabling and secure mounting.',
+    sources: [
+      { title: 'Starlink Help Center: Prepare for Install and Select a Location', url: 'https://www.starlink.com/support/article/3fbaf3ce-31f8-9f69-389f-3f1a120dd81d' },
+      { title: 'Starlink Installation Guide', url: 'https://www.starlink.com/public-files/StarlinkInstallGuide_Rectangular.pdf' },
+    ],
     published: '2026-09-22',
     date: 'September 22, 2026',
     image: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=85',
@@ -89,6 +97,10 @@ export function getStaticPaths() {
     title: 'Internet on the go: what to consider before you leave',
     category: 'Travel',
     description: 'Prepare for satellite internet on a trip by checking availability, power, dish placement and safe use.',
+    sources: [
+      { title: 'Starlink Canada: Roam', url: 'https://www.starlink.com/ca/roam' },
+      { title: 'Starlink Help Center: Traveling with Starlink Roam', url: 'https://www.starlink.com/na/support/article/0dd1c2c0-7bae-8c8f-43d4-9a64eb66662f' },
+    ],
     published: '2026-08-05',
     date: 'August 5, 2026',
     image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85',
@@ -184,11 +196,16 @@ const structuredData = {
       .product-detail-back span { font-size:28px; font-weight:400; line-height:1; }
       h1 { margin:14px 0 20px; color:#f8f8f8; font:700 36px/1.2 'Manrope',sans-serif; letter-spacing:-.03em; text-align:center; }
       .article-date { display:block; margin-bottom:30px; color:#9ca6b1; font-size:14px; }
-      .article-lead { margin:0 0 34px; color:#AFAFAF; font-size:16px; line-height:1.65; }
+      .article-lead { margin:0 0 20px; color:#b6c0cd; font-size:18px; line-height:1.6; }
       .article-image { display:block; width:100%; max-height:520px; aspect-ratio:1.7; margin:0 0 54px; object-fit:cover; border-radius:7px; }
       .article-body h2 { margin:46px 0 14px; color:#f4f6f8; font:700 34px/1.2 'Manrope',sans-serif; letter-spacing:-.03em; text-align:center; }
       .article-body p { margin:0 0 20px; color:#AFAFAF; font-size:16px; line-height:1.85; }
-      @media(max-width:600px) { .article-page { width:calc(100% - 36px); padding:36px 0 70px; }h1 { font-size:30px; }.article-body h2 { margin-top:36px; font-size:28px; }.article-lead { font-size:15px; }.article-image { aspect-ratio:1.3; margin-bottom:40px; }.article-body p { font-size:15px; line-height:1.75; } }
+      .article-sources { margin-top:52px; }
+      .article-sources h2 { margin:0 0 22px; color:#f4f6f8; font:700 24px/1.25 'Manrope',sans-serif; letter-spacing:-.025em; }
+      .article-sources ul { display:grid; gap:13px; margin:0; padding:0; list-style:none; }
+      .article-sources a { display:inline-flex; align-items:baseline; gap:9px; color:#bcdfff; font-size:15px; line-height:1.5; text-decoration:underline; text-underline-offset:4px; }
+      .article-sources a::after { content:'↗'; flex:none; color:#bcdfff; font-size:16px; text-decoration:none; }
+      @media(max-width:600px) { .article-page { width:calc(100% - 36px); padding:36px 0 70px; }h1 { font-size:30px; }.article-body h2 { margin-top:36px; font-size:28px; }.article-lead { margin-bottom:18px; font-size:15px; }.article-image { aspect-ratio:1.3; margin-bottom:40px; }.article-body p { font-size:15px; line-height:1.75; }.article-sources { margin-top:40px; }.article-sources h2 { font-size:22px; }.article-sources a { font-size:14px; } }
     </style>
   </head>
   <body>
@@ -197,8 +214,8 @@ const structuredData = {
       <article>
         <a class="product-detail-back" href="/blog"><span aria-hidden="true">‹</span> Blog</a>
         <h1>{article.title}</h1>
-        <time class="article-date" datetime={article.published}>{article.date}</time>
         <p class="article-lead">{article.description}</p>
+        <time class="article-date" datetime={article.published}>{article.date}</time>
         <img class="article-image" src={article.image} alt={article.imageAlt} />
         <div class="article-body">
           {article.sections.map((section) => (
@@ -208,6 +225,14 @@ const structuredData = {
             </section>
           ))}
         </div>
+        <section class="article-sources" aria-labelledby="article-sources-heading">
+          <h2 id="article-sources-heading">Sources and related information</h2>
+          <ul>
+            {article.sources.map((source) => (
+              <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a></li>
+            ))}
+          </ul>
+        </section>
       </article>
     </main>
     <SiteFooter />
