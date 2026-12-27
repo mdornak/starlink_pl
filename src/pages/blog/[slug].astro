@@ -6,8 +6,42 @@ import ukraineStarlinkImage from '../../../ukraine-starlink-investigation.png';
 import vandenbergLaunchImage from '../../../vandenberg-starlink-launch.png';
 import reentryIllustration from '../../../starlink-2033-reentry-illustration.png';
 import geopoliticsIllustration from '../../../starlink-geopolitics-illustration.png';
+import panettaStarlinkIllustration from '../../../thehill-starlink-panetta-illustration.png';
 
 const articles = [
+  {
+    slug: 'musk-panetta-starlink-congress-inquiry',
+    title: 'Musk calls Panetta a traitor as Congress seeks Starlink answers',
+    category: 'News',
+    description: 'A public clash between Elon Musk and Representative Jimmy Panetta brought fresh attention to congressional calls for answers about Starlink service restrictions in Ukraine.',
+    sources: [
+      { title: 'The Hill: Elon Musk, Jimmy Panetta and Starlink', url: 'https://thehill.com/policy/defense/6301959-elon-musk-jimmy-panetta-traitor-starlink/' },
+      { title: 'Associated Press: SpaceX explains speed restrictions for Ukraine', url: 'https://apnews.com/article/5a5add1d3a101667fc9902d5eb0c78d6' },
+      { title: 'Axios: SpaceX acknowledges throttling Starlink in Ukraine', url: 'https://www.axios.com/2026/12/24/spacex-admits-throttling-ukraine-starlink' },
+    ],
+    paragraphSources: [[1], [1, 2, 3], [1, 2, 3]],
+    published: '2026-12-27T16:22:00Z',
+    date: 'December 27, 2026 · 16:22 UTC',
+    image: panettaStarlinkIllustration.src,
+    imageAlt: 'Editorial illustration of a satellite, a Starlink-style dish and the US Capitol above Earth',
+    sections: [
+      {
+        heading: 'A personal exchange grows out of a policy dispute',
+        paragraphs: [
+          'The Hill reports that Elon Musk called Representative Jimmy Panetta a “traitor” during a public exchange about Starlink and Ukraine. Panetta had been among lawmakers pressing for answers about SpaceX’s handling of service restrictions, turning a technical and policy dispute into a pointed political confrontation.',
+          'The underlying questions concern how and why access was limited, what Ukrainian officials were told, and what role government direction or oversight may have played. SpaceX has said it imposed speed limits after identifying unauthorized use of the network in drone operations. Ukrainian accounts have challenged aspects of the company’s explanation and said they received no advance notice of the restrictions.',
+          'The competing statements do not, on their own, settle what happened or who authorized each decision. The dispute highlights how reliance on privately operated satellite communications can create difficult questions about transparency, military use and public accountability during a conflict.'
+        ]
+      },
+      {
+        heading: 'What remains to be clarified',
+        paragraphs: [
+          'Congressional scrutiny could help establish the timeline of the restrictions, the communications between SpaceX and government officials, and how service limits affected users in Ukraine. Any conclusions should distinguish commercial Starlink service from Starshield and rely on documented records and testimony rather than claims made in a social-media exchange.',
+          'For now, the public record includes differing accounts from SpaceX, Ukrainian officials and lawmakers. Further reporting or an official review may clarify the decisions and their operational effects.'
+        ]
+      }
+    ]
+  },
   {
     slug: 'starlink-wartime-role-iran-ukraine',
     title: 'Starlink’s wartime role: Iran and Ukraine raise different questions',
@@ -298,6 +332,7 @@ const latestArticles = [...articles]
 
 export function getStaticPaths() {
   return [
+    'musk-panetta-starlink-congress-inquiry',
     'starlink-wartime-role-iran-ukraine',
     'starlink-2033-reentry-forecast-update',
     'starlink-launch-vandenberg-ukraine-dispute',

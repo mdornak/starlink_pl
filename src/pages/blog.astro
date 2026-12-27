@@ -6,6 +6,7 @@ import ukraineStarlinkImage from '../../ukraine-starlink-investigation.png';
 import vandenbergLaunchImage from '../../vandenberg-starlink-launch.png';
 import reentryIllustration from '../../starlink-2033-reentry-illustration.png';
 import geopoliticsIllustration from '../../starlink-geopolitics-illustration.png';
+import panettaStarlinkIllustration from '../../thehill-starlink-panetta-illustration.png';
 import { getCanonicalUrl } from '../utils/canonical';
 
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
@@ -13,6 +14,17 @@ const description = 'Starlink news, satellite internet guides and practical tips
 const socialImage = new URL(blogBackground.src, Astro.site ?? Astro.url).href;
 
 const articles = [
+  {
+    id: 'musk-panetta-starlink-congress-inquiry',
+    date: 'December 27, 2026 · 16:22 UTC',
+    published: '2026-12-27T16:22:00Z',
+    category: 'News',
+    title: 'Musk calls Panetta a traitor as Congress seeks Starlink answers',
+    excerpt: 'A dispute over Starlink service in Ukraine widened after Representative Jimmy Panetta called for scrutiny and Elon Musk attacked him publicly.',
+    image: panettaStarlinkIllustration.src,
+    alt: 'Editorial illustration of a satellite, a Starlink-style dish and the US Capitol above Earth',
+    body: 'The exchange adds a political dimension to questions about how SpaceX restricted satellite connectivity in Ukraine, what notice Kyiv received and how public officials should review the decisions.',
+  },
   {
     id: 'starlink-wartime-role-iran-ukraine',
     date: 'December 27, 2026 · 12:41 UTC',
