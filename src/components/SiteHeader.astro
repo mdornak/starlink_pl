@@ -18,6 +18,11 @@ import '../styles/site-header.css';
   </nav>
 </header>
 
+<div class="scroll-header" data-scroll-header aria-hidden="true">
+  <a class="scroll-header-brand" href="/" tabindex="-1">Starlink</a>
+  <a class="scroll-header-cta" href={affiliateUrl} rel="sponsored" tabindex="-1">Free Bonus</a>
+</div>
+
 <div class="mobile-menu" id="mobile-menu" hidden>
   <div class="mobile-menu-topbar">
     <button class="mobile-menu-close" type="button" aria-label="Close menu">
@@ -37,6 +42,23 @@ import '../styles/site-header.css';
   const menuToggle = document.querySelector<HTMLButtonElement>('.mobile-menu-toggle');
   const mobileMenu = document.querySelector<HTMLDivElement>('#mobile-menu');
   const menuClose = document.querySelector<HTMLButtonElement>('.mobile-menu-close');
+  const scrollHeader = document.querySelector<HTMLDivElement>('[data-scroll-header]');
+  const scrollHeaderLinks = scrollHeader?.querySelectorAll<HTMLAnchorElement>('a');
+
+  if (scrollHeader && scrollHeader.parentElement !== document.body) {
+    document.body.append(scrollHeader);
+  }
+
+  const updateScrollHeader = () => {
+    if (!scrollHeader) return;
+    const isVisible = window.scrollY > 40 && (!mobileMenu || mobileMenu.hidden);
+    scrollHeader.classList.toggle('is-visible', isVisible);
+    scrollHeader.setAttribute('aria-hidden', String(!isVisible));
+    scrollHeaderLinks?.forEach((link) => link.tabIndex = isVisible ? 0 : -1);
+  };
+
+  window.addEventListener('scroll', updateScrollHeader, { passive: true });
+  updateScrollHeader();
 
   if (mobileMenu && mobileMenu.parentElement !== document.body) {
     document.body.append(mobileMenu);
@@ -47,6 +69,7 @@ import '../styles/site-header.css';
     mobileMenu.hidden = !isOpen;
     menuToggle.setAttribute('aria-expanded', String(isOpen));
     document.body.classList.toggle('menu-open', isOpen);
+    updateScrollHeader();
     if (isOpen) menuClose?.focus();
     else menuToggle.focus();
   };
