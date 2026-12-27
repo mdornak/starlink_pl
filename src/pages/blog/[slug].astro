@@ -7,6 +7,43 @@ import vandenbergLaunchImage from '../../../vandenberg-starlink-launch.png';
 
 const articles = [
   {
+    slug: 'starlink-2033-reentry-forecast-update',
+    title: 'Starlink-2033 reentry estimate moves 4.5 hours earlier',
+    category: 'Space safety',
+    description: 'KeepTrack’s December 26 update revised one satellite’s predicted reentry time and explains why overlapping forecast windows cannot establish which spacecraft will return first.',
+    sources: [
+      { title: 'KeepTrack: Starlink Group 15-21 Launch Now Targets 20:00 UTC', url: 'https://keeptrack.space/x-report/spacex-brief-2026-12-26' },
+    ],
+    paragraphSources: [[1], [1], [1], [1], [1], [1]],
+    published: '2026-12-27',
+    date: 'December 27, 2026',
+    image: vandenbergLaunchImage.src,
+    imageAlt: 'Concept illustration of Starlink satellites above a Falcon 9 launch site',
+    sections: [
+      {
+        heading: 'A forecast changed for one satellite',
+        paragraphs: [
+          'KeepTrack’s December 26 report compared reentry estimates for six Starlink satellites. The only one with a newly issued forecast was STARLINK-2033; the other five entries repeated estimates from the previous report.',
+          'The nominal reentry estimate for STARLINK-2033 moved from December 28 at 03:58 UTC to December 27 at 23:28 UTC, a shift 4.5 hours earlier. The newer bulletin gives an uncertainty of plus or minus 10 hours, compared with plus or minus 19 hours in the earlier estimate.'
+        ]
+      },
+      {
+        heading: 'Overlapping windows leave the order uncertain',
+        paragraphs: [
+          'The updated time does not establish when the satellite will reenter. KeepTrack notes that STARLINK-2033’s forecast window overlaps the window for STARLINK-31271, whose nominal estimate is December 27 at 21:46 UTC with a plus or minus 22-hour uncertainty.',
+          'Because those ranges overlap, either spacecraft could reenter first. The listed times are predictions with uncertainty, not confirmed schedules.'
+        ]
+      },
+      {
+        heading: 'A launch target is not a launch confirmation',
+        paragraphs: [
+          'The same report listed Falcon 9 mission Starlink Group 15-21 as targeting December 26 at 20:00 UTC, revised from 19:18 UTC. KeepTrack attributed that target to a Launch Library 2 update and labelled the mission “Go for Launch”; those details described a plan at the time of the report, not proof of liftoff.',
+          'KeepTrack also cautioned that some constellation totals in the edition were carried over from an earlier data update. Its comparison found 24 identifiers in the newer catalog that were absent from the previous one, but the report explicitly says catalog additions are not a launch count.'
+        ]
+      }
+    ]
+  },
+  {
     slug: 'starlink-launch-vandenberg-ukraine-dispute',
     title: '27 Starlink satellites launch from Vandenberg amid Ukraine dispute',
     category: 'Spaceflight',
@@ -222,6 +259,7 @@ const latestArticles = [...articles]
 
 export function getStaticPaths() {
   return [
+    'starlink-2033-reentry-forecast-update',
     'starlink-launch-vandenberg-ukraine-dispute',
     'ukraine-starlink-terminals-russia',
     'satellite-internet-safety',
