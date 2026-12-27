@@ -185,7 +185,7 @@ const { extended = false, useTravelImages = false, heading = 'Fast, affordable i
     </style>
 
 <div class:list={['hero-wrap', { 'hero-wrap--extended': extended, 'hero-wrap--landing': !extended }]} id="top">
-      <canvas class="snowfall" aria-hidden="true"></canvas>
+      {extended && <canvas class="snowfall" aria-hidden="true"></canvas>}
       <div class="nebula-flow" aria-hidden="true"></div>
       <div class="gray-nebula" aria-hidden="true"></div>
       <SiteHeader />
