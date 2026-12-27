@@ -51,7 +51,7 @@ import '../styles/site-header.css';
 
   const updateScrollHeader = () => {
     if (!scrollHeader) return;
-    const isVisible = window.scrollY > 100 && (!mobileMenu || mobileMenu.hidden);
+    const isVisible = window.scrollY > 300 && (!mobileMenu || mobileMenu.hidden);
     scrollHeader.classList.toggle('is-visible', isVisible);
     scrollHeader.setAttribute('aria-hidden', String(!isVisible));
     scrollHeaderLinks?.forEach((link) => link.tabIndex = isVisible ? 0 : -1);
