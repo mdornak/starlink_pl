@@ -68,7 +68,7 @@
   justify-content: space-between;
   gap: 18px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 10px;
   background: rgba(35,37,41,.66);
   color: #f7f8fb;
   box-shadow: 0 8px 30px rgba(0,0,0,.2);
@@ -139,7 +139,7 @@
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  .scroll-header { width: calc(100% - 56px); min-height: 62px; padding: 7px 8px 7px 16px; border-radius: 11px; }
+  .scroll-header { width: calc(100% - 56px); min-height: 62px; padding: 7px 8px 7px 16px; border-radius: 9px; }
   .scroll-header-brand { font-size: 18px; }
   .scroll-header-cta { min-height: 38px; padding: 0 16px; font-size: 12px; }
   .site-header .mobile-menu-toggle span {
