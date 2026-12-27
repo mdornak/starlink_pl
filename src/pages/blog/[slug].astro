@@ -7,8 +7,42 @@ import vandenbergLaunchImage from '../../../vandenberg-starlink-launch.png';
 import reentryIllustration from '../../../starlink-2033-reentry-illustration.png';
 import geopoliticsIllustration from '../../../starlink-geopolitics-illustration.png';
 import panettaStarlinkIllustration from '../../../thehill-starlink-panetta-illustration.png';
+import baBbcNewsIllustration from '../../../ba-bbc-news-starlink-flight.png';
 
 const articles = [
+  {
+    slug: 'british-airways-bbc-news-starlink-flights',
+    title: 'British Airways trials live BBC News on Starlink flights',
+    category: 'Aviation',
+    description: 'British Airways and BBC Studios are testing live BBC News streaming on passengers’ personal devices aboard selected Starlink-equipped aircraft from December 18, 2026, through January 29, 2027.',
+    sources: [
+      { title: 'APEX: British Airways & BBC Studios Bring Live BBC News to Starlink Flights', url: 'https://apex.aero/articles/british-airways-bbc-studios-bring-live-bbc-news-to-starlink-flights/' },
+      { title: 'British Airways: Christmas onboard and live BBC News trial', url: 'https://mediacentre.britishairways.com/news/23122026/british-airways-hits-the-high-notes-this-christmas-as-brit-school-students-spread-festive-cheer-at-london-gatwick' },
+      { title: 'British Airways: Wi-Fi powered by Starlink', url: 'https://www.britishairways.com/content/information/entertainment/wifi-on-board/starlink' },
+    ],
+    paragraphSources: [[1, 2], [1, 2], [1], [1, 2, 3]],
+    published: '2026-12-27T22:43:55Z',
+    date: 'December 27, 2026 · 22:43 UTC',
+    image: baBbcNewsIllustration.src,
+    imageAlt: 'Passenger watching an abstract live news broadcast on a tablet aboard an aircraft connected by satellite',
+    sections: [
+      {
+        heading: 'Live news comes to passengers’ own devices',
+        paragraphs: [
+          'British Airways and BBC Studios have started a six-week trial of live BBC News streaming on selected Starlink-equipped aircraft. Passengers can watch on their own phones, tablets or laptops while connected to the aircraft’s onboard Wi-Fi.',
+          'The trial began on December 18, 2026, and is scheduled to run through January 29, 2027. British Airways says the stream is available on selected connected aircraft, so availability may depend on the aircraft operating a particular flight.',
+          'The partners have not announced that the trial includes seatback screens, casting, viewing totals or commercial results. The announced offer is specifically for personal devices.'
+        ]
+      },
+      {
+        heading: 'A new use for onboard connectivity',
+        paragraphs: [
+          'The trial pairs live television with the aircraft’s satellite internet connection, giving passengers access to current news while travelling. British Airways says Starlink Wi-Fi is complimentary in every cabin for members of The British Airways Club and eligible partner frequent flyer programmes; passengers need to sign in to use the service.',
+          'The six-week test will give the partners an opportunity to assess the experience in flight. No viewing figures or results have been published, so it is too early to say how widely passengers will use the live channel or whether the trial will lead to a broader rollout.'
+        ]
+      }
+    ]
+  },
   {
     slug: 'musk-panetta-starlink-congress-inquiry',
     title: 'Musk calls Panetta a traitor as Congress seeks Starlink answers',
@@ -332,6 +366,7 @@ const latestArticles = [...articles]
 
 export function getStaticPaths() {
   return [
+    'british-airways-bbc-news-starlink-flights',
     'musk-panetta-starlink-congress-inquiry',
     'starlink-wartime-role-iran-ukraine',
     'starlink-2033-reentry-forecast-update',

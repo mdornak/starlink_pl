@@ -7,6 +7,7 @@ import vandenbergLaunchImage from '../../vandenberg-starlink-launch.png';
 import reentryIllustration from '../../starlink-2033-reentry-illustration.png';
 import geopoliticsIllustration from '../../starlink-geopolitics-illustration.png';
 import panettaStarlinkIllustration from '../../thehill-starlink-panetta-illustration.png';
+import baBbcNewsIllustration from '../../ba-bbc-news-starlink-flight.png';
 import { getCanonicalUrl } from '../utils/canonical';
 
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
@@ -14,6 +15,17 @@ const description = 'Starlink news, satellite internet guides and practical tips
 const socialImage = new URL(blogBackground.src, Astro.site ?? Astro.url).href;
 
 const articles = [
+  {
+    id: 'british-airways-bbc-news-starlink-flights',
+    date: 'December 27, 2026 · 22:43 UTC',
+    published: '2026-12-27T22:43:55Z',
+    category: 'Aviation',
+    title: 'British Airways trials live BBC News on Starlink flights',
+    excerpt: 'A six-week trial lets passengers on selected Starlink-equipped British Airways aircraft stream live BBC News on their personal devices.',
+    image: baBbcNewsIllustration.src,
+    alt: 'Passenger watching an abstract live news broadcast on a tablet aboard an aircraft connected by satellite',
+    body: 'The trial runs from December 18, 2026, through January 29, 2027. British Airways and BBC Studios say passengers can watch on their own devices; they have not announced seatback-screen access or viewing figures.',
+  },
   {
     id: 'musk-panetta-starlink-congress-inquiry',
     date: 'December 27, 2026 · 16:22 UTC',
