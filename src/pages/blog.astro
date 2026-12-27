@@ -4,6 +4,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import blogBackground from '../../blog_landing_page.webp';
 import ukraineStarlinkImage from '../../ukraine-starlink-investigation.png';
 import vandenbergLaunchImage from '../../vandenberg-starlink-launch.png';
+import reentryIllustration from '../../starlink-2033-reentry-illustration.png';
 import { getCanonicalUrl } from '../utils/canonical';
 
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
@@ -17,8 +18,8 @@ const articles = [
     category: 'Space safety',
     title: 'Starlink-2033 reentry estimate moves 4.5 hours earlier',
     excerpt: 'KeepTrack’s December 26 update revised one satellite’s predicted reentry time and explains why overlapping forecast windows cannot establish which spacecraft will return first.',
-    image: vandenbergLaunchImage.src,
-    alt: 'Concept illustration of Starlink satellites above a Falcon 9 launch site',
+    image: reentryIllustration.src,
+    alt: 'Concept illustration of a satellite above Earth during atmospheric reentry',
     body: 'The forecast for STARLINK-2033 shifted from December 28 at 03:58 UTC to December 27 at 23:28 UTC, with the uncertainty narrowing from ±19 hours to ±10 hours. KeepTrack notes that the updated window overlaps another satellite’s forecast, so the nominal times do not determine which spacecraft will reenter first.',
   },
   {
