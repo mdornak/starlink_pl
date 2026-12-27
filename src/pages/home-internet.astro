@@ -1,17 +1,10 @@
 ---
-import LandingHero from '../../components/LandingHero.astro';
-import SiteFooter from '../../components/SiteFooter.astro';
-import heroImage from '../../../maindiv.webp';
-import { getCanonicalUrl } from '../../utils/canonical';
+import LandingHero from '../components/LandingHero.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import heroImage from '../../maindiv.webp';
+import { getCanonicalUrl } from '../utils/canonical';
 
-export function getStaticPaths() {
-  const paths = [
-    { slug: 'home-internet', name: 'Home Internet', description: 'High-speed internet for your home.' },
-  ];
-  return paths.map((useCase) => ({ params: { slug: useCase.slug }, props: { useCase } }));
-}
-
-const { useCase } = Astro.props;
+const useCase = { slug: 'home-internet', name: 'Home Internet', description: 'High-speed internet for your home.' };
 const affiliateUrl = 'https://www.starlink.com/';
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
 const description = `${useCase.name}: ${useCase.description} Explore Starlink internet options and check availability.`;
