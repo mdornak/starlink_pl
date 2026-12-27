@@ -3,8 +3,46 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { getCanonicalUrl } from '../../utils/canonical';
 import ukraineStarlinkImage from '../../../ukraine-starlink-investigation.png';
+import vandenbergLaunchImage from '../../../vandenberg-starlink-launch.png';
 
 const articles = [
+  {
+    slug: 'starlink-launch-vandenberg-ukraine-dispute',
+    title: '27 Starlink satellites launch from Vandenberg amid Ukraine dispute',
+    category: 'Spaceflight',
+    description: 'A Falcon 9 delivered 27 Starlink satellites to orbit after a three-day delay, as debate continued over service restrictions in Ukraine.',
+    sources: [
+      { title: 'Noozhawk: Set of Starlink Satellites Arrives in Space from Vandenberg Amid Spat Over Ukraine', url: 'https://www.noozhawk.com/set-of-starlink-satellites-arrives-in-space-from-vandenberg-amid-spat-over-ukraine/' },
+    ],
+    paragraphSources: [[1], [1], [1], [1], [1], [1]],
+    published: '2026-12-26',
+    date: 'December 26, 2026',
+    image: vandenbergLaunchImage.src,
+    imageAlt: 'Concept illustration of a rocket launching Starlink satellites from the California coast',
+    sections: [
+      {
+        heading: 'Falcon 9 launches from Vandenberg',
+        paragraphs: [
+          'A SpaceX Falcon 9 rocket lifted off from Space Launch Complex 4 at Vandenberg Space Force Base on the afternoon of December 26. The launch followed a three-day delay after an aircraft entered a temporary flight-restriction area during an earlier attempt.',
+          'About an hour after liftoff, 27 Starlink satellites separated from the rocket as planned, according to the report. The mission resumed Starlink deployments from Vandenberg after the previous such launch on October 30.'
+        ]
+      },
+      {
+        heading: 'The launch comes amid debate over Ukraine',
+        paragraphs: [
+          'The launch took place while SpaceX’s service in Ukraine was the subject of a public dispute. In a statement cited by Noozhawk, SpaceX said its commercial Starlink service is intended for peaceful use and described changes it made after learning of reported use in drone operations.',
+          'SpaceX said it introduced speed limits in October, including a default limit of 80 miles per hour and lower limits on civilian lines. The company said it later lifted the broader limit to protect civilians, while retaining restrictions in Russian-controlled areas.'
+        ]
+      },
+      {
+        heading: 'Calls for review and further launches',
+        paragraphs: [
+          'U.S. Representative Jimmy Panetta said he joined lawmakers calling for an investigation into the service changes. Elon Musk publicly criticized Panetta’s comments, adding to the dispute over how the service was restricted and communicated to Ukraine.',
+          'Noozhawk also reported another Vandenberg mission planned for the end of 2026 and a Starlink launch tentatively targeted for January 2, 2027. Those dates were plans at the time of publication and could change.'
+        ]
+      }
+    ]
+  },
   {
     slug: 'ukraine-starlink-terminals-russia',
     title: 'Ukraine detains worker over Starlink registrations linked to Russia',
@@ -184,6 +222,7 @@ const latestArticles = [...articles]
 
 export function getStaticPaths() {
   return [
+    'starlink-launch-vandenberg-ukraine-dispute',
     'ukraine-starlink-terminals-russia',
     'satellite-internet-safety',
     'dish-placement',

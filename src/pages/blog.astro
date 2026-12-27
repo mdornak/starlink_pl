@@ -3,6 +3,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import blogBackground from '../../blog_landing_page.webp';
 import ukraineStarlinkImage from '../../ukraine-starlink-investigation.png';
+import vandenbergLaunchImage from '../../vandenberg-starlink-launch.png';
 import { getCanonicalUrl } from '../utils/canonical';
 
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
@@ -10,6 +11,16 @@ const description = 'Starlink news, satellite internet guides and practical tips
 const socialImage = new URL(blogBackground.src, Astro.site ?? Astro.url).href;
 
 const articles = [
+  {
+    id: 'starlink-launch-vandenberg-ukraine-dispute',
+    date: 'December 26, 2026',
+    category: 'Spaceflight',
+    title: '27 Starlink satellites launch from Vandenberg amid Ukraine dispute',
+    excerpt: 'A Falcon 9 delivered 27 Starlink satellites to orbit after a three-day delay, as debate continued over service restrictions in Ukraine.',
+    image: vandenbergLaunchImage.src,
+    alt: 'Concept illustration of a rocket launching Starlink satellites from the California coast',
+    body: 'A Falcon 9 lifted off from Vandenberg Space Force Base on December 26 and deployed 27 Starlink satellites about an hour later. The launch came during a public dispute over SpaceX’s changes to Starlink service in Ukraine, including criticism from U.S. lawmakers and a response from Elon Musk.',
+  },
   {
     id: 'ukraine-starlink-terminals-russia',
     date: 'December 26, 2026',
