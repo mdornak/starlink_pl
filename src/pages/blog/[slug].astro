@@ -5,8 +5,46 @@ import { getCanonicalUrl } from '../../utils/canonical';
 import ukraineStarlinkImage from '../../../ukraine-starlink-investigation.png';
 import vandenbergLaunchImage from '../../../vandenberg-starlink-launch.png';
 import reentryIllustration from '../../../starlink-2033-reentry-illustration.png';
+import geopoliticsIllustration from '../../../starlink-geopolitics-illustration.png';
 
 const articles = [
+  {
+    slug: 'starlink-wartime-role-iran-ukraine',
+    title: 'Starlink’s wartime role: Iran and Ukraine raise different questions',
+    category: 'Analysis',
+    description: 'A DD News analysis contrasts Iran’s efforts to restrict satellite internet with Ukraine’s reliance on communications infrastructure operated by a private company.',
+    sources: [
+      { title: 'DD News: Starlink: A tool of war?', url: 'https://ddnews.gov.in/en/starlink-a-tool-of-war/' },
+    ],
+    paragraphSources: [[1], [1], [1], [1], [1], [1]],
+    published: '2026-12-27T12:41:16Z',
+    date: 'December 27, 2026 · 12:41 UTC',
+    image: geopoliticsIllustration.src,
+    imageAlt: 'Concept illustration of a communications satellite linking a city to the internet',
+    sections: [
+      {
+        heading: 'One network, two different political contexts',
+        paragraphs: [
+          'A DD News analysis published on October 18, 2026, looked at Starlink through events in Iran and Ukraine. It describes two distinct issues: a government’s attempt to control access to satellite internet, and a country’s dependence on privately operated communications during a war.',
+          'The situations are not interchangeable. The article presents Iran’s restrictions as a response to a network that can bypass state-controlled internet gateways, while its Ukraine discussion focuses on limits affecting military-oriented connectivity.'
+        ]
+      },
+      {
+        heading: 'Iran’s effort to restrict satellite access',
+        paragraphs: [
+          'The report says an Iranian official characterized Starlink as a security threat, arguing that satellite connectivity could support communications and intelligence activities. DD News also describes reported jamming, GPS interference and enforcement against unauthorised terminals; those details are claims reported by the outlet, not independent measurements in this article.',
+          'Because satellite internet can operate outside a country’s conventional telecommunications gateways, authorities may see it as harder to filter or shut down. For residents, the same independence can provide a way to reach information during restrictions, while also exposing users to legal and personal risks.'
+        ]
+      },
+      {
+        heading: 'Ukraine’s reliance on privately operated connectivity',
+        paragraphs: [
+          'For Ukraine, the DD News piece discusses reports of speed limits affecting military-focused Starshield connections and the resulting concern about interruptions during operations. Ukrainian officials criticized the limits, while Elon Musk said the restrictions followed U.S. government and military directives, according to the article.',
+          'The distinction between commercial Starlink and government-focused Starshield matters. The wider question raised by the analysis is how countries can maintain dependable communications when an essential network is operated by a private company and access decisions depend on contracts and policy.'
+        ]
+      }
+    ]
+  },
   {
     slug: 'starlink-2033-reentry-forecast-update',
     title: 'Starlink-2033 reentry estimate moves 4.5 hours earlier',
@@ -53,8 +91,8 @@ const articles = [
       { title: 'Noozhawk: Set of Starlink Satellites Arrives in Space from Vandenberg Amid Spat Over Ukraine', url: 'https://www.noozhawk.com/set-of-starlink-satellites-arrives-in-space-from-vandenberg-amid-spat-over-ukraine/' },
     ],
     paragraphSources: [[1], [1], [1], [1], [1], [1]],
-    published: '2026-12-27',
-    date: 'December 27, 2026',
+    published: '2026-12-27T03:29:00Z',
+    date: 'December 27, 2026 · 03:29 UTC',
     image: vandenbergLaunchImage.src,
     imageAlt: 'Concept illustration of a rocket launching Starlink satellites from the California coast',
     sections: [
@@ -260,6 +298,7 @@ const latestArticles = [...articles]
 
 export function getStaticPaths() {
   return [
+    'starlink-wartime-role-iran-ukraine',
     'starlink-2033-reentry-forecast-update',
     'starlink-launch-vandenberg-ukraine-dispute',
     'ukraine-starlink-terminals-russia',

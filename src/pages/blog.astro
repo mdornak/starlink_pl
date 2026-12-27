@@ -5,6 +5,7 @@ import blogBackground from '../../blog_landing_page.webp';
 import ukraineStarlinkImage from '../../ukraine-starlink-investigation.png';
 import vandenbergLaunchImage from '../../vandenberg-starlink-launch.png';
 import reentryIllustration from '../../starlink-2033-reentry-illustration.png';
+import geopoliticsIllustration from '../../starlink-geopolitics-illustration.png';
 import { getCanonicalUrl } from '../utils/canonical';
 
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
@@ -12,6 +13,17 @@ const description = 'Starlink news, satellite internet guides and practical tips
 const socialImage = new URL(blogBackground.src, Astro.site ?? Astro.url).href;
 
 const articles = [
+  {
+    id: 'starlink-wartime-role-iran-ukraine',
+    date: 'December 27, 2026 · 12:41 UTC',
+    published: '2026-12-27T12:41:16Z',
+    category: 'Analysis',
+    title: 'Starlink’s wartime role: Iran and Ukraine raise different questions',
+    excerpt: 'A DD News analysis contrasts Iran’s efforts to restrict satellite internet with Ukraine’s reliance on communications infrastructure operated by a private company.',
+    image: geopoliticsIllustration.src,
+    alt: 'Concept illustration of a communications satellite linking a city to the internet',
+    body: 'A DD News analysis published on October 18, 2026, examined Starlink’s role in two very different settings. In Iran, officials described the network as a security threat and sought to restrict access; in Ukraine, debate centred on the consequences of service limits for military communications.',
+  },
   {
     id: 'starlink-2033-reentry-forecast-update',
     date: 'December 27, 2026',
@@ -24,7 +36,8 @@ const articles = [
   },
   {
     id: 'starlink-launch-vandenberg-ukraine-dispute',
-    date: 'December 27, 2026',
+    date: 'December 27, 2026 · 03:29 UTC',
+    published: '2026-12-27T03:29:00Z',
     category: 'Spaceflight',
     title: '27 Starlink satellites launch from Vandenberg amid Ukraine dispute',
     excerpt: 'A Falcon 9 delivered 27 Starlink satellites to orbit after a three-day delay, as debate continued over service restrictions in Ukraine.',
@@ -164,7 +177,7 @@ const articles = [
             <div class="story-copy">
               <h2>{article.title}</h2>
               <p class="story-excerpt">{article.excerpt}</p>
-              <time class="story-date">{article.date}</time>
+              <time class="story-date" datetime={article.published}>{article.date}</time>
               <p>{article.body}</p>
               <a class="read-link" href={`/blog/${article.id}`}>Read more</a>
             </div>
