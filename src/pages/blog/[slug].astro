@@ -13,6 +13,38 @@ import gulfstreamMaintenanceIllustration from '../../../gulfstream-starlink-main
 
 const articles = [
   {
+    slug: 'falcon-9-starlink-launches-resume-december-2026',
+    title: 'Falcon 9 resumes dedicated Starlink launches after 57-day gap',
+    category: 'Spaceflight',
+    description: 'SpaceX launched 27 Starlink satellites from Vandenberg on December 26, 2026, ending a 57-day gap between dedicated Falcon 9 Starlink missions after several delays.',
+    sources: [
+      { title: 'Drive Tesla Canada: SpaceX Resumes Falcon 9 Starlink Launches After 57-Day Gap', url: 'https://driveteslacanada.ca/news/spacex-resumes-falcon-9-starlink-launches/' },
+      { title: 'Spaceflight Now: Falcon 9 launches 27 Starlink satellites from the West Coast after delays', url: 'https://spaceflightnow.com/2026/12/26/live-coverage-falcon-9-to-launch-27-starlink-satellites-from-the-west-coast-after-delays/' },
+      { title: 'SpaceX: Starlink launch mission', url: 'https://www.spacex.com/launches/sl-15-21' },
+    ],
+    paragraphSources: [[1, 2], [1, 2], [2], [1, 2]],
+    published: '2026-12-28T11:53:00Z',
+    date: 'December 28, 2026 · 11:53 UTC',
+    image: vandenbergLaunchImage.src,
+    imageAlt: 'Illustration of a Falcon 9 launching Starlink satellites from the California coast',
+    sections: [
+      {
+        heading: 'Falcon 9 returns to dedicated Starlink missions',
+        paragraphs: [
+          'A Falcon 9 lifted off from Vandenberg Space Force Base in California on December 26, carrying 27 Starlink satellites to low Earth orbit. Drive Tesla Canada described the flight as the first dedicated Falcon 9 Starlink mission in 57 days.',
+          'The launch followed several delays. Rough Pacific seas first affected recovery-ship positioning; another attempt was stopped during the final countdown after an aircraft entered the launch danger area. A scheduled holiday pause at Vandenberg added to the wait.'
+        ]
+      },
+      {
+        heading: 'A gap in Falcon 9 Starlink flights, not in constellation launches',
+        paragraphs: [
+          'The first-stage booster landed on a recovery droneship about eight and a half minutes after liftoff. SpaceX later confirmed that all 27 satellites had deployed, according to the cited launch coverage.',
+          'The 57-day interval referred to dedicated Falcon 9 missions carrying Starlink satellites. Falcon 9 continued flying other commercial and government payloads during that period, while Starship launched 50 next-generation Starlink V3 satellites across two flights, according to Drive Tesla Canada and Spaceflight Now.'
+        ]
+      }
+    ]
+  },
+  {
     slug: 'planning-starlink-gulfstream-maintenance',
     title: 'Planning Starlink installation alongside Gulfstream maintenance',
     category: 'Aviation',
@@ -429,6 +461,7 @@ const latestArticles = [...articles]
 
 export function getStaticPaths() {
   return [
+    'falcon-9-starlink-launches-resume-december-2026',
     'planning-starlink-gulfstream-maintenance',
     'kazakhstan-villages-switch-starlink',
     'british-airways-bbc-news-starlink-flights',
