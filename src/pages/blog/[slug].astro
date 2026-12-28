@@ -8,8 +8,40 @@ import reentryIllustration from '../../../starlink-2033-reentry-illustration.png
 import geopoliticsIllustration from '../../../starlink-geopolitics-illustration.png';
 import panettaStarlinkIllustration from '../../../thehill-starlink-panetta-illustration.png';
 import baBbcNewsIllustration from '../../../ba-bbc-news-starlink-flight.png';
+import kazakhstanStarlinkIllustration from '../../../kazakhstan-villages-starlink-illustration.png';
 
 const articles = [
+  {
+    slug: 'kazakhstan-villages-switch-starlink',
+    title: 'Kazakhstan moves 176 remote villages from KazSat to Starlink',
+    category: 'Connectivity',
+    description: 'Kazakhstan’s digital development ministry says 176 remote villages switched from KazSat satellite internet to Starlink in 2026, with 32 more connected through OneWeb.',
+    sources: [
+      { title: 'International Business Times: Kazakhstan villages switch to Starlink', url: 'https://mx.ibtimes.com/kazakhstan-villages-switch-starlink-9189' },
+      { title: 'Kazakhstan Ministry of Digital Development: 2026 rural internet rollout results', url: 'https://www.gov.kz/org/maidd/press/news/details/1355541?lang=ru' },
+    ],
+    paragraphSources: [[1, 2], [2], [2], [2]],
+    published: '2026-12-28T07:26:00Z',
+    date: 'December 28, 2026 · 07:26 UTC',
+    image: kazakhstanStarlinkIllustration.src,
+    imageAlt: 'Satellite dish connecting a rural settlement on the Kazakhstan steppe at dusk',
+    sections: [
+      {
+        heading: 'Remote communities move to low Earth orbit internet',
+        paragraphs: [
+          'Kazakhstan’s 2026 rural connectivity programme included switching 176 remote villages from KazSat satellite internet to Starlink, according to the country’s Ministry of Digital Development. The ministry also reported that 32 villages connected through OneWeb.',
+          'Together, these deployments brought satellite internet to 361 villages under the programme, the ministry said. The figure covers the programme’s satellite-connected settlements and sits alongside broader fibre, mobile and other connectivity work across the country.'
+        ]
+      },
+      {
+        heading: 'Part of a wider rural connectivity effort',
+        paragraphs: [
+          'The ministry’s year-end account describes a mixed infrastructure landscape: fibre reaches many rural settlements, while satellite service and other technologies are used where distance or terrain makes conventional networks harder to provide. It also says work is continuing to extend fibre and mobile coverage.',
+          'Moving a village to a different satellite provider does not by itself establish the service speed, price or availability at every home. The published figures describe village-level programme coverage; the ministry’s announcement does not provide household-by-household adoption or customer performance measurements.'
+        ]
+      }
+    ]
+  },
   {
     slug: 'british-airways-bbc-news-starlink-flights',
     title: 'British Airways trials live BBC News on Starlink flights',
@@ -366,6 +398,7 @@ const latestArticles = [...articles]
 
 export function getStaticPaths() {
   return [
+    'kazakhstan-villages-switch-starlink',
     'british-airways-bbc-news-starlink-flights',
     'musk-panetta-starlink-congress-inquiry',
     'starlink-wartime-role-iran-ukraine',

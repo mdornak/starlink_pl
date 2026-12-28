@@ -8,6 +8,7 @@ import reentryIllustration from '../../starlink-2033-reentry-illustration.png';
 import geopoliticsIllustration from '../../starlink-geopolitics-illustration.png';
 import panettaStarlinkIllustration from '../../thehill-starlink-panetta-illustration.png';
 import baBbcNewsIllustration from '../../ba-bbc-news-starlink-flight.png';
+import kazakhstanStarlinkIllustration from '../../kazakhstan-villages-starlink-illustration.png';
 import { getCanonicalUrl } from '../utils/canonical';
 
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
@@ -15,6 +16,17 @@ const description = 'Starlink news, satellite internet guides and practical tips
 const socialImage = new URL(blogBackground.src, Astro.site ?? Astro.url).href;
 
 const articles = [
+  {
+    id: 'kazakhstan-villages-switch-starlink',
+    date: 'December 28, 2026 · 07:26 UTC',
+    published: '2026-12-28T07:26:00Z',
+    category: 'Connectivity',
+    title: 'Kazakhstan moves 176 remote villages from KazSat to Starlink',
+    excerpt: 'Kazakhstan says 176 remote villages switched from KazSat satellite internet to Starlink in 2026 as the country expands rural connectivity.',
+    image: kazakhstanStarlinkIllustration.src,
+    alt: 'Satellite dish connecting a rural settlement on the Kazakhstan steppe at dusk',
+    body: 'The Ministry of Digital Development reported that 32 other villages connected through OneWeb. It said satellite internet under the programme reached 361 villages in total, while fibre and mobile network projects continued in parallel.',
+  },
   {
     id: 'british-airways-bbc-news-starlink-flights',
     date: 'December 27, 2026 · 22:43 UTC',
