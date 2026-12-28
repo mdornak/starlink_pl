@@ -12,6 +12,7 @@ import kazakhstanStarlinkIllustration from '../../kazakhstan-villages-starlink-i
 import gulfstreamMaintenanceIllustration from '../../gulfstream-starlink-maintenance-illustration.png';
 import spaceflightNowLaunchIllustration from '../../spaceflightnow-vandenberg-launch-illustration.png';
 import starlinkCapacityIllustration from '../../starlink-internet-network-capacity-illustration.png';
+import ukraineCongressIllustration from '../../starlink-internet-ukraine-congress-illustration.png';
 import { getCanonicalUrl } from '../utils/canonical';
 
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
@@ -19,6 +20,17 @@ const description = 'Starlink news, satellite internet guides and practical tips
 const socialImage = new URL(blogBackground.src, Astro.site ?? Astro.url).href;
 
 const articles = [
+  {
+    id: 'starlink-internet-ukraine-restrictions-congress',
+    date: 'December 28, 2026 · 19:46 UTC',
+    published: '2026-12-28T19:46:00Z',
+    category: 'Policy',
+    title: 'Starlink Internet Restrictions in Ukraine Prompt Calls for U.S. Answers',
+    excerpt: 'U.S. lawmakers are pressing SpaceX and the Pentagon for details on who authorized Starlink internet restrictions in Ukraine and what role officials played.',
+    image: ukraineCongressIllustration.src,
+    alt: 'Editorial illustration of satellite internet links over Ukraine with the U.S. Capitol in the background',
+    body: 'The questions followed SpaceX’s explanation that restrictions were tied to unauthorized drone use. A proposed accountability bill and calls for an inspector general review reflect wider concerns about private control of critical communications.',
+  },
   {
     id: 'starlink-internet-capacity-tops-900-tbps',
     date: 'December 28, 2026 · 19:34 UTC',

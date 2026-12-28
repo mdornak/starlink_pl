@@ -12,8 +12,48 @@ import kazakhstanStarlinkIllustration from '../../../kazakhstan-villages-starlin
 import gulfstreamMaintenanceIllustration from '../../../gulfstream-starlink-maintenance-illustration.png';
 import spaceflightNowLaunchIllustration from '../../../spaceflightnow-vandenberg-launch-illustration.png';
 import starlinkCapacityIllustration from '../../../starlink-internet-network-capacity-illustration.png';
+import ukraineCongressIllustration from '../../../starlink-internet-ukraine-congress-illustration.png';
 
 const articles = [
+  {
+    slug: 'starlink-internet-ukraine-restrictions-congress',
+    title: 'Starlink Internet Restrictions in Ukraine Prompt Calls for U.S. Answers',
+    category: 'Policy',
+    description: 'U.S. lawmakers are seeking answers about who authorized Starlink internet restrictions in Ukraine and whether government officials were involved, as SpaceX cites unauthorized drone use.',
+    sources: [
+      { title: 'Militarnyi: U.S. Lawmakers Demand Explanations From SpaceX Regarding Starlink Restrictions in Ukraine', url: 'https://militarnyi.com/en/news/us-lawmakers-demand-explanations-from-spacex-regarding-starlink-restrictions-in-ukraine/' },
+      { title: 'Associated Press: SpaceX explains satellite speed restrictions in Ukraine', url: 'https://apnews.com/article/5a5add1d3a101667fc9902d5eb0c78d6' },
+      { title: 'Axios: SpaceX acknowledges throttling Starlink in Ukraine', url: 'https://www.axios.com/2026/12/24/spacex-admits-throttling-ukraine-starlink' },
+    ],
+    paragraphSources: [[1], [1], [1, 2, 3], [1], [1], [1, 2, 3]],
+    published: '2026-12-28T19:46:00Z',
+    date: 'December 28, 2026 · 19:46 UTC',
+    image: ukraineCongressIllustration.src,
+    imageAlt: 'Editorial illustration of satellite internet links over Ukraine with the U.S. Capitol in the background',
+    sections: [
+      {
+        heading: 'Lawmakers want to know who made the call',
+        paragraphs: [
+          'U.S. lawmakers are demanding more information about restrictions on Starlink internet service in Ukraine. Their questions include who at SpaceX made the decision, what authority the company relied on, and whether U.S. officials played a role, according to Militarnyi’s account of reactions from Congress.',
+          'Senator Richard Blumenthal said key questions remained about the decision process and the limits of a private company’s authority over communications used in the conflict. Other lawmakers, including Senator Ruben Gallego and Representative Johnny Olszewski, publicly criticized SpaceX’s actions and called for further scrutiny.'
+        ]
+      },
+      {
+        heading: 'Oversight proposals predate the latest explanation',
+        paragraphs: [
+          'The debate did not begin with SpaceX’s December statement. Militarnyi reports that senators from both parties had asked the Pentagon inspector general in October to investigate disruptions affecting Starlink and Starshield in Ukraine and possible involvement by U.S. officials.',
+          'The outlet also reports that Representative Sam Liccardo and colleagues introduced the Ukraine Satellite Communications Accountability Act in December. As described in the report, the proposal would condition federal support for satellite operators that restrict service to Ukraine on an independent investigation. It is a proposal, not an enacted law.'
+        ]
+      },
+      {
+        heading: 'SpaceX cites unauthorized drone use',
+        paragraphs: [
+          'SpaceX’s December 23 explanation linked the restrictions to use of satellite connectivity on drones, which the company said was outside the service terms. The company’s account and statements from Ukrainian officials and U.S. lawmakers have differed on aspects of the restrictions and the notice given to Ukraine, as reported by the Associated Press and Axios.',
+          'The discussion also involves two distinct systems: commercial Starlink internet and the government-oriented Starshield service. Separating them matters when assessing contracts, military use and responsibility for decisions. The available public statements have not resolved every question raised by lawmakers.'
+        ]
+      }
+    ]
+  },
   {
     slug: 'starlink-internet-capacity-tops-900-tbps',
     title: 'Starlink Internet Capacity Tops 900 Tbps in Independent Estimate',
@@ -531,6 +571,7 @@ const latestArticles = [...articles]
 
 export function getStaticPaths() {
   return [
+    'starlink-internet-ukraine-restrictions-congress',
     'starlink-internet-capacity-tops-900-tbps',
     'vandenberg-starlink-launch-delays-booster-reuse',
     'falcon-9-starlink-launches-resume-december-2026',
