@@ -9,8 +9,39 @@ import geopoliticsIllustration from '../../../starlink-geopolitics-illustration.
 import panettaStarlinkIllustration from '../../../thehill-starlink-panetta-illustration.png';
 import baBbcNewsIllustration from '../../../ba-bbc-news-starlink-flight.png';
 import kazakhstanStarlinkIllustration from '../../../kazakhstan-villages-starlink-illustration.png';
+import gulfstreamMaintenanceIllustration from '../../../gulfstream-starlink-maintenance-illustration.png';
 
 const articles = [
+  {
+    slug: 'planning-starlink-gulfstream-maintenance',
+    title: 'Planning Starlink installation alongside Gulfstream maintenance',
+    category: 'Aviation',
+    description: 'New World Aviation describes coordinating Starlink installation with scheduled maintenance on Gulfstream aircraft, with scope and approvals varying by model and configuration.',
+    sources: [
+      { title: 'New World Aviation: Starlink Installation for Gulfstream Aircraft', url: 'https://newworldaviation.com/maintenance/starlink-aviation/' },
+    ],
+    paragraphSources: [[1], [1], [1], [1]],
+    published: '2026-12-28T07:39:00Z',
+    date: 'December 28, 2026 · 07:39 UTC',
+    image: gulfstreamMaintenanceIllustration.src,
+    imageAlt: 'Business jet in a maintenance hangar while technicians inspect avionics and antenna equipment',
+    sections: [
+      {
+        heading: 'Combining installation with a scheduled visit',
+        paragraphs: [
+          'New World Aviation says aircraft owners can plan a Starlink installation during a scheduled Gulfstream maintenance visit. Its maintenance and avionics teams coordinate the inspection, installation work and return-to-service planning as one visit.',
+          'The company’s page highlights Gulfstream G450, G550 and G650 installations. It says the exact mounting hardware and work scope depend on the aircraft model, configuration and applicable installation approval, so owners need an aircraft-specific review before scheduling.'
+        ]
+      },
+      {
+        heading: 'Downtime and installation figures are company-reported',
+        paragraphs: [
+          'New World Aviation reports 43 completed Gulfstream Starlink installations and estimates 15 days of downtime for a G650 installation. It also cites an in-flight speed measurement of 467 Mbps. These are figures published by the service provider; the page does not describe a controlled, independent performance test or guarantee the same result for every aircraft or route.',
+          'The company identifies itself as an FAA Part 145 repair station and lists facilities in Allentown, Fort Lauderdale and London. Aircraft operators considering a retrofit should confirm current approvals, equipment availability, service-plan costs and the expected maintenance schedule directly with their selected provider.'
+        ]
+      }
+    ]
+  },
   {
     slug: 'kazakhstan-villages-switch-starlink',
     title: 'Kazakhstan moves 176 remote villages from KazSat to Starlink',
@@ -398,6 +429,7 @@ const latestArticles = [...articles]
 
 export function getStaticPaths() {
   return [
+    'planning-starlink-gulfstream-maintenance',
     'kazakhstan-villages-switch-starlink',
     'british-airways-bbc-news-starlink-flights',
     'musk-panetta-starlink-congress-inquiry',

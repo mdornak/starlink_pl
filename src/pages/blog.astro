@@ -9,6 +9,7 @@ import geopoliticsIllustration from '../../starlink-geopolitics-illustration.png
 import panettaStarlinkIllustration from '../../thehill-starlink-panetta-illustration.png';
 import baBbcNewsIllustration from '../../ba-bbc-news-starlink-flight.png';
 import kazakhstanStarlinkIllustration from '../../kazakhstan-villages-starlink-illustration.png';
+import gulfstreamMaintenanceIllustration from '../../gulfstream-starlink-maintenance-illustration.png';
 import { getCanonicalUrl } from '../utils/canonical';
 
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
@@ -16,6 +17,17 @@ const description = 'Starlink news, satellite internet guides and practical tips
 const socialImage = new URL(blogBackground.src, Astro.site ?? Astro.url).href;
 
 const articles = [
+  {
+    id: 'planning-starlink-gulfstream-maintenance',
+    date: 'December 28, 2026 · 07:39 UTC',
+    published: '2026-12-28T07:39:00Z',
+    category: 'Aviation',
+    title: 'Planning Starlink installation alongside Gulfstream maintenance',
+    excerpt: 'New World Aviation says it coordinates Starlink installations with scheduled Gulfstream inspections to combine avionics work and maintenance visits.',
+    image: gulfstreamMaintenanceIllustration.src,
+    alt: 'Business jet in a maintenance hangar while technicians inspect avionics and antenna equipment',
+    body: 'The FAA Part 145 repair station reports 43 completed Gulfstream installations and estimates 15 days of downtime for a G650 installation. Aircraft configuration and applicable installation approvals affect the work scope.',
+  },
   {
     id: 'kazakhstan-villages-switch-starlink',
     date: 'December 28, 2026 · 07:26 UTC',
