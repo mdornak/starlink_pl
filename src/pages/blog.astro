@@ -134,6 +134,8 @@ const articles = [
     body: 'Before you leave, check service availability and usage terms for your destination. Plan how you will power and safely store your equipment, and choose a spot where the dish has a clear view of the sky. Availability and terms vary by location and plan, so confirm the latest details with your provider.',
   },
 ];
+const articlesPerPage = 10;
+const pageCount = Math.ceil(articles.length / articlesPerPage);
 ---
 
 <!doctype html>
@@ -203,6 +205,12 @@ const articles = [
       .read-link { display:inline-flex; min-width:135px; min-height:36px; align-items:center; justify-content:center; padding:9px 24px; border-radius:5px; background:#fff; color:#101010; font-size:13px; font-weight:700; }
       .read-link:hover { background:#e5e5e5; }
       .disclosure { margin-top:60px; padding-top:22px; border-top:1px solid var(--line); color:#8995a2; font-size:11px; line-height:1.7; }
+      .pagination { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:9px; margin:34px 0 0; }
+      .pagination-link { display:inline-flex; min-width:40px; min-height:40px; align-items:center; justify-content:center; padding:0 12px; border:1px solid var(--line); border-radius:5px; background:transparent; color:#f3f6fa; font:600 14px 'DM Sans',sans-serif; cursor:pointer; }
+      .pagination-link:hover { border-color:rgba(210,210,210,.5); background:rgba(255,255,255,.07); }
+      .pagination-link[aria-current='page'] { border-color:#f3f6fa; background:#f3f6fa; color:#101010; }
+      .pagination-link:disabled { opacity:.35; cursor:default; }
+      .pagination-ellipsis { color:#8995a2; padding:0 3px; }
       @media(max-width:850px) { .story { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; }.story h2 { font-size:clamp(30px,4vw,40px); } }
       @media(max-width:760px) { .blog-cover { margin-top:-72px; }.blog-cover-copy { padding:0 24px; }.blog-cover h1 { font-size:clamp(38px,9vw,54px); }.blog-cover p { font-size:15px; } }
       @media(max-width:600px) { .page { width:calc(100% - 34px); padding:55px 0 65px; }.intro { font-size:14px; margin-bottom:32px; }.story { grid-template-columns:1fr; gap:24px; padding-bottom:36px; }.story-copy { order:1; }.story-image { order:2; aspect-ratio:1.5; }.story h2 { font-size:clamp(30px,8vw,40px); }.story p { font-size:14px; }.story .story-excerpt { font-size:15px; } }
@@ -219,9 +227,9 @@ const articles = [
       </div>
     </div>
     <main class="page">
-      <section class="reading" aria-label="Articles">
-        {articles.map((article) => (
-          <article class="story" id={article.id}>
+      <section class="reading" id="articles" aria-label="Articles">
+        {articles.map((article, index) => (
+          <article class="story" id={article.id} data-blog-index={index} hidden={index >= articlesPerPage}>
             <div class="story-copy">
               <h2>{article.title}</h2>
               <p class="story-excerpt">{article.excerpt}</p>
@@ -233,7 +241,61 @@ const articles = [
           </article>
         ))}
       </section>
+      {pageCount > 1 && (
+        <nav class="pagination" aria-label="Blog pages" data-page-count={pageCount}>
+          <button class="pagination-link" type="button" data-page-step="-1" aria-label="Previous page">‹</button>
+          {Array.from({ length: pageCount }, (_, index) => (
+            <a class="pagination-link" href={`?page=${index + 1}`} data-page-number={index + 1} aria-label={`Page ${index + 1}`} aria-current={index === 0 ? 'page' : undefined}>{index + 1}</a>
+          ))}
+          <button class="pagination-link" type="button" data-page-step="1" aria-label="Next page">›</button>
+        </nav>
+      )}
     </main>
     <SiteFooter />
+    <script>
+      const pagination = document.querySelector<HTMLElement>('.pagination');
+      const stories = Array.from(document.querySelectorAll<HTMLElement>('[data-blog-index]'));
+
+      if (pagination && stories.length) {
+        const pageCount = Number(pagination.dataset.pageCount);
+        const pageSize = 10;
+        const pageLinks = Array.from(pagination.querySelectorAll<HTMLAnchorElement>('[data-page-number]'));
+        const previous = pagination.querySelector<HTMLButtonElement>('[data-page-step="-1"]');
+        const next = pagination.querySelector<HTMLButtonElement>('[data-page-step="1"]');
+        const getRequestedPage = () => {
+          const value = Number(new URLSearchParams(window.location.search).get('page') ?? 1);
+          return Number.isInteger(value) ? Math.min(pageCount, Math.max(1, value)) : 1;
+        };
+
+        const showPage = (page: number, updateHistory = false) => {
+          const currentPage = Math.min(pageCount, Math.max(1, page));
+          stories.forEach((story, index) => {
+            story.hidden = index < (currentPage - 1) * pageSize || index >= currentPage * pageSize;
+          });
+          pageLinks.forEach((link) => {
+            if (Number(link.dataset.pageNumber) === currentPage) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+          });
+          if (previous) previous.disabled = currentPage === 1;
+          if (next) next.disabled = currentPage === pageCount;
+          if (updateHistory) {
+            const url = new URL(window.location.href);
+            if (currentPage === 1) url.searchParams.delete('page');
+            else url.searchParams.set('page', String(currentPage));
+            window.history.pushState({}, '', url);
+            document.querySelector('#articles')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        };
+
+        pageLinks.forEach((link) => link.addEventListener('click', (event) => {
+          event.preventDefault();
+          showPage(Number(link.dataset.pageNumber), true);
+        }));
+        previous?.addEventListener('click', () => showPage(getRequestedPage() - 1, true));
+        next?.addEventListener('click', () => showPage(getRequestedPage() + 1, true));
+        window.addEventListener('popstate', () => showPage(getRequestedPage()));
+        showPage(getRequestedPage());
+      }
+    </script>
   </body>
 </html>
