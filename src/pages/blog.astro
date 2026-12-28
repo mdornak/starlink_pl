@@ -11,6 +11,7 @@ import baBbcNewsIllustration from '../../ba-bbc-news-starlink-flight.png';
 import kazakhstanStarlinkIllustration from '../../kazakhstan-villages-starlink-illustration.png';
 import gulfstreamMaintenanceIllustration from '../../gulfstream-starlink-maintenance-illustration.png';
 import spaceflightNowLaunchIllustration from '../../spaceflightnow-vandenberg-launch-illustration.png';
+import starlinkCapacityIllustration from '../../starlink-internet-network-capacity-illustration.png';
 import { getCanonicalUrl } from '../utils/canonical';
 
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
@@ -18,6 +19,17 @@ const description = 'Starlink news, satellite internet guides and practical tips
 const socialImage = new URL(blogBackground.src, Astro.site ?? Astro.url).href;
 
 const articles = [
+  {
+    id: 'starlink-internet-capacity-tops-900-tbps',
+    date: 'December 28, 2026 · 19:34 UTC',
+    published: '2026-12-28T19:34:00Z',
+    category: 'Network technology',
+    title: 'Starlink Internet Capacity Tops 900 Tbps in Independent Estimate',
+    excerpt: 'A new independent estimate puts Starlink internet’s combined satellite downlink capacity above 900 terabits per second after Starship Flight 16.',
+    image: starlinkCapacityIllustration.src,
+    alt: 'Satellite constellation and laser links above Earth illustrating Starlink internet network capacity',
+    body: 'The 901.5 Tbps figure is a calculated fleet-wide estimate, not an official SpaceX measurement or the speed available to an individual subscriber. Next-generation V3 satellites make up a small share of the fleet but a larger share of estimated capacity.',
+  },
   {
     id: 'vandenberg-starlink-launch-delays-booster-reuse',
     date: 'December 28, 2026 · 13:34 UTC',
@@ -206,17 +218,8 @@ const pageCount = Math.ceil(articles.length / articlesPerPage);
       .blog-cover p { margin:0; color:#e0e0e0; font-size:17px; line-height:1.55; }
       .blog-cover p a { color:#fff; text-decoration:underline; text-underline-offset:3px; }
       .page { width:min(1150px,calc(100% - 48px)); margin:auto; padding:76px 0 90px; }
-      .eyebrow { color:var(--blue); font-size:11px; text-transform:uppercase; letter-spacing:.2em; font-weight:700; }
       h1 { font:700 clamp(46px,7vw,78px)/1.02 'Manrope',sans-serif; letter-spacing:-.06em; max-width:790px; margin:17px 0 18px; }
-      .intro { color:#b6c0cd; font-size:16px; line-height:1.75; max-width:640px; margin:0 0 48px; }
-      .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
-      .article-card { overflow:hidden; border:1px solid var(--line); border-radius:5px; background:rgba(255,255,255,.025); transition:transform .2s,border-color .2s; }
-      .article-card:hover { transform:translateY(-4px); border-color:rgba(210,210,210,.42); }
-      .thumb { aspect-ratio:1.62; background-size:cover; background-position:center; position:relative; }
-      .thumb:after { content:''; position:absolute; inset:0; background:linear-gradient(0deg,rgba(0,0,0,.4),transparent 65%); }
-      .article-copy { padding:21px 22px 24px; }.category { color:var(--blue); font-size:10px; text-transform:uppercase; letter-spacing:.15em; font-weight:700; }
-      h2 { font:600 21px/1.3 'Manrope',sans-serif; letter-spacing:-.025em; margin:13px 0 10px; }.article-copy p { color:#aab6c3; font-size:13px; line-height:1.65; margin:0 0 18px; }
-      .read-link { color:#f3f6fa; font-size:12px; font-weight:700; }.read-link span { color:var(--blue); margin-left:6px; }
+      h2 { font:600 21px/1.3 'Manrope',sans-serif; letter-spacing:-.025em; margin:13px 0 10px; }
       .reading { margin-top:0; border-top:0; display:grid; gap:110px; }
       .story { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1fr); gap:48px; align-items:center; padding:0 0 64px; border-bottom:0; scroll-margin-top:30px; }
       .story[hidden] { display:none; }
@@ -228,7 +231,6 @@ const pageCount = Math.ceil(articles.length / articlesPerPage);
       .story-image { display:block; width:100%; aspect-ratio:1.6; object-fit:cover; border-radius:6px; }
       .read-link { display:inline-flex; min-width:135px; min-height:36px; align-items:center; justify-content:center; padding:9px 24px; border-radius:5px; background:#fff; color:#101010; font-size:13px; font-weight:700; }
       .read-link:hover { background:#e5e5e5; }
-      .disclosure { margin-top:60px; padding-top:22px; border-top:1px solid var(--line); color:#8995a2; font-size:11px; line-height:1.7; }
       .pagination { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:9px; margin:34px 0 0; }
       .pagination-link { display:inline-flex; min-width:40px; min-height:40px; align-items:center; justify-content:center; padding:0 12px; border:1px solid var(--line); border-radius:5px; background:transparent; color:#f3f6fa; font:600 14px 'DM Sans',sans-serif; cursor:pointer; }
       .pagination-link:hover { border-color:rgba(210,210,210,.5); background:rgba(255,255,255,.07); }
@@ -237,8 +239,8 @@ const pageCount = Math.ceil(articles.length / articlesPerPage);
       .pagination-ellipsis { color:#8995a2; padding:0 3px; }
       @media(max-width:850px) { .story { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; }.story h2 { font-size:clamp(30px,4vw,40px); } }
       @media(max-width:760px) { .blog-cover { margin-top:-72px; }.blog-cover-copy { padding:0 24px; }.blog-cover h1 { font-size:clamp(38px,9vw,54px); }.blog-cover p { font-size:15px; } }
-      @media(max-width:600px) { .page { width:calc(100% - 34px); padding:55px 0 65px; }.intro { font-size:14px; margin-bottom:32px; }.story { grid-template-columns:1fr; gap:24px; padding-bottom:36px; }.story-copy { order:1; }.story-image { order:2; aspect-ratio:1.5; }.story h2 { font-size:clamp(30px,8vw,40px); }.story p { font-size:14px; }.story .story-excerpt { font-size:15px; } }
-      @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; }.article-card { transition:none; } }
+      @media(max-width:600px) { .page { width:calc(100% - 34px); padding:55px 0 65px; }.story { grid-template-columns:1fr; gap:24px; padding-bottom:36px; }.story-copy { order:1; }.story-image { order:2; aspect-ratio:1.5; }.story h2 { font-size:clamp(30px,8vw,40px); }.story p { font-size:14px; }.story .story-excerpt { font-size:15px; } }
+      @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
     </style>
   </head>
   <body>

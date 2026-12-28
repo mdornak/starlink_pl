@@ -11,8 +11,47 @@ import baBbcNewsIllustration from '../../../ba-bbc-news-starlink-flight.png';
 import kazakhstanStarlinkIllustration from '../../../kazakhstan-villages-starlink-illustration.png';
 import gulfstreamMaintenanceIllustration from '../../../gulfstream-starlink-maintenance-illustration.png';
 import spaceflightNowLaunchIllustration from '../../../spaceflightnow-vandenberg-launch-illustration.png';
+import starlinkCapacityIllustration from '../../../starlink-internet-network-capacity-illustration.png';
 
 const articles = [
+  {
+    slug: 'starlink-internet-capacity-tops-900-tbps',
+    title: 'Starlink Internet Capacity Tops 900 Tbps in Independent Estimate',
+    category: 'Network technology',
+    description: 'An independent estimate reported by MediaSat puts Starlink internet’s combined satellite downlink capacity at 901.5 Tbps after Starship Flight 16, while noting that the figure is not official SpaceX data or subscriber throughput.',
+    sources: [
+      { title: 'MediaSat: Starlink Network Capacity Tops 900 Tbps for the First Time', url: 'https://mediasat.info/en/2026/12/28/starlink-network-capacity-tops-900-tbps-for-the-first-time/' },
+      { title: 'CADE: Starlink launches 24 third-generation satellites with up to 24 Tbps of capacity', url: 'https://cadeproject.org/updates/starlink-launches-24-third-generation-satellites-with-up-to-24-tbps-of-capacity/' },
+    ],
+    paragraphSources: [[1], [1, 2], [1], [1, 2]],
+    published: '2026-12-28T19:34:00Z',
+    date: 'December 28, 2026 · 19:34 UTC',
+    image: starlinkCapacityIllustration.src,
+    imageAlt: 'Satellite constellation and laser links above Earth illustrating Starlink internet network capacity',
+    sections: [
+      {
+        heading: 'Starlink internet passes a capacity milestone on paper',
+        paragraphs: [
+          'An independent tally reported by MediaSat puts Starlink internet’s combined satellite downlink capacity at 901.5 terabits per second (Tbps), passing the 900 Tbps mark for the first time. The estimate followed Starship Flight 16, which carried 24 next-generation V3 Starlink satellites into orbit on December 21.',
+          'The estimate is built from public satellite counts and assumed capacity per satellite generation. MediaSat attributes the tally to satellite tracker Brian Basson, using constellation data credited to astronomer Jonathan McDowell. A separate tracker cited by the report estimated 902.9 Tbps on December 26, illustrating that totals can vary with the data and method used.'
+        ]
+      },
+      {
+        heading: 'Why a small number of V3 satellites matters',
+        paragraphs: [
+          'The report estimates that 76 V3 satellites account for more than 8% of the fleet’s calculated capacity, even though they are less than 1% of the satellites in the tally. Each V3 is designed for about 1 Tbps of downlink capacity, roughly ten times the approximately 100 Gbps cited for a V2 satellite. The 24 spacecraft on Flight 16 represent a potential 24 Tbps addition under those design estimates.',
+          'That does not mean customers can currently use 901.5 Tbps or that an individual Starlink internet connection runs faster because of the headline number. The estimate describes aggregate satellite capacity across the constellation; the newest V3 satellites still need to reach their operational orbits and complete checks before entering service.'
+        ]
+      },
+      {
+        heading: 'Capacity is different from a customer speed test',
+        paragraphs: [
+          'Network capacity is the system’s ability to carry traffic across its satellites and supporting infrastructure. A customer’s experience also depends on local demand, coverage, gateway and routing conditions, service plan, and the terminal’s connection. A large fleet-wide capacity estimate therefore cannot be translated directly into a promised speed at a home or business.',
+          'The milestone points to the scale of Starlink internet’s planned V3 expansion, while remaining an independent estimate rather than a published SpaceX measurement. As more V3 satellites reach operational orbit, future updates may help show how the constellation’s theoretical capacity changes.'
+        ]
+      }
+    ]
+  },
   {
     slug: 'vandenberg-starlink-launch-delays-booster-reuse',
     title: 'Vandenberg Starlink launch overcame weather and airspace delays',
@@ -492,6 +531,7 @@ const latestArticles = [...articles]
 
 export function getStaticPaths() {
   return [
+    'starlink-internet-capacity-tops-900-tbps',
     'vandenberg-starlink-launch-delays-booster-reuse',
     'falcon-9-starlink-launches-resume-december-2026',
     'planning-starlink-gulfstream-maintenance',
