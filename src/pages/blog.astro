@@ -10,6 +10,7 @@ import panettaStarlinkIllustration from '../../thehill-starlink-panetta-illustra
 import baBbcNewsIllustration from '../../ba-bbc-news-starlink-flight.png';
 import kazakhstanStarlinkIllustration from '../../kazakhstan-villages-starlink-illustration.png';
 import gulfstreamMaintenanceIllustration from '../../gulfstream-starlink-maintenance-illustration.png';
+import spaceflightNowLaunchIllustration from '../../spaceflightnow-vandenberg-launch-illustration.png';
 import { getCanonicalUrl } from '../utils/canonical';
 
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
@@ -17,6 +18,17 @@ const description = 'Starlink news, satellite internet guides and practical tips
 const socialImage = new URL(blogBackground.src, Astro.site ?? Astro.url).href;
 
 const articles = [
+  {
+    id: 'vandenberg-starlink-launch-delays-booster-reuse',
+    date: 'December 28, 2026 · 13:34 UTC',
+    published: '2026-12-28T13:34:00Z',
+    category: 'Spaceflight',
+    title: 'Vandenberg Starlink launch overcame weather and airspace delays',
+    excerpt: 'A Falcon 9 carried 27 Starlink satellites to orbit after rough seas, an aircraft in a launch hazard area and a Christmas pause shifted the schedule.',
+    image: spaceflightNowLaunchIllustration.src,
+    alt: 'Editorial illustration of a Falcon 9 lifting off from a coastal launch pad at dusk',
+    body: 'The first stage, on its tenth flight, landed on a droneship off Baja California. Spaceflight Now reports that the satellites deployed a little over an hour after liftoff.',
+  },
   {
     id: 'falcon-9-starlink-launches-resume-december-2026',
     date: 'December 28, 2026 · 11:53 UTC',

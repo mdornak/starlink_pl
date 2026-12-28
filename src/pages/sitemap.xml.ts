@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 const site = 'https://www.internetstarlink.ca';
-const articleSlugs = ['falcon-9-starlink-launches-resume-december-2026', 'planning-starlink-gulfstream-maintenance', 'kazakhstan-villages-switch-starlink', 'british-airways-bbc-news-starlink-flights', 'musk-panetta-starlink-congress-inquiry', 'starlink-wartime-role-iran-ukraine', 'starlink-2033-reentry-forecast-update', 'starlink-launch-vandenberg-ukraine-dispute', 'ukraine-starlink-terminals-russia', 'satellite-internet-safety', 'dish-placement', 'travel-internet-tips'];
+const articleSlugs = ['vandenberg-starlink-launch-delays-booster-reuse', 'falcon-9-starlink-launches-resume-december-2026', 'planning-starlink-gulfstream-maintenance', 'kazakhstan-villages-switch-starlink', 'british-airways-bbc-news-starlink-flights', 'musk-panetta-starlink-congress-inquiry', 'starlink-wartime-role-iran-ukraine', 'starlink-2033-reentry-forecast-update', 'starlink-launch-vandenberg-ukraine-dispute', 'ukraine-starlink-terminals-russia', 'satellite-internet-safety', 'dish-placement', 'travel-internet-tips'];
 
 export const GET: APIRoute = () => {
   const paths = [

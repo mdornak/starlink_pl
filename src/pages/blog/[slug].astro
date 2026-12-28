@@ -10,8 +10,39 @@ import panettaStarlinkIllustration from '../../../thehill-starlink-panetta-illus
 import baBbcNewsIllustration from '../../../ba-bbc-news-starlink-flight.png';
 import kazakhstanStarlinkIllustration from '../../../kazakhstan-villages-starlink-illustration.png';
 import gulfstreamMaintenanceIllustration from '../../../gulfstream-starlink-maintenance-illustration.png';
+import spaceflightNowLaunchIllustration from '../../../spaceflightnow-vandenberg-launch-illustration.png';
 
 const articles = [
+  {
+    slug: 'vandenberg-starlink-launch-delays-booster-reuse',
+    title: 'Vandenberg Starlink launch overcame weather and airspace delays',
+    category: 'Spaceflight',
+    description: 'A Falcon 9 launched 27 Starlink satellites from Vandenberg after rough seas, an aircraft in a launch hazard area and a scheduled holiday pause delayed the mission.',
+    sources: [
+      { title: 'Spaceflight Now: Falcon 9 launches 27 Starlink satellites from the West Coast after delays', url: 'https://spaceflightnow.com/2026/12/26/live-coverage-falcon-9-to-launch-27-starlink-satellites-from-the-west-coast-after-delays/' },
+    ],
+    paragraphSources: [[1], [1], [1], [1]],
+    published: '2026-12-28T13:34:00Z',
+    date: 'December 28, 2026 · 13:34 UTC',
+    image: spaceflightNowLaunchIllustration.src,
+    imageAlt: 'Editorial illustration of a Falcon 9 lifting off from a coastal launch pad at dusk',
+    sections: [
+      {
+        heading: 'Several constraints pushed the launch back',
+        paragraphs: [
+          'SpaceX’s December 26 Falcon 9 launch from Vandenberg delivered 27 Starlink satellites to orbit. The schedule had already slipped after rough Pacific seas forced the recovery droneship to shelter, disrupting its position for the planned landing.',
+          'A later attempt was stopped during the final 30 seconds of the countdown when an aircraft entered the launch danger area. The Western Range then paused operations for the Christmas holiday, adding another delay before the rocket could fly.'
+        ]
+      },
+      {
+        heading: 'The booster completed its tenth flight',
+        paragraphs: [
+          'The Falcon 9 first stage, identified by Spaceflight Now as B1095, completed its tenth mission and landed on a droneship about eight and a half minutes after liftoff. The recovery took place offshore near Baja California.',
+          'Spaceflight Now reported that the 27 satellites deployed a little more than an hour after launch. It also noted this was the first launch of V2 Mini Starlink satellites since October 30; during the interval, SpaceX had launched 50 next-generation V3 satellites on Starship.'
+        ]
+      }
+    ]
+  },
   {
     slug: 'falcon-9-starlink-launches-resume-december-2026',
     title: 'Falcon 9 resumes dedicated Starlink launches after 57-day gap',
@@ -461,6 +492,7 @@ const latestArticles = [...articles]
 
 export function getStaticPaths() {
   return [
+    'vandenberg-starlink-launch-delays-booster-reuse',
     'falcon-9-starlink-launches-resume-december-2026',
     'planning-starlink-gulfstream-maintenance',
     'kazakhstan-villages-switch-starlink',
