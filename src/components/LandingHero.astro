@@ -1,4 +1,6 @@
 ---
+import { homePrices } from '../homePrices';
+import { roamPrices } from '../roamPrices';
 
 const affiliateUrl = 'https://www.starlink.com/';
 import SiteHeader from './SiteHeader.astro';
@@ -222,11 +224,13 @@ const { extended = false, useTravelImages = false, heading = 'Szybki internet w 
               <h2>Roam 100 GB</h2>
               <p class="roaming-description">Korzystaj z prędkości do 300 Mb/s, a nawet wyższej. Pakiet wystarcza na około tydzień typowego użytkowania. Pozostań w kontakcie podczas weekendowych wyjazdów, biwaków i wakacji. Po wykorzystaniu pakietu Roam nadal masz internet bez limitu z niższą prędkością.</p>
               <ul><li>100 GB szybkiego internetu</li><li>Potem dane bez limitu z niższą prędkością</li></ul>
+              <div class="roaming-price"><strong class="roaming-price-value">{roamPrices.roam100GB} zł</strong> <span class="roaming-price-period">/mies.</span></div>
             </article>
             <article class="roaming-card">
               <h2>Roam Unlimited</h2>
               <p class="roaming-description">Nasz najszybszy internet w podróży zapewnia prędkość ponad 300 Mb/s i szybki transfer bez limitu danych. Plan obejmuje podróże zagraniczne w ponad 160 krajach i na terytoriach zależnych.</p>
               <ul><li>Szybki internet bez limitu danych</li><li>Podróże po ponad 160 krajach i terytoriach</li></ul>
+              <div class="roaming-price"><strong class="roaming-price-value">{roamPrices.unlimited} zł</strong> <span class="roaming-price-period">/mies.</span></div>
             </article>
           </div>
           <p class="roaming-disclaimer">Plan Roam 100 GB obejmuje 100 GB szybkiego internetu, a następnie transfer bez limitu z niższą prędkością. Ograniczenia dotyczące podróży zagranicznych, zasięgu przy brzegu i korzystania w ruchu znajdziesz w sekcji najczęściej zadawanych pytań. Za niewielką miesięczną opłatą tryb czuwania umożliwia wysyłanie wiadomości alarmowych i łatwe wznowienie usługi poza zasięgiem innych sieci.</p>
@@ -248,16 +252,19 @@ const { extended = false, useTravelImages = false, heading = 'Szybki internet w 
               <h2>Internet domowy – 100 Mb/s</h2>
               <p>Niezawodny internet do codziennego użytku w przystępnej cenie.</p>
               <ul><li>Dane bez limitu</li><li>Stabilne Wi-Fi</li></ul>
+              <div class="roaming-price"><strong class="roaming-price-value">{homePrices.home100} zł</strong> <span class="roaming-price-period">/mies.</span></div>
             </article>
             <article class="residential-card">
               <h2>Internet domowy – 200 Mb/s</h2>
               <p>Szybki i niezawodny internet do wszystkich domowych zastosowań.</p>
               <ul><li>Dane bez limitu</li><li>Wydajne Wi-Fi</li></ul>
+              <div class="roaming-price"><strong class="roaming-price-value">{homePrices.home200} zł</strong> <span class="roaming-price-period">/mies.</span></div>
             </article>
             <article class="residential-card">
               <h2>Internet domowy – maksymalna prędkość</h2>
               <p>Nasze najwydajniejsze łącze domowe z najwyższą dostępną prędkością.</p>
               <ul><li>Do 400 Mb/s, a nawet więcej</li><li>Dane bez limitu</li><li>Nasze najlepsze Wi-Fi</li></ul>
+              <div class="roaming-price"><strong class="roaming-price-value">{homePrices.max} zł</strong> <span class="roaming-price-period">/mies.</span></div>
             </article>
           </div>
         <p class="residential-disclaimer">Plany 100 Mb/s i 200 Mb/s są dostępne tylko w wybranych regionach. Dostępne prędkości i priorytet w sieci zależą od planu i lokalnych warunków.</p>

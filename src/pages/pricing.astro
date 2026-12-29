@@ -1,4 +1,6 @@
 ---
+import { homePrices } from '../homePrices';
+import { roamPrices } from '../roamPrices';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import heroImage from '../../maindiv.webp';
@@ -9,14 +11,13 @@ const description = 'Porównaj plany Starlink i wybierz szybki, niezawodny inter
 const socialImage = new URL(heroImage.src, Astro.site ?? Astro.url).href;
 
 const homePlans = [
-  { name: 'Domowy 100', description: 'Internet do codziennego użytku w domu.', price: '75', highlights: ['Prosty samodzielny montaż', 'Do pracy i rozrywki', 'Działa poza zasięgiem sieci kablowych', 'Wymaga niezasłoniętego widoku nieba'], features: ['Pobieranie do 100 Mb/s', 'Dane bez limitu', 'Pod stałym adresem'] },
-  { name: 'Domowy 200', description: 'Dla domów z większą liczbą urządzeń.', price: '115', highlights: ['Prosty samodzielny montaż', 'Podłącz więcej urządzeń jednocześnie', 'Do pracy, streamingu i gier', 'Wymaga niezasłoniętego widoku nieba'], features: ['Pobieranie do 200 Mb/s', 'Dane bez limitu', 'Pod stałym adresem'], featured: true },
-  { name: 'Domowy Max', description: 'Wyższy priorytet przy obciążeniu sieci.', price: '150', highlights: ['Prosty samodzielny montaż', 'Wyższy priorytet przy obciążeniu sieci', 'Dla wymagających użytkowników', 'Dostępność zależy od lokalizacji'], features: ['Pobieranie do 400+ Mb/s', 'Dane bez limitu', 'Pod stałym adresem'] },
+  { name: 'Domowy 100', description: 'Internet do codziennego użytku w domu.', price: homePrices.home100, highlights: ['Prosty samodzielny montaż', 'Do pracy i rozrywki', 'Działa poza zasięgiem sieci kablowych', 'Wymaga niezasłoniętego widoku nieba'], features: ['Pobieranie do 100 Mb/s', 'Dane bez limitu', 'Pod stałym adresem'] },
+  { name: 'Domowy 200', description: 'Dla domów z większą liczbą urządzeń.', price: homePrices.home200, highlights: ['Prosty samodzielny montaż', 'Podłącz więcej urządzeń jednocześnie', 'Do pracy, streamingu i gier', 'Wymaga niezasłoniętego widoku nieba'], features: ['Pobieranie do 200 Mb/s', 'Dane bez limitu', 'Pod stałym adresem'], featured: true },
+  { name: 'Domowy Max', description: 'Wyższy priorytet przy obciążeniu sieci.', price: homePrices.max, highlights: ['Prosty samodzielny montaż', 'Wyższy priorytet przy obciążeniu sieci', 'Dla wymagających użytkowników', 'Dostępność zależy od lokalizacji'], features: ['Pobieranie do 400+ Mb/s', 'Dane bez limitu', 'Pod stałym adresem'] },
 ];
 const roamPlans = [
-  { name: 'Roam 100 GB', description: 'Na okazjonalne wyjazdy.', price: '75', highlights: ['Prosty samodzielny montaż', 'Na podróże', 'Zarządzanie usługą w aplikacji', 'Zasięg zależy od dostępności usługi Roam'], features: ['100 GB szybkiego internetu', 'Potem dane bez limitu z niższą prędkością', 'Obowiązują warunki i zasięg usługi Roam'] },
-  { name: 'Roam 300 GB', description: 'Więcej szybkiego internetu na regularne wyjazdy.', price: '110', highlights: ['Prosty samodzielny montaż', 'Na częste podróże', 'Zarządzanie usługą w aplikacji', 'Zasięg zależy od dostępności usługi Roam'], features: ['300 GB szybkiego internetu', 'Potem dane bez limitu z niższą prędkością', 'Obowiązują warunki i zasięg usługi Roam'], featured: true },
-  { name: 'Roam Unlimited', description: 'Na częste wyjazdy i podróże zagraniczne.', price: '200', highlights: ['Prosty samodzielny montaż', 'Na częste podróże', 'Zarządzanie usługą w aplikacji', 'Zasięg zależy od dostępności usługi Roam'], features: ['Szybki internet Roam bez limitu', 'Zasięg w ponad 160 krajach i terytoriach', 'Obowiązują warunki i zasięg usługi Roam'] },
+  { name: 'Roam 100 GB', description: 'Na okazjonalne wyjazdy.', price: roamPrices.roam100GB, highlights: ['Prosty samodzielny montaż', 'Na podróże', 'Zarządzanie usługą w aplikacji', 'Zasięg zależy od dostępności usługi Roam'], features: ['100 GB szybkiego internetu', 'Potem dane bez limitu z niższą prędkością', 'Obowiązują warunki i zasięg usługi Roam'] },
+  { name: 'Roam Unlimited', description: 'Na częste wyjazdy i podróże zagraniczne.', price: roamPrices.unlimited, highlights: ['Prosty samodzielny montaż', 'Na częste podróże', 'Zarządzanie usługą w aplikacji', 'Zasięg zależy od dostępności usługi Roam'], features: ['Szybki internet Roam bez limitu', 'Zasięg w ponad 160 krajach i terytoriach', 'Obowiązują warunki i zasięg usługi Roam'] },
 ];
 const affiliateUrl = 'https://www.starlink.com/';
 ---
@@ -64,7 +65,7 @@ const affiliateUrl = 'https://www.starlink.com/';
       .switcher button { min-height:39px; padding:0 18px; border:0; border-radius:3px; color:#B5B5B5; background:transparent; font:500 13px 'DM Sans',sans-serif; cursor:pointer; transition:background .18s,color .18s; }
       .switcher button[aria-pressed="true"] { color:#fff; background:#282828; }
       .switcher button:hover:not([aria-pressed="true"]) { background:#141414; }
-      .plans { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }.plans[data-type="roam"] { grid-template-columns:repeat(3,minmax(0,1fr)); max-width:none; margin-inline:auto; }
+      .plans { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }.plans[data-type="roam"] { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:none; margin-inline:auto; }
       .plan-card { min-height:445px; padding:32px 30px 26px; border:0; border-radius:12px; background:#121212; display:flex; flex-direction:column; }
       .plan-card.featured { background:#121212; }
       .plan-title { font:700 clamp(19px,1.8vw,23px)/1.2 'Manrope',sans-serif; letter-spacing:-.035em; min-height:33px; margin:0; }
@@ -75,8 +76,8 @@ const affiliateUrl = 'https://www.starlink.com/';
       .choose { position:relative; width:100%; min-height:40px; margin-top:auto; padding:0 21px; display:flex; justify-content:center; align-items:center; border:1px solid #868686; border-radius:4px; background:transparent; color:#fff; font-size:14px; font-weight:700; transition:background .18s,color .18s,border-color .18s; }
       .choose:hover,.featured .choose { background:#f5f7fa; border-color:#f5f7fa; color:#101821; }
       .plan-card:not(.featured) .choose:hover { background:#252525; border-color:#fff; color:#fff; }
-      @media(max-width:900px) { main { width:calc(100% - 40px); }.plans { grid-template-columns:repeat(2,minmax(0,1fr)); }.plans .plan-card:last-child { grid-column:span 2; }.plans .plan-card:last-child .plan-description { min-height:0; } }
-      @media(max-width:620px) { main { width:calc(100% - 32px); padding:43px 0 52px; }.topline { align-items:center; flex-direction:column; gap:18px; margin-bottom:20px; }.subtitle { font-size:13px; }.switcher { width:100%; max-width:380px; box-sizing:border-box; }.switcher button { flex:1; padding:0 14px; }.plans,.plans[data-type="roam"] { grid-template-columns:1fr; max-width:none; gap:12px; }.plans .plan-card:last-child { grid-column:auto; }.plan-card { min-height:0; padding:25px 22px 21px; }.plan-title { font-size:20px; }.plan-description { min-height:0; }.price { margin:28px 0 20px; }.price strong { font-size:20px; }.features { margin-bottom:26px; gap:11px; }.choose { min-height:40px; } }
+      @media(max-width:900px) { main { width:calc(100% - 40px); }.plans { grid-template-columns:repeat(2,minmax(0,1fr)); }.plans[data-type="home"] .plan-card:last-child { grid-column:span 2; }.plans[data-type="home"] .plan-card:last-child .plan-description { min-height:0; } }
+      @media(max-width:620px) { main { width:calc(100% - 32px); padding:43px 0 52px; }.topline { align-items:center; flex-direction:column; gap:18px; margin-bottom:20px; }.subtitle { font-size:13px; }.switcher { width:100%; max-width:380px; box-sizing:border-box; }.switcher button { flex:1; padding:0 14px; }.plans,.plans[data-type="roam"] { grid-template-columns:1fr; max-width:none; gap:12px; }.plans[data-type="home"] .plan-card:last-child { grid-column:auto; }.plan-card { min-height:0; padding:25px 22px 21px; }.plan-title { font-size:20px; }.plan-description { min-height:0; }.price { margin:28px 0 20px; }.price strong { font-size:20px; }.features { margin-bottom:26px; gap:11px; }.choose { min-height:40px; } }
       @media(prefers-reduced-motion:reduce) { .switcher button,.choose { transition:none; } }
     </style>
   </head>
@@ -95,7 +96,7 @@ const affiliateUrl = 'https://www.starlink.com/';
           <article class:list={['plan-card', { featured: plan.featured }]}>
             <h2 class="plan-title">{plan.name}</h2>
             <p class="plan-description">{plan.description}</p>
-            <div class="price"><strong>{plan.price}</strong><span>CAD / mies.</span></div>
+            <div class="price"><strong>{plan.price} zł</strong><span>/mies.</span></div>
             <ul class="features">{plan.features.map((feature) => <li>{feature}</li>)}</ul>
             <div class="highlights"><p class="highlights-label">Najważniejsze zalety</p><div class="highlights-list">{plan.highlights.map((item) => <span>{item}</span>)}</div></div>
             <a class="choose" href={affiliateUrl} rel="sponsored">Darmowy bonus</a>
@@ -105,10 +106,10 @@ const affiliateUrl = 'https://www.starlink.com/';
     </main>
     <template id="roam-plans">
       {roamPlans.map((plan) => (
-        <article class:list={['plan-card', { featured: plan.featured }]}>
+        <article class="plan-card">
           <h2 class="plan-title">{plan.name}</h2>
           <p class="plan-description">{plan.description}</p>
-          <div class="price"><strong>{plan.price}</strong><span>CAD / mies.</span></div>
+          <div class="price"><strong>{plan.price} zł</strong><span>/mies.</span></div>
           <ul class="features">{plan.features.map((feature) => <li>{feature}</li>)}</ul>
           <div class="highlights"><p class="highlights-label">Najważniejsze zalety</p><div class="highlights-list">{plan.highlights.map((item) => <span>{item}</span>)}</div></div>
           <a class="choose" href={affiliateUrl} rel="sponsored">Darmowy bonus</a>
