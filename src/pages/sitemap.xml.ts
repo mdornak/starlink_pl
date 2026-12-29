@@ -1,14 +1,14 @@
 import type { APIRoute } from 'astro';
 const site = 'https://internetstarlink.pl';
-const articleSlugs = ['starlink-internet-ukraine-restrictions-congress', 'starlink-internet-capacity-tops-900-tbps', 'vandenberg-starlink-launch-delays-booster-reuse', 'falcon-9-starlink-launches-resume-december-2026', 'planning-starlink-gulfstream-maintenance', 'kazakhstan-villages-switch-starlink', 'british-airways-bbc-news-starlink-flights', 'musk-panetta-starlink-congress-inquiry', 'starlink-wartime-role-iran-ukraine', 'starlink-2033-reentry-forecast-update', 'starlink-launch-vandenberg-ukraine-dispute', 'ukraine-starlink-terminals-russia', 'satellite-internet-safety', 'dish-placement', 'travel-internet-tips'];
+const articleSlugs = ['kongres-usa-pyta-o-ograniczenia-starlink-w-ukrainie', 'przepustowosc-sieci-starlink-przekracza-900-tb-na-sekunde', 'opozniony-start-starlink-z-vandenberg', 'falcon-9-wznawia-loty-starlink-po-57-dniach', 'montaz-starlink-podczas-przegladu-gulfstream', '176-wsi-w-kazachstanie-przechodzi-na-starlink', 'british-airways-testuje-bbc-news-na-zywo-ze-starlink', 'spor-muska-z-panetta-o-starlink', 'starlink-w-czasie-wojny-iran-i-ukraina', 'starlink-2033-nowa-prognoza-wejscia-w-atmosfere', 'start-27-satelitow-starlink-z-vandenberg-w-cieniu-sporu-o-ukraine', 'ukraina-zatrzymanie-za-rejestracje-terminali-starlink-dla-rosji', 'bezpieczenstwo-i-wymiana-danych-na-orbicie', 'gdzie-ustawic-antene-starlink', 'internet-w-podrozy-jak-sie-przygotowac'];
 
 export const GET: APIRoute = () => {
   const paths = [
     '/',
-    '/pricing',
-    '/speed-test',
-    '/home-internet',
-    '/travel-internet',
+    '/cennik',
+    '/test-predkosci',
+    '/internet-domowy',
+    '/internet-w-podrozy',
     '/blog',
     ...articleSlugs.map((slug) => `/blog/${slug}`),
   ];

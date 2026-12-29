@@ -4,7 +4,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import heroImage from '../../maindiv.webp';
 import { getCanonicalUrl } from '../utils/canonical';
 
-const useCase = { slug: 'home-internet', name: 'Internet domowy', description: 'Szybki internet do domu.' };
+const useCase = { slug: 'internet-domowy', name: 'Internet domowy', description: 'Szybki internet do domu.' };
 const affiliateUrl = 'https://www.starlink.com/';
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
 const description = `${useCase.name}: ${useCase.description} Poznaj ofertę Starlink i sprawdź dostępność usługi.`;
@@ -35,16 +35,16 @@ const structuredData = {
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Starlink" />
-    <meta property="og:title" content={useCase.slug === 'home-internet' ? 'Starlink | Internet domowy' : 'Starlink | Internet w podróży'} />
+    <meta property="og:title" content={useCase.slug === 'internet-domowy' ? 'Starlink | Internet domowy' : 'Starlink | Internet w podróży'} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={socialImage} />
     <meta property="og:locale" content="pl_PL" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={useCase.slug === 'home-internet' ? 'Starlink | Internet domowy' : 'Starlink | Internet w podróży'} />
+    <meta name="twitter:title" content={useCase.slug === 'internet-domowy' ? 'Starlink | Internet domowy' : 'Starlink | Internet w podróży'} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
-    <title>{useCase.slug === 'home-internet' ? 'Starlink | Internet domowy' : 'Starlink | Internet w podróży'}</title>
+    <title>{useCase.slug === 'internet-domowy' ? 'Starlink | Internet domowy' : 'Starlink | Internet w podróży'}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
