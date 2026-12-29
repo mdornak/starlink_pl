@@ -1,4 +1,4 @@
-const siteOrigin = 'https://www.internetstarlink.ca';
+const siteOrigin = 'https://internetstarlink.pl';
 
 export function getCanonicalUrl(pathname: string): string {
   const normalisedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
