@@ -5,24 +5,24 @@ import heroImage from '../../maindiv.webp';
 import { getCanonicalUrl } from '../utils/canonical';
 
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
-const description = 'Compare Starlink internet plans for reliable high-speed service at home and while travelling.';
+const description = 'Porównaj plany Starlink i wybierz szybki, niezawodny internet do domu lub w podróży.';
 const socialImage = new URL(heroImage.src, Astro.site ?? Astro.url).href;
 
 const homePlans = [
-  { name: 'Residential 100', description: 'Internet for everyday use at home.', price: '75', highlights: ['Easy self-installation', 'Great for work and entertainment', 'Works beyond the reach of cable networks', 'Requires a clear view of the sky'], features: ['Download speeds up to 100 Mbps', 'Unlimited data', 'For a fixed address'] },
-  { name: 'Residential 200', description: 'For homes with more connected devices.', price: '115', highlights: ['Easy self-installation', 'Connect more devices at once', 'Great for work, streaming and gaming', 'Requires a clear view of the sky'], features: ['Download speeds up to 200 Mbps', 'Unlimited data', 'For a fixed address'], featured: true },
-  { name: 'Residential Max', description: 'Higher priority when the network is busy.', price: '150', highlights: ['Easy self-installation', 'Higher priority when the network is busy', 'For demanding online use', 'Availability depends on your location'], features: ['Download speeds up to 400+ Mbps', 'Unlimited data', 'For a fixed address'] },
+  { name: 'Domowy 100', description: 'Internet do codziennego użytku w domu.', price: '75', highlights: ['Prosty samodzielny montaż', 'Do pracy i rozrywki', 'Działa poza zasięgiem sieci kablowych', 'Wymaga niezasłoniętego widoku nieba'], features: ['Pobieranie do 100 Mb/s', 'Dane bez limitu', 'Pod stałym adresem'] },
+  { name: 'Domowy 200', description: 'Dla domów z większą liczbą urządzeń.', price: '115', highlights: ['Prosty samodzielny montaż', 'Podłącz więcej urządzeń jednocześnie', 'Do pracy, streamingu i gier', 'Wymaga niezasłoniętego widoku nieba'], features: ['Pobieranie do 200 Mb/s', 'Dane bez limitu', 'Pod stałym adresem'], featured: true },
+  { name: 'Domowy Max', description: 'Wyższy priorytet przy obciążeniu sieci.', price: '150', highlights: ['Prosty samodzielny montaż', 'Wyższy priorytet przy obciążeniu sieci', 'Dla wymagających użytkowników', 'Dostępność zależy od lokalizacji'], features: ['Pobieranie do 400+ Mb/s', 'Dane bez limitu', 'Pod stałym adresem'] },
 ];
 const roamPlans = [
-  { name: 'Roam 100 GB', description: 'For occasional trips and getaways.', price: '75', highlights: ['Easy self-installation', 'Designed for travel', 'Manage your service in the app', 'Coverage depends on Roam availability'], features: ['100 GB of high-speed data', 'Then unlimited data at reduced speeds', 'Subject to Roam terms and coverage'] },
-  { name: 'Roam 300 GB', description: 'More high-speed data for regular travel.', price: '110', highlights: ['Easy self-installation', 'Designed for frequent travel', 'Manage your service in the app', 'Coverage depends on Roam availability'], features: ['300 GB of high-speed data', 'Then unlimited data at reduced speeds', 'Subject to Roam terms and coverage'], featured: true },
-  { name: 'Roam Unlimited', description: 'For frequent travel and international trips.', price: '200', highlights: ['Easy self-installation', 'Designed for frequent travel', 'Manage your service in the app', 'Coverage depends on Roam availability'], features: ['Unlimited high-speed Roam data', 'International coverage in 160+ countries and territories', 'Subject to Roam terms and coverage'] },
+  { name: 'Roam 100 GB', description: 'Na okazjonalne wyjazdy.', price: '75', highlights: ['Prosty samodzielny montaż', 'Na podróże', 'Zarządzanie usługą w aplikacji', 'Zasięg zależy od dostępności usługi Roam'], features: ['100 GB szybkiego internetu', 'Potem dane bez limitu z niższą prędkością', 'Obowiązują warunki i zasięg usługi Roam'] },
+  { name: 'Roam 300 GB', description: 'Więcej szybkiego internetu na regularne wyjazdy.', price: '110', highlights: ['Prosty samodzielny montaż', 'Na częste podróże', 'Zarządzanie usługą w aplikacji', 'Zasięg zależy od dostępności usługi Roam'], features: ['300 GB szybkiego internetu', 'Potem dane bez limitu z niższą prędkością', 'Obowiązują warunki i zasięg usługi Roam'], featured: true },
+  { name: 'Roam Unlimited', description: 'Na częste wyjazdy i podróże zagraniczne.', price: '200', highlights: ['Prosty samodzielny montaż', 'Na częste podróże', 'Zarządzanie usługą w aplikacji', 'Zasięg zależy od dostępności usługi Roam'], features: ['Szybki internet Roam bez limitu', 'Zasięg w ponad 160 krajach i terytoriach', 'Obowiązują warunki i zasięg usługi Roam'] },
 ];
 const affiliateUrl = 'https://www.starlink.com/';
 ---
 
 <!doctype html>
-<html lang="en-CA">
+<html lang="pl-PL">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,16 +38,16 @@ const affiliateUrl = 'https://www.starlink.com/';
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Starlink" />
-    <meta property="og:title" content="Starlink | Pricing" />
+    <meta property="og:title" content="Starlink | Cennik" />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:locale" content="en_CA" />
+    <meta property="og:locale" content="pl_PL" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Starlink | Pricing" />
+    <meta name="twitter:title" content="Starlink | Cennik" />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
-    <title>Starlink | Pricing</title>
+    <title>Starlink | Cennik</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -84,10 +84,10 @@ const affiliateUrl = 'https://www.starlink.com/';
     <SiteHeader />
     <main>
       <div class="topline">
-        <div class="heading"><h1>Internet plans</h1></div>
-        <div class="switcher" role="group" aria-label="Connection type">
-          <button type="button" data-plan="home" aria-pressed="true">Home</button>
-          <button type="button" data-plan="roam" aria-pressed="false">Travel</button>
+        <div class="heading"><h1>Plany internetowe</h1></div>
+        <div class="switcher" role="group" aria-label="Rodzaj połączenia">
+          <button type="button" data-plan="home" aria-pressed="true">W domu</button>
+          <button type="button" data-plan="roam" aria-pressed="false">W podróży</button>
         </div>
       </div>
       <div class="plans" id="plans" data-type="home">
@@ -95,10 +95,10 @@ const affiliateUrl = 'https://www.starlink.com/';
           <article class:list={['plan-card', { featured: plan.featured }]}>
             <h2 class="plan-title">{plan.name}</h2>
             <p class="plan-description">{plan.description}</p>
-            <div class="price"><strong>${plan.price}</strong><span>/ month</span></div>
+            <div class="price"><strong>{plan.price}</strong><span>CAD / mies.</span></div>
             <ul class="features">{plan.features.map((feature) => <li>{feature}</li>)}</ul>
-            <div class="highlights"><p class="highlights-label">Highlights</p><div class="highlights-list">{plan.highlights.map((item) => <span>{item}</span>)}</div></div>
-            <a class="choose" href={affiliateUrl} rel="sponsored">Free Bonus</a>
+            <div class="highlights"><p class="highlights-label">Najważniejsze zalety</p><div class="highlights-list">{plan.highlights.map((item) => <span>{item}</span>)}</div></div>
+            <a class="choose" href={affiliateUrl} rel="sponsored">Darmowy bonus</a>
           </article>
         ))}
       </div>
@@ -108,10 +108,10 @@ const affiliateUrl = 'https://www.starlink.com/';
         <article class:list={['plan-card', { featured: plan.featured }]}>
           <h2 class="plan-title">{plan.name}</h2>
           <p class="plan-description">{plan.description}</p>
-          <div class="price"><strong>${plan.price}</strong><span>/ month</span></div>
+          <div class="price"><strong>{plan.price}</strong><span>CAD / mies.</span></div>
           <ul class="features">{plan.features.map((feature) => <li>{feature}</li>)}</ul>
-          <div class="highlights"><p class="highlights-label">Highlights</p><div class="highlights-list">{plan.highlights.map((item) => <span>{item}</span>)}</div></div>
-          <a class="choose" href={affiliateUrl} rel="sponsored">Free Bonus</a>
+          <div class="highlights"><p class="highlights-label">Najważniejsze zalety</p><div class="highlights-list">{plan.highlights.map((item) => <span>{item}</span>)}</div></div>
+          <a class="choose" href={affiliateUrl} rel="sponsored">Darmowy bonus</a>
         </article>
       ))}
     </template>

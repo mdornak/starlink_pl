@@ -4,10 +4,10 @@ import SiteFooter from '../components/SiteFooter.astro';
 import heroImage from '../../maindiv.webp';
 import { getCanonicalUrl } from '../utils/canonical';
 
-const useCase = { slug: 'home-internet', name: 'Home Internet', description: 'High-speed internet for your home.' };
+const useCase = { slug: 'home-internet', name: 'Internet domowy', description: 'Szybki internet do domu.' };
 const affiliateUrl = 'https://www.starlink.com/';
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
-const description = `${useCase.name}: ${useCase.description} Explore Starlink internet options and check availability.`;
+const description = `${useCase.name}: ${useCase.description} Poznaj ofertę Starlink i sprawdź dostępność usługi.`;
 const socialImage = new URL(heroImage.src, Astro.site ?? Astro.url).href;
 const structuredData = {
   '@context': 'https://schema.org',
@@ -15,11 +15,11 @@ const structuredData = {
   name: `Starlink ${useCase.name}`,
   description,
   url: canonicalUrl,
-  inLanguage: 'en-CA',
+  inLanguage: 'pl-PL',
 };
 ---
 <!doctype html>
-<html lang="en-CA">
+<html lang="pl-PL">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -35,16 +35,16 @@ const structuredData = {
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Starlink" />
-    <meta property="og:title" content={useCase.slug === 'home-internet' ? 'Starlink | Residential' : 'Starlink | Travel'} />
+    <meta property="og:title" content={useCase.slug === 'home-internet' ? 'Starlink | Internet domowy' : 'Starlink | Internet w podróży'} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:locale" content="en_CA" />
+    <meta property="og:locale" content="pl_PL" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={useCase.slug === 'home-internet' ? 'Starlink | Residential' : 'Starlink | Travel'} />
+    <meta name="twitter:title" content={useCase.slug === 'home-internet' ? 'Starlink | Internet domowy' : 'Starlink | Internet w podróży'} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
-    <title>{useCase.slug === 'home-internet' ? 'Starlink | Residential' : 'Starlink | Travel'}</title>
+    <title>{useCase.slug === 'home-internet' ? 'Starlink | Internet domowy' : 'Starlink | Internet w podróży'}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -68,7 +68,7 @@ const structuredData = {
     </style>
   </head>
   <body>
-    <LandingHero extended heading="High-speed internet for your home" />
+    <LandingHero extended heading="Szybki internet do domu" />
     <SiteFooter />
   </body>
 </html>

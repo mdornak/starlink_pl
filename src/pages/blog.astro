@@ -16,169 +16,169 @@ import ukraineCongressIllustration from '../../starlink-internet-ukraine-congres
 import { getCanonicalUrl } from '../utils/canonical';
 
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
-const description = 'Starlink news, satellite internet guides and practical tips for setup, home connectivity and travel.';
+const description = 'Aktualności o Starlink, przewodniki po internecie satelitarnym i praktyczne porady dotyczące instalacji i łączności w domu i w podróży.';
 const socialImage = new URL(blogBackground.src, Astro.site ?? Astro.url).href;
 
 const articles = [
   {
     id: 'starlink-internet-ukraine-restrictions-congress',
-    date: 'December 28, 2026 · 19:46 UTC',
+    date: '28 grudnia 2026 · 19:46 UTC',
     published: '2026-12-28T19:46:00Z',
-    category: 'Policy',
-    title: 'Starlink Internet Restrictions in Ukraine Prompt Calls for U.S. Answers',
-    excerpt: 'U.S. lawmakers are pressing SpaceX and the Pentagon for details on who authorized Starlink internet restrictions in Ukraine and what role officials played.',
+    category: 'Polityka',
+    title: 'Kongres USA domaga się wyjaśnień w sprawie ograniczeń Starlink w Ukrainie',
+    excerpt: 'Amerykańscy parlamentarzyści pytają SpaceX i Pentagon, kto zatwierdził ograniczenia usługi Starlink w Ukrainie i jaką rolę odegrali w tym urzędnicy.',
     image: ukraineCongressIllustration.src,
-    alt: 'Editorial illustration of satellite internet links over Ukraine with the U.S. Capitol in the background',
-    body: 'The questions followed SpaceX’s explanation that restrictions were tied to unauthorized drone use. A proposed accountability bill and calls for an inspector general review reflect wider concerns about private control of critical communications.',
+    alt: 'Ilustracja łączy satelitarnych nad Ukrainą z Kapitolem Stanów Zjednoczonych w tle',
+    body: 'SpaceX tłumaczy ograniczenia niedozwolonym użyciem usługi w dronach. Projekt ustawy o odpowiedzialności operatorów i apele o kontrolę inspektora generalnego pokazują szersze obawy dotyczące prywatnej kontroli nad kluczową łącznością.',
   },
   {
     id: 'starlink-internet-capacity-tops-900-tbps',
-    date: 'December 28, 2026 · 19:34 UTC',
+    date: '28 grudnia 2026 · 19:34 UTC',
     published: '2026-12-28T19:34:00Z',
-    category: 'Network technology',
-    title: 'Starlink Internet Capacity Tops 900 Tbps in Independent Estimate',
-    excerpt: 'A new independent estimate puts Starlink internet’s combined satellite downlink capacity above 900 terabits per second after Starship Flight 16.',
+    category: 'Technologie sieciowe',
+    title: 'Według niezależnych szacunków przepustowość sieci Starlink przekroczyła 900 Tb/s',
+    excerpt: 'Według nowych niezależnych obliczeń po 16. locie Starshipa łączna przepustowość transmisji z satelitów Starlink na Ziemię przekroczyła 900 terabitów na sekundę.',
     image: starlinkCapacityIllustration.src,
-    alt: 'Satellite constellation and laser links above Earth illustrating Starlink internet network capacity',
-    body: 'The 901.5 Tbps figure is a calculated fleet-wide estimate, not an official SpaceX measurement or the speed available to an individual subscriber. Next-generation V3 satellites make up a small share of the fleet but a larger share of estimated capacity.',
+    alt: 'Konstelacja satelitów i łącza laserowe nad Ziemią ilustrujące przepustowość sieci Starlink',
+    body: 'Wynik 901,5 Tb/s to szacunek dla całej floty. Nie jest to oficjalny pomiar SpaceX ani prędkość łącza jednego abonenta. Satelity V3 stanowią niewielką część floty, lecz ich udział w szacowanej przepustowości jest znacznie większy.',
   },
   {
     id: 'vandenberg-starlink-launch-delays-booster-reuse',
-    date: 'December 28, 2026 · 13:34 UTC',
+    date: '28 grudnia 2026 · 13:34 UTC',
     published: '2026-12-28T13:34:00Z',
-    category: 'Spaceflight',
-    title: 'Vandenberg Starlink launch overcame weather and airspace delays',
-    excerpt: 'A Falcon 9 carried 27 Starlink satellites to orbit after rough seas, an aircraft in a launch hazard area and a Christmas pause shifted the schedule.',
+    category: 'Loty kosmiczne',
+    title: 'Start Starlink z Vandenberg po opóźnieniach przez pogodę i ruch lotniczy',
+    excerpt: 'Falcon 9 wyniósł z Vandenberg 27 satelitów Starlink. Misję opóźniły wysokie fale, samolot w strefie zagrożenia i planowa przerwa świąteczna.',
     image: spaceflightNowLaunchIllustration.src,
-    alt: 'Editorial illustration of a Falcon 9 lifting off from a coastal launch pad at dusk',
-    body: 'The first stage, on its tenth flight, landed on a droneship off Baja California. Spaceflight Now reports that the satellites deployed a little over an hour after liftoff.',
+    alt: 'Ilustracja startu rakiety Falcon 9 z nadmorskiej wyrzutni o zmierzchu',
+    body: 'Pierwszy stopień zakończył swój dziesiąty lot lądowaniem na platformie u wybrzeży Półwyspu Kalifornijskiego. Według Spaceflight Now satelity oddzieliły się nieco ponad godzinę po starcie.',
   },
   {
     id: 'falcon-9-starlink-launches-resume-december-2026',
-    date: 'December 28, 2026 · 11:53 UTC',
+    date: '28 grudnia 2026 · 11:53 UTC',
     published: '2026-12-28T11:53:00Z',
-    category: 'Spaceflight',
-    title: 'Falcon 9 resumes dedicated Starlink launches after 57-day gap',
-    excerpt: 'A Falcon 9 launched 27 Starlink satellites from Vandenberg after weather, an aircraft in a launch hazard area and a holiday pause delayed the mission.',
+    category: 'Loty kosmiczne',
+    title: 'Po 57 dniach przerwy Falcon 9 wznawia loty dedykowane Starlink',
+    excerpt: 'Falcon 9 wyniósł z Vandenberg 27 satelitów Starlink. Start opóźniły pogoda, samolot w strefie zagrożenia i przerwa świąteczna.',
     image: vandenbergLaunchImage.src,
-    alt: 'Illustration of a Falcon 9 launching Starlink satellites from the California coast',
-    body: 'The December 26 flight ended a 57-day gap since the previous dedicated Falcon 9 Starlink mission. SpaceX continued deploying next-generation Starlink V3 satellites on Starship during the interval.',
+    alt: 'Ilustracja startu Falcona 9 z satelitami Starlink z wybrzeża Kalifornii',
+    body: 'Lot 26 grudnia zakończył 57-dniową przerwę od poprzedniej misji Falcona 9 poświęconej wyłącznie Starlink. W tym czasie SpaceX nadal wynosiło satelity nowej generacji Starlink V3 za pomocą Starshipa.',
   },
   {
     id: 'planning-starlink-gulfstream-maintenance',
-    date: 'December 28, 2026 · 07:39 UTC',
+    date: '28 grudnia 2026 · 07:39 UTC',
     published: '2026-12-28T07:39:00Z',
-    category: 'Aviation',
-    title: 'Planning Starlink installation alongside Gulfstream maintenance',
-    excerpt: 'New World Aviation says it coordinates Starlink installations with scheduled Gulfstream inspections to combine avionics work and maintenance visits.',
+    category: 'Lotnictwo',
+    title: 'Montaż Starlink podczas przeglądu samolotu Gulfstream',
+    excerpt: 'New World Aviation łączy montaż Starlink z planowymi przeglądami samolotów Gulfstream, aby wykonać prace przy awionice i obsługę techniczną podczas jednej wizyty.',
     image: gulfstreamMaintenanceIllustration.src,
-    alt: 'Business jet in a maintenance hangar while technicians inspect avionics and antenna equipment',
-    body: 'The FAA Part 145 repair station reports 43 completed Gulfstream installations and estimates 15 days of downtime for a G650 installation. Aircraft configuration and applicable installation approvals affect the work scope.',
+    alt: 'Odrzutowiec biznesowy w hangarze serwisowym podczas kontroli awioniki i anten przez techników',
+    body: 'Stacja obsługi z certyfikatem FAA Part 145 podaje, że ukończyła 43 instalacje w samolotach Gulfstream. Dla G650 szacuje przestój na 15 dni. Zakres prac zależy od konfiguracji samolotu i wymaganych zatwierdzeń.',
   },
   {
     id: 'kazakhstan-villages-switch-starlink',
-    date: 'December 28, 2026 · 07:26 UTC',
+    date: '28 grudnia 2026 · 07:26 UTC',
     published: '2026-12-28T07:26:00Z',
-    category: 'Connectivity',
-    title: 'Kazakhstan moves 176 remote villages from KazSat to Starlink',
-    excerpt: 'Kazakhstan says 176 remote villages switched from KazSat satellite internet to Starlink in 2026 as the country expands rural connectivity.',
+    category: 'Łączność',
+    title: 'W Kazachstanie 176 odległych wsi przeszło z KazSat na Starlink',
+    excerpt: 'Kazachstan informuje, że w 2026 roku w ramach rozbudowy łączności na wsi 176 odległych miejscowości przeszło z internetu satelitarnego KazSat na Starlink.',
     image: kazakhstanStarlinkIllustration.src,
-    alt: 'Satellite dish connecting a rural settlement on the Kazakhstan steppe at dusk',
-    body: 'The Ministry of Digital Development reported that 32 other villages connected through OneWeb. It said satellite internet under the programme reached 361 villages in total, while fibre and mobile network projects continued in parallel.',
+    alt: 'Antena satelitarna zapewniająca łączność osadzie na kazachskim stepie o zmierzchu',
+    body: 'Według Ministerstwa Rozwoju Cyfrowego 32 inne wsie podłączono do OneWeb. Łącznie internet satelitarny w ramach programu dotarł do 361 wsi. Równolegle trwały prace nad sieciami światłowodowymi i komórkowymi.',
   },
   {
     id: 'british-airways-bbc-news-starlink-flights',
-    date: 'December 27, 2026 · 22:43 UTC',
+    date: '27 grudnia 2026 · 22:43 UTC',
     published: '2026-12-27T22:43:55Z',
-    category: 'Aviation',
-    title: 'British Airways trials live BBC News on Starlink flights',
-    excerpt: 'A six-week trial lets passengers on selected Starlink-equipped British Airways aircraft stream live BBC News on their personal devices.',
+    category: 'Lotnictwo',
+    title: 'British Airways testuje BBC News na żywo na pokładach samolotów ze Starlink',
+    excerpt: 'Podczas sześciotygodniowego testu pasażerowie wybranych samolotów British Airways ze Starlink mogą oglądać BBC News na żywo na własnych urządzeniach.',
     image: baBbcNewsIllustration.src,
-    alt: 'Passenger watching an abstract live news broadcast on a tablet aboard an aircraft connected by satellite',
-    body: 'The trial runs from December 18, 2026, through January 29, 2027. British Airways and BBC Studios say passengers can watch on their own devices; they have not announced seatback-screen access or viewing figures.',
+    alt: 'Pasażer ogląda wiadomości na żywo na tablecie w samolocie z łącznością satelitarną',
+    body: 'Test trwa od 18 grudnia 2026 do 29 stycznia 2027 roku. British Airways i BBC Studios zapowiedziały dostęp na urządzeniach pasażerów. Nie ogłosiły dostępności na ekranach w fotelach ani danych o oglądalności.',
   },
   {
     id: 'musk-panetta-starlink-congress-inquiry',
-    date: 'December 27, 2026 · 16:22 UTC',
+    date: '27 grudnia 2026 · 16:22 UTC',
     published: '2026-12-27T16:22:00Z',
-    category: 'News',
-    title: 'Musk calls Panetta a traitor as Congress seeks Starlink answers',
-    excerpt: 'A dispute over Starlink service in Ukraine widened after Representative Jimmy Panetta called for scrutiny and Elon Musk attacked him publicly.',
+    category: 'Aktualności',
+    title: 'Musk nazywa Panettę zdrajcą, a Kongres pyta o Starlink',
+    excerpt: 'Spór o Starlink w Ukrainie zaostrzył się, gdy członek Izby Reprezentantów Jimmy Panetta zaapelował o kontrolę, a Elon Musk publicznie go zaatakował.',
     image: panettaStarlinkIllustration.src,
-    alt: 'Editorial illustration of a satellite, a Starlink-style dish and the US Capitol above Earth',
-    body: 'The exchange adds a political dimension to questions about how SpaceX restricted satellite connectivity in Ukraine, what notice Kyiv received and how public officials should review the decisions.',
+    alt: 'Ilustracja satelity, anteny podobnej do Starlink i Kapitolu USA nad Ziemią',
+    body: 'Wymiana zdań nadała polityczny wymiar pytaniom o sposób ograniczenia łączności satelitarnej przez SpaceX w Ukrainie, informacje przekazane Kijowowi i nadzór władz nad tymi decyzjami.',
   },
   {
     id: 'starlink-wartime-role-iran-ukraine',
-    date: 'December 27, 2026 · 12:41 UTC',
+    date: '27 grudnia 2026 · 12:41 UTC',
     published: '2026-12-27T12:41:16Z',
-    category: 'Analysis',
-    title: 'Starlink’s wartime role: Iran and Ukraine raise different questions',
-    excerpt: 'A DD News analysis contrasts Iran’s efforts to restrict satellite internet with Ukraine’s reliance on communications infrastructure operated by a private company.',
+    category: 'Analiza',
+    title: 'Starlink w czasie wojny. Iran i Ukraina stoją przed różnymi wyzwaniami',
+    excerpt: 'Analiza DD News zestawia irańskie próby ograniczenia internetu satelitarnego z zależnością Ukrainy od infrastruktury łączności obsługiwanej przez prywatną firmę.',
     image: geopoliticsIllustration.src,
-    alt: 'Concept illustration of a communications satellite linking a city to the internet',
-    body: 'A DD News analysis published on October 18, 2026, examined Starlink’s role in two very different settings. In Iran, officials described the network as a security threat and sought to restrict access; in Ukraine, debate centred on the consequences of service limits for military communications.',
+    alt: 'Wizualizacja satelity telekomunikacyjnego zapewniającego miastu dostęp do internetu',
+    body: 'W analizie z 18 października 2026 roku DD News omawia dwie różne sytuacje. W Iranie władze uznały sieć za zagrożenie dla bezpieczeństwa i próbowały ograniczyć dostęp. W Ukrainie debata dotyczyła skutków ograniczeń usługi dla łączności wojskowej.',
   },
   {
     id: 'starlink-2033-reentry-forecast-update',
-    date: 'December 27, 2026',
-    category: 'Space safety',
-    title: 'Starlink-2033 reentry estimate moves 4.5 hours earlier',
-    excerpt: 'KeepTrack’s December 26 update revised one satellite’s predicted reentry time and explains why overlapping forecast windows cannot establish which spacecraft will return first.',
+    date: '27 grudnia 2026',
+    category: 'Bezpieczeństwo w kosmosie',
+    title: 'Starlink-2033 może wejść w atmosferę o 4,5 godziny wcześniej',
+    excerpt: 'W aktualizacji z 26 grudnia KeepTrack zmienia prognozę powrotu jednego satelity i wyjaśnia, dlaczego nakładające się przedziały czasowe nie pozwalają ustalić kolejności wejścia w atmosferę.',
     image: reentryIllustration.src,
-    alt: 'Concept illustration of a satellite above Earth during atmospheric reentry',
-    body: 'The forecast for STARLINK-2033 shifted from December 28 at 03:58 UTC to December 27 at 23:28 UTC, with the uncertainty narrowing from ±19 hours to ±10 hours. KeepTrack notes that the updated window overlaps another satellite’s forecast, so the nominal times do not determine which spacecraft will reenter first.',
+    alt: 'Wizualizacja satelity nad Ziemią podczas ponownego wejścia w atmosferę',
+    body: 'Prognozę dla STARLINK-2033 przesunięto z 28 grudnia o 03:58 UTC na 27 grudnia o 23:28 UTC. Margines niepewności zmalał z ±19 do ±10 godzin. Według KeepTrack nowy przedział pokrywa się z prognozą dla innego satelity, więc nie wiadomo, który z nich pierwszy wejdzie w atmosferę.',
   },
   {
     id: 'starlink-launch-vandenberg-ukraine-dispute',
-    date: 'December 27, 2026 · 03:29 UTC',
+    date: '27 grudnia 2026 · 03:29 UTC',
     published: '2026-12-27T03:29:00Z',
-    category: 'Spaceflight',
-    title: '27 Starlink satellites launch from Vandenberg amid Ukraine dispute',
-    excerpt: 'A Falcon 9 delivered 27 Starlink satellites to orbit after a three-day delay, as debate continued over service restrictions in Ukraine.',
+    category: 'Loty kosmiczne',
+    title: 'Z Vandenberg wystartowało 27 satelitów Starlink. Trwa spór o Ukrainę',
+    excerpt: 'Po trzech dniach opóźnienia Falcon 9 dostarczył na orbitę 27 satelitów Starlink. W tym czasie trwała debata o ograniczeniach usługi w Ukrainie.',
     image: vandenbergLaunchImage.src,
-    alt: 'Concept illustration of a rocket launching Starlink satellites from the California coast',
-    body: 'A Falcon 9 lifted off from Vandenberg Space Force Base on December 26 and deployed 27 Starlink satellites about an hour later. The launch came during a public dispute over SpaceX’s changes to Starlink service in Ukraine, including criticism from U.S. lawmakers and a response from Elon Musk.',
+    alt: 'Wizualizacja startu rakiety z satelitami Starlink z wybrzeża Kalifornii',
+    body: 'Falcon 9 wystartował z bazy sił kosmicznych Vandenberg 26 grudnia. Około godziny później od rakiety oddzieliło się 27 satelitów Starlink. W tym czasie trwał publiczny spór o zmiany w usłudze SpaceX w Ukrainie. Na krytykę parlamentarzystów USA odpowiedział Elon Musk.',
   },
   {
     id: 'ukraine-starlink-terminals-russia',
-    date: 'December 26, 2026',
-    category: 'News',
-    title: 'Ukraine detains worker over Starlink registrations linked to Russia',
-    excerpt: 'Ukrainian investigators say a Kyiv service-centre employee helped register 66 Starlink terminals for Russian intelligence and planned to register more.',
+    date: '26 grudnia 2026',
+    category: 'Aktualności',
+    title: 'Ukraina zatrzymała pracownika w sprawie rejestracji terminali Starlink dla Rosji',
+    excerpt: 'Według ukraińskich śledczych pracownik kijowskiego punktu obsługi pomógł zarejestrować 66 terminali Starlink dla rosyjskiego wywiadu i planował rejestrację kolejnych.',
     image: ukraineStarlinkImage.src,
-    alt: 'Illustration of a Starlink terminal on a Kyiv rooftop at dusk',
-    body: 'Ukraine’s Security Service says it detained a Kyiv service-centre employee suspected of helping Russian intelligence register Starlink terminals. Investigators say 66 devices had been activated in the scheme and that more than 100 additional terminals were planned. The agency says the illegally registered terminals have been blocked.',
+    alt: 'Ilustracja terminala Starlink na dachu budynku w Kijowie o zmierzchu',
+    body: 'Służba Bezpieczeństwa Ukrainy zatrzymała pracownika kijowskiego punktu obsługi podejrzanego o pomoc rosyjskiemu wywiadowi w rejestracji terminali Starlink. Według śledczych aktywowano 66 urządzeń i planowano zarejestrować ponad 100 kolejnych. Służba podała, że nielegalnie zarejestrowane terminale zostały zablokowane.',
   },
   {
     id: 'satellite-internet-safety',
-    date: 'October 6, 2026',
-    category: 'Space safety',
-    title: 'Space safety: why satellite operators need to share more data',
-    excerpt: 'Safe operations in low Earth orbit depend on accurate, shared data about satellite positions and planned manoeuvres.',
+    date: '6 października 2026',
+    category: 'Bezpieczeństwo w kosmosie',
+    title: 'Bezpieczeństwo w kosmosie i wymiana danych na niskiej orbicie okołoziemskiej',
+    excerpt: 'Bezpieczeństwo na niskiej orbicie okołoziemskiej zależy od wymiany dokładnych danych o położeniu satelitów i planowanych manewrach.',
     image: 'https://pbs.twimg.com/media/GyStjxdbkAAS-9E.jpg',
-    alt: 'Starlink satellites above Earth’s horizon',
-    body: 'SpaceX operates the largest satellite constellation ever built, with more than 11,000 Starlink satellites in low Earth orbit (LEO). In September 2026, we launched the first 26 Starlink V3 satellites. These next-generation satellites will significantly increase capacity for customers and help us expand the constellation. SpaceX plans to operate up to 100,000 Starlink satellites and up to one million Starmind AI satellites to meet growing demand for broadband and high-performance computing. We aim to do so safely and at scale, using the most advanced space-safety standards we have developed.',
+    alt: 'Satelity na orbicie wokół Ziemi',
+    body: 'SpaceX obsługuje największą dotąd konstelację satelitów, obejmującą ponad 11 000 satelitów Starlink na niskiej orbicie okołoziemskiej (LEO). We wrześniu 2026 roku firma wyniosła pierwszych 26 satelitów Starlink V3. Nowa generacja ma znacznie zwiększyć przepustowość dostępną dla klientów i ułatwić rozbudowę konstelacji. W odpowiedzi na rosnący popyt na internet szerokopasmowy i obliczenia wysokiej wydajności SpaceX planuje obsługiwać do 100 000 satelitów Starlink i do miliona satelitów Starmind AI. Firma zamierza przy tej skali działalności stosować najbardziej zaawansowane opracowane przez siebie standardy bezpieczeństwa w kosmosie.',
   },
   {
     id: 'dish-placement',
-    date: 'September 22, 2026',
-    category: 'How-to guide',
-    title: 'Where to place your dish for a clear view of the sky',
-    excerpt: 'A few things to consider before you install your equipment.',
+    date: '22 września 2026',
+    category: 'Poradnik',
+    title: 'Gdzie ustawić antenę, by nic nie zasłaniało nieba',
+    excerpt: 'Na co zwrócić uwagę przed montażem sprzętu?',
     image: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=85',
-    alt: 'Wood cabin in a winter mountain landscape',
-    body: 'First, use the app or installation process to check that your chosen spot has a sufficiently clear view of the sky. Consider secure mounting, access to power and the cable route indoors. A roof installation may provide a clearer view, but the right location depends on your building. Always follow the manufacturer’s instructions and use a stable mount.',
+    alt: 'Chata w górskim krajobrazie',
+    body: 'Najpierw za pomocą aplikacji lub podczas instalacji sprawdź, czy w wybranym miejscu nic nie zasłania nieba. Uwzględnij stabilne mocowanie, dostęp do zasilania i trasę przewodu do wnętrza domu. Dach może zapewniać lepszą widoczność, ale wybór miejsca zależy od budynku. Zawsze przestrzegaj instrukcji producenta i korzystaj ze stabilnego uchwytu.',
   },
   {
     id: 'travel-internet-tips',
-    date: 'August 5, 2026',
-    category: 'Travel',
-    title: 'Internet on the go: what to consider before you leave',
-    excerpt: 'Coverage, power and where to set up your equipment. Plan ahead to stay connected.',
+    date: '5 sierpnia 2026',
+    category: 'Podróże',
+    title: 'Internet w podróży. O czym pamiętać przed wyjazdem?',
+    excerpt: 'Sprawdź zasięg, zaplanuj zasilanie i wybierz miejsce na sprzęt, by pozostać w kontakcie w podróży.',
     image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85',
-    alt: 'Open landscape at sunset',
-    body: 'Before you leave, check service availability and usage terms for your destination. Plan how you will power and safely store your equipment, and choose a spot where the dish has a clear view of the sky. Availability and terms vary by location and plan, so confirm the latest details with your provider.',
+    alt: 'Otwarty krajobraz o zachodzie słońca',
+    body: 'Przed wyjazdem sprawdź dostępność i warunki usługi w miejscu docelowym. Zaplanuj zasilanie i bezpieczne przechowywanie sprzętu. Wybierz miejsce, z którego antena będzie miała niezasłonięty widok nieba. Dostępność i warunki zależą od lokalizacji oraz planu, dlatego potwierdź aktualne szczegóły u dostawcy.',
   },
 ];
 const articlesPerPage = 10;
@@ -186,7 +186,7 @@ const pageCount = Math.ceil(articles.length / articlesPerPage);
 ---
 
 <!doctype html>
-<html lang="en-CA">
+<html lang="pl-PL">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -206,7 +206,7 @@ const pageCount = Math.ceil(articles.length / articlesPerPage);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:locale" content="en_CA" />
+    <meta property="og:locale" content="pl_PL" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Starlink | Blog" />
     <meta name="twitter:description" content={description} />
@@ -260,12 +260,12 @@ const pageCount = Math.ceil(articles.length / articlesPerPage);
     <div class="blog-cover">
       <img src={blogBackground.src} alt="" aria-hidden="true" />
       <div class="blog-cover-copy">
-        <h1>Starlink updates</h1>
-        <p>Subscribe to Starlink email updates.</p>
+        <h1>Aktualności Starlink</h1>
+        <p>Zapisz się, aby otrzymywać aktualności Starlink e-mailem.</p>
       </div>
     </div>
     <main class="page">
-      <section class="reading" id="articles" aria-label="Articles">
+      <section class="reading" id="articles" aria-label="Artykuły">
         {articles.map((article, index) => (
           <article class="story" id={article.id} data-blog-index={index} hidden={index >= articlesPerPage}>
             <div class="story-copy">
@@ -273,19 +273,19 @@ const pageCount = Math.ceil(articles.length / articlesPerPage);
               <p class="story-excerpt">{article.excerpt}</p>
               <time class="story-date" datetime={article.published}>{article.date}</time>
               <p>{article.body}</p>
-              <a class="read-link" href={`/blog/${article.id}`}>Read more</a>
+              <a class="read-link" href={`/blog/${article.id}`}>Czytaj dalej</a>
             </div>
             <img class="story-image" src={article.image} alt={article.alt} loading="lazy" />
           </article>
         ))}
       </section>
       {pageCount > 1 && (
-        <nav class="pagination" aria-label="Blog pages" data-page-count={pageCount}>
-          <button class="pagination-link" type="button" data-page-step="-1" aria-label="Previous page">‹</button>
+        <nav class="pagination" aria-label="Strony bloga" data-page-count={pageCount}>
+          <button class="pagination-link" type="button" data-page-step="-1" aria-label="Poprzednia strona">‹</button>
           {Array.from({ length: pageCount }, (_, index) => (
-            <a class="pagination-link" href={`?page=${index + 1}`} data-page-number={index + 1} aria-label={`Page ${index + 1}`} aria-current={index === 0 ? 'page' : undefined}>{index + 1}</a>
+            <a class="pagination-link" href={`?page=${index + 1}`} data-page-number={index + 1} aria-label={`Strona ${index + 1}`} aria-current={index === 0 ? 'page' : undefined}>{index + 1}</a>
           ))}
-          <button class="pagination-link" type="button" data-page-step="1" aria-label="Next page">›</button>
+          <button class="pagination-link" type="button" data-page-step="1" aria-label="Następna strona">›</button>
         </nav>
       )}
     </main>

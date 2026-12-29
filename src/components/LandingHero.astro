@@ -1,5 +1,5 @@
 ---
-const { polish = false } = Astro.props;
+
 const affiliateUrl = 'https://www.starlink.com/';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -17,7 +17,7 @@ import movingImage from '../../na cesty/boat_on_water.webp';
 import weatherImage from '../../na cesty/28a531f7-17cd-4e4a-8b92-63b4a8974713.webp';
 import trialImage from '../../na cesty/mini_norway_loft.webp';
 import homeTrialImage from '../../pro domacnost/picture6.webp';
-const { extended = false, useTravelImages = false, heading = 'Fast, affordable internet' } = Astro.props;
+const { extended = false, useTravelImages = false, heading = 'Szybki internet w dobrej cenie' } = Astro.props;
 ---
 <style is:global>
       @media (max-width: 480px) {
@@ -192,94 +192,94 @@ const { extended = false, useTravelImages = false, heading = 'Fast, affordable i
 <div class:list={['hero-wrap', { 'hero-wrap--extended': extended, 'hero-wrap--landing': !extended }]} id="top">
       <div class="nebula-flow" aria-hidden="true"></div>
       <div class="gray-nebula" aria-hidden="true"></div>
-      <SiteHeader polish={polish} />
+      <SiteHeader />
       <main class="hero">
         <div class="hero-copy"><h1>{heading}</h1></div>
         <div class="hero-cards" id="domacnosti">
           <div class="offer-card-shell">
             <span class="offer-snow-cap" aria-hidden="true"></span>
-            <a class="offer-card" href={affiliateUrl} rel="sponsored" aria-label={polish ? 'Darmowy bonus' : 'Free Bonus'}>
+            <a class="offer-card" href={affiliateUrl} rel="sponsored" aria-label="Darmowy bonus">
             <img class="offer-background" src={heroImage.src} alt="" />
-            <div class="offer-content"><h2>{polish ? 'Internet Starlink' : 'Starlink Internet'}</h2><p>{polish ? 'Szybki i niezawodny internet w Twoim domu.' : 'Reliable high-speed internet for your home.'}</p></div>
-            <span class="choose">{polish ? 'Darmowy bonus' : 'Free Bonus'} <span class="choose-arrow">›</span></span>
+            <div class="offer-content"><h2>Internet Starlink</h2><p>Szybki i niezawodny internet w Twoim domu.</p></div>
+            <span class="choose">Darmowy bonus <span class="choose-arrow">›</span></span>
             </a>
           </div>
         </div>
       </main>
-      {!extended && <SiteFooter polish={polish} overlay blackText />}
+      {!extended && <SiteFooter overlay blackText />}
     </div>
     {extended && useTravelImages && (
-      <section class="roaming-info" aria-label="Roaming plans">
+      <section class="roaming-info" aria-label="Plany Roam">
         <div class="roaming-inner">
           <div class="roaming-benefits">
-            <span class="roaming-benefit"><span class="roaming-check">✓</span>Plug in and get online</span>
-            <span class="roaming-benefit"><span class="roaming-check">✓</span>Use it on the move</span>
-            <span class="roaming-benefit"><span class="roaming-check">✓</span>Pause anytime with Standby Mode</span>
-            <span class="roaming-benefit"><span class="roaming-check">✓</span>30-day trial</span>
+            <span class="roaming-benefit"><span class="roaming-check">✓</span>Podłącz zestaw i korzystaj z internetu</span>
+            <span class="roaming-benefit"><span class="roaming-check">✓</span>Korzystaj w ruchu</span>
+            <span class="roaming-benefit"><span class="roaming-check">✓</span>Zawieś usługę w dowolnej chwili w trybie czuwania</span>
+            <span class="roaming-benefit"><span class="roaming-check">✓</span>30 dni na wypróbowanie</span>
           </div>
           <div class="roaming-cards">
             <article class="roaming-card">
               <h2>Roam 100 GB</h2>
-              <p class="roaming-description">Get up to 300 Mbps and more—enough for about a week of typical use. Stay connected on weekend trips, camping trips and holidays. Once you use your Roam data, unlimited low-speed data keeps you online.</p>
-              <ul><li>100 GB of high-speed data</li><li>Then unlimited data at reduced speeds</li></ul>
+              <p class="roaming-description">Korzystaj z prędkości do 300 Mb/s, a nawet wyższej. Pakiet wystarcza na około tydzień typowego użytkowania. Pozostań w kontakcie podczas weekendowych wyjazdów, biwaków i wakacji. Po wykorzystaniu pakietu Roam nadal masz internet bez limitu z niższą prędkością.</p>
+              <ul><li>100 GB szybkiego internetu</li><li>Potem dane bez limitu z niższą prędkością</li></ul>
             </article>
             <article class="roaming-card">
               <h2>Roam Unlimited</h2>
-              <p class="roaming-description">Get speeds of 300+ Mbps with our fastest on-the-go internet and unlimited high-speed data. Includes international travel in more than 160 countries and territories.</p>
-              <ul><li>Unlimited high-speed data</li><li>Travel in more than 160 countries and territories</li></ul>
+              <p class="roaming-description">Nasz najszybszy internet w podróży zapewnia prędkość ponad 300 Mb/s i szybki transfer bez limitu danych. Plan obejmuje podróże zagraniczne w ponad 160 krajach i na terytoriach zależnych.</p>
+              <ul><li>Szybki internet bez limitu danych</li><li>Podróże po ponad 160 krajach i terytoriach</li></ul>
             </article>
           </div>
-          <p class="roaming-disclaimer">Roam 100 GB includes 100 GB of high-speed data, followed by unlimited low-speed data. For limits on international travel, coastal coverage and use in motion, see the FAQs. Standby Mode is available for a small monthly fee and supports emergency messaging and easy reactivation in areas without coverage.</p>
-          <p class="roaming-speed-note">Speeds shown are maximum available speeds, are not guaranteed and may be lower during periods of high network demand.</p>
+          <p class="roaming-disclaimer">Plan Roam 100 GB obejmuje 100 GB szybkiego internetu, a następnie transfer bez limitu z niższą prędkością. Ograniczenia dotyczące podróży zagranicznych, zasięgu przy brzegu i korzystania w ruchu znajdziesz w sekcji najczęściej zadawanych pytań. Za niewielką miesięczną opłatą tryb czuwania umożliwia wysyłanie wiadomości alarmowych i łatwe wznowienie usługi poza zasięgiem innych sieci.</p>
+          <p class="roaming-speed-note">Podane prędkości to wartości maksymalne. Nie są gwarantowane i mogą być niższe przy dużym obciążeniu sieci.</p>
         </div>
       </section>
     )}
     {extended && !useTravelImages && (
-      <section class="residential-info" aria-label="Home Internet plans">
+      <section class="residential-info" aria-label="Plany internetu domowego">
         <div class="residential-inner">
           <div class="residential-benefits">
-            <span class="residential-benefit"><span class="residential-check">✓</span>Plug in and get online</span>
-            <span class="residential-benefit"><span class="residential-check">✓</span>Weather resistant</span>
-            <span class="residential-benefit"><span class="residential-check">✓</span>Unlimited data</span>
-            <span class="residential-benefit"><span class="residential-check">✓</span>30-day trial</span>
+            <span class="residential-benefit"><span class="residential-check">✓</span>Podłącz zestaw i korzystaj z internetu</span>
+            <span class="residential-benefit"><span class="residential-check">✓</span>Odporność na warunki pogodowe</span>
+            <span class="residential-benefit"><span class="residential-check">✓</span>Dane bez limitu</span>
+            <span class="residential-benefit"><span class="residential-check">✓</span>30 dni na wypróbowanie</span>
           </div>
           <div class="residential-cards">
             <article class="residential-card">
-              <h2>Home Internet – 100 Mbps</h2>
-              <p>Reliable, affordable home internet for everyday use.</p>
-              <ul><li>Unlimited data</li><li>Quality Wi-Fi</li></ul>
+              <h2>Internet domowy – 100 Mb/s</h2>
+              <p>Niezawodny internet do codziennego użytku w przystępnej cenie.</p>
+              <ul><li>Dane bez limitu</li><li>Stabilne Wi-Fi</li></ul>
             </article>
             <article class="residential-card">
-              <h2>Home Internet – 200 Mbps</h2>
-              <p>Fast, reliable internet for everything you do at home.</p>
-              <ul><li>Unlimited data</li><li>Powerful Wi-Fi</li></ul>
+              <h2>Internet domowy – 200 Mb/s</h2>
+              <p>Szybki i niezawodny internet do wszystkich domowych zastosowań.</p>
+              <ul><li>Dane bez limitu</li><li>Wydajne Wi-Fi</li></ul>
             </article>
             <article class="residential-card">
-              <h2>Home Internet – highest speed</h2>
-              <p>Our most powerful home connection, with the fastest speeds available.</p>
-              <ul><li>Up to 400 Mbps and more</li><li>Unlimited data</li><li>Our best Wi-Fi</li></ul>
+              <h2>Internet domowy – maksymalna prędkość</h2>
+              <p>Nasze najwydajniejsze łącze domowe z najwyższą dostępną prędkością.</p>
+              <ul><li>Do 400 Mb/s, a nawet więcej</li><li>Dane bez limitu</li><li>Nasze najlepsze Wi-Fi</li></ul>
             </article>
           </div>
-          <p class="residential-disclaimer">100 Mbps and 200 Mbps plans are available only in select areas. Available speeds and network priority depend on your plan and local conditions.</p>
-          <p class="residential-speed-note">Speeds shown are maximum available speeds, are not guaranteed and may be lower during periods of high network demand.</p>
+        <p class="residential-disclaimer">Plany 100 Mb/s i 200 Mb/s są dostępne tylko w wybranych regionach. Dostępne prędkości i priorytet w sieci zależą od planu i lokalnych warunków.</p>
+          <p class="residential-speed-note">Podane prędkości to wartości maksymalne. Nie są gwarantowane i mogą być niższe przy dużym obciążeniu sieci.</p>
         </div>
       </section>
     )}
     {extended && useTravelImages && (
       <section class="travel-section" aria-labelledby="travel-heading">
-        <h2 id="travel-heading">Internet for travel, camping and commuting</h2>
+        <h2 id="travel-heading">Internet w podróży, na biwaku i w drodze do pracy</h2>
         <div class="travel-grid">
           <article class="travel-item">
-            <img src={useTravelImages ? roadTripImage.src : travelImage.src} alt="Van travelling along a mountain road" loading="lazy" />
-            <p><strong>Travel.</strong> Take your internet with you to more than 160 countries, territories and markets around the world.</p>
+            <img src={useTravelImages ? roadTripImage.src : travelImage.src} alt="Kamper na górskiej drodze" loading="lazy" />
+            <p><strong>W podróży.</strong> Zabierz internet ze sobą do ponad 160 krajów, terytoriów i rynków na całym świecie.</p>
           </article>
           <article class="travel-item">
-            <img src={useTravelImages ? nightCampingImage.src : campingImage.src} alt="Camping by a fire with portable Starlink" loading="lazy" />
-            <p><strong>Camping.</strong> Enjoy high-speed internet, even in some of the most remote places.</p>
+            <img src={useTravelImages ? nightCampingImage.src : campingImage.src} alt="Biwak przy ognisku z przenośnym zestawem Starlink" loading="lazy" />
+            <p><strong>Na biwaku.</strong> Korzystaj z szybkiego internetu nawet w najodleglejszych zakątkach świata.</p>
           </article>
           <article class="travel-item">
-            <img src={useTravelImages ? boatCallImage.src : sailingImage.src} alt="Video call from a boat on open water" loading="lazy" />
-            <p><strong>Boating.</strong> Stay connected in territorial and inland waters, with coverage available on the open ocean.</p>
+            <img src={useTravelImages ? boatCallImage.src : sailingImage.src} alt="Wideorozmowa z łodzi na otwartym morzu" loading="lazy" />
+            <p><strong>Na łodzi.</strong> Pozostań w kontakcie na wodach terytorialnych i śródlądowych. Zasięg jest dostępny również na otwartym oceanie.</p>
           </article>
         </div>
       </section>
@@ -287,8 +287,8 @@ const { extended = false, useTravelImages = false, heading = 'Fast, affordable i
     {extended && useTravelImages && (
       <section class="flex-tariffs" aria-labelledby="flex-tariffs-heading">
         <div class="flex-tariffs-inner">
-          <h2 id="flex-tariffs-heading">Flexible plans</h2>
-          <p>Pause and resume your service anytime with Standby Mode. For a low monthly fee, you can send emergency messages and easily reactivate service in areas without coverage. Service is billed in one-month periods, so you can adjust it to your travel plans.</p>
+          <h2 id="flex-tariffs-heading">Elastyczne plany</h2>
+          <p>Dzięki trybowi czuwania możesz w każdej chwili zawiesić i wznowić usługę. Za niewielką miesięczną opłatą wyślesz wiadomości alarmowe i łatwo wznowisz usługę poza zasięgiem innych sieci. Miesięczne okresy rozliczeniowe pozwalają dopasować usługę do planów podróży.</p>
         </div>
       </section>
     )}
@@ -297,15 +297,15 @@ const { extended = false, useTravelImages = false, heading = 'Fast, affordable i
         <div class="international-copy">
           {useTravelImages ? (
             <>
-              <h2 id="international-travel-heading">International travel</h2>
-              <p>Roam Unlimited includes international coverage in more than 160 countries and territories. With Roam 100 GB, travel across Europe and the United Kingdom with fast, reliable internet on the go.</p>
-              <a class="international-start" href={affiliateUrl} rel="sponsored">Free Bonus</a>
+              <h2 id="international-travel-heading">Podróże zagraniczne</h2>
+              <p>Roam Unlimited zapewnia zasięg w ponad 160 krajach i na terytoriach zależnych. Z planem Roam 100 GB możesz korzystać z szybkiego, niezawodnego internetu podczas podróży po Europie, w tym po Wielkiej Brytanii.</p>
+              <a class="international-start" href={affiliateUrl} rel="sponsored">Darmowy bonus</a>
             </>
           ) : (
             <>
-              <h2 id="international-travel-heading">High-speed internet, even in remote areas</h2>
-              <p>Powered by the world’s most advanced satellite constellation, Starlink delivers reliable broadband in more than 160 countries, territories and markets—including places where high-speed internet has traditionally been too expensive, unreliable or unavailable.</p>
-              <a class="international-start" href={affiliateUrl} rel="sponsored">Check availability</a>
+              <h2 id="international-travel-heading">Szybki internet nawet w odległych miejscach</h2>
+              <p>Dzięki najbardziej zaawansowanej konstelacji satelitów na świecie Starlink zapewnia niezawodny internet szerokopasmowy w ponad 160 krajach, na terytoriach i rynkach, także tam, gdzie szybkie łącze było dotąd zbyt drogie, zawodne lub niedostępne.</p>
+              <a class="international-start" href={affiliateUrl} rel="sponsored">Sprawdź dostępność</a>
             </>
           )}
         </div>
@@ -315,19 +315,19 @@ const { extended = false, useTravelImages = false, heading = 'Fast, affordable i
       <section class="home-connectivity" aria-labelledby="home-connectivity-heading">
         <div class="home-connectivity-inner">
           <div class="home-connectivity-copy">
-            <h2 id="home-connectivity-heading">Stay connected at home and on the go</h2>
-            <p>Home Internet customers on the highest-speed plan can add a Starlink Mini kit for portable connectivity, along with discounted Roam plans for commuting, travelling, camping, boating, RV trips and more.</p>
+            <h2 id="home-connectivity-heading">Bądź w kontakcie w domu i w podróży</h2>
+            <p>Klienci korzystający z najszybszego planu domowego mogą dobrać przenośny zestaw Starlink Mini oraz tańsze plany Roam na dojazdy do pracy, podróże, biwaki, rejsy i wyprawy kamperem.</p>
           </div>
-          <img src={travelImage.src} alt="Portable Starlink Mini kit ready for a trip" loading="lazy" />
+          <img src={travelImage.src} alt="Przenośny zestaw Starlink Mini gotowy do podróży" loading="lazy" />
         </div>
       </section>
     )}
     {extended && !useTravelImages && (
       <section class="reliability-section" style={`--reliability-bg:url("${weatherImage.src}")`} aria-labelledby="home-reliability-heading">
         <div class="reliability-copy">
-          <h2 id="home-reliability-heading">Reliable and resilient</h2>
-          <p>Extreme weather can cause major outages for traditional internet networks. Starlink is designed to melt snow and withstand sleet, heavy rain and strong winds—so you can count on reliable high-speed internet when you need it most.</p>
-          <a class="international-start" href={affiliateUrl} rel="sponsored">Learn more</a>
+          <h2 id="home-reliability-heading">Niezawodność w trudnych warunkach</h2>
+          <p>Ekstremalna pogoda może powodować poważne awarie tradycyjnych sieci internetowych. Antena Starlink topi śnieg i wytrzymuje deszcz ze śniegiem, ulewy oraz silny wiatr. Dzięki temu możesz liczyć na szybki internet wtedy, gdy najbardziej go potrzebujesz.</p>
+          <a class="international-start" href={affiliateUrl} rel="sponsored">Dowiedz się więcej</a>
         </div>
       </section>
     )}
@@ -335,37 +335,37 @@ const { extended = false, useTravelImages = false, heading = 'Fast, affordable i
       <section class="home-mini-section" style={`--home-mini-bg:url("${sailingImage.src}")`} aria-labelledby="home-mini-heading">
         <div class="home-mini-copy">
           <h2 id="home-mini-heading">Starlink Mini</h2>
-          <p>Starlink Mini is a compact, portable kit that fits easily in a backpack and brings fast, reliable internet on the go. It includes a built-in Wi-Fi router, lower power consumption and a DC power input, with maximum download speeds over 200 Mbps.</p>
+          <p>Starlink Mini to kompaktowy, przenośny zestaw, który z łatwością mieści się w plecaku i zapewnia szybki, niezawodny internet w podróży. Ma wbudowany router Wi-Fi i wejście zasilania prądem stałym, zużywa mniej energii i pozwala pobierać dane z prędkością przekraczającą 200 Mb/s.</p>
         </div>
       </section>
     )}
     {extended && !useTravelImages && (
       <section class="home-performance" style={`--home-performance-bg:url("${campingImage.src}")`} aria-labelledby="home-performance-heading">
         <div class="home-performance-copy">
-          <h2 id="home-performance-heading">High-speed performance, without compromise</h2>
-          <p>Starlink delivers speeds up to 400+ Mbps in many locations around the world. Stream in 4K on multiple devices, work from home, browse social media and do more.</p>
-          <a class="international-start" href={affiliateUrl} rel="sponsored">See speeds</a>
+          <h2 id="home-performance-heading">Szybki internet bez kompromisów</h2>
+          <p>W wielu miejscach na świecie Starlink zapewnia prędkość do 400 Mb/s, a nawet wyższą. Oglądaj filmy w 4K na kilku urządzeniach, pracuj z domu i korzystaj z mediów społecznościowych.</p>
+          <a class="international-start" href={affiliateUrl} rel="sponsored">Sprawdź prędkości</a>
         </div>
       </section>
     )}
     {extended && !useTravelImages && (
       <section class="testimonials" aria-labelledby="home-testimonials-heading">
-        <h2 id="home-testimonials-heading">What our customers say</h2>
+        <h2 id="home-testimonials-heading">Opinie naszych klientów</h2>
         <div class="testimonial-grid">
           <figure class="testimonial">
-            <h3>No more slow speeds</h3>
-            <blockquote>“I’ve tried all the major internet providers and always had slow, laggy connections, dead spots and complete outages. Since switching to Starlink, we’ve had great speeds, no outages and no dead spots. I recommend Starlink to anyone who wants a great connection, wherever they are. My only regret is not finding out about Starlink sooner. Thank you, Starlink!”</blockquote>
+            <h3>Koniec z wolnym internetem</h3>
+            <blockquote>„U wszystkich dużych dostawców internet działał u nas powoli, z opóźnieniami. W niektórych miejscach nie było zasięgu, a czasem połączenie znikało całkowicie. Od przejścia na Starlink mamy świetną prędkość, żadnych awarii i zasięg w całym domu. Polecam Starlink każdemu, kto chce mieć dobre łącze niezależnie od miejsca. Żałuję tylko, że tak późno udało mi się odkryć Starlink. Dziękuję!”</blockquote>
             <figcaption>— Chris G., Kentucky, USA</figcaption>
           </figure>
           <figure class="testimonial">
-            <h3>Connected through storms</h3>
-            <blockquote>“Where we live in Porto Alegre, storms often overload mobile networks. For two months, no one could get online. With Starlink, we still had internet and could follow the news and talk with family.”</blockquote>
-            <figcaption>— Lucas R., Rio Grande do Sul, Brazil</figcaption>
+            <h3>Łączność mimo burz</h3>
+            <blockquote>„W Porto Alegre, gdzie mieszkamy, burze często przeciążają sieci komórkowe. Przez dwa miesiące nikt nie mógł połączyć się z internetem. Dzięki Starlink nadal mieliśmy dostęp do sieci, mogliśmy śledzić wiadomości i rozmawiać z rodziną.”</blockquote>
+            <figcaption>— Lucas R., Rio Grande do Sul, Brazylia</figcaption>
           </figure>
           <figure class="testimonial">
-            <h3>Freedom from local providers</h3>
-            <blockquote>“After a long, frightening typhoon, we lost our internet connection with our previous provider. Their customer support was bureaucratic and got us nowhere. We were offline for a month. Then a friend told me about Starlink, so I ordered it for home. I love the independence from local providers and how easy Starlink is to use!”</blockquote>
-            <figcaption>— Robert R., Okinawa, Japan</figcaption>
+            <h3>Niezależność od lokalnych dostawców</h3>
+            <blockquote>„Po długim, przerażającym tajfunie straciliśmy dostęp do internetu u poprzedniego dostawcy. Obsługa klienta zasypywała nas formalnościami i niczego nie załatwiliśmy. Przez miesiąc byliśmy bez internetu. Wtedy znajomy powiedział mi o Starlink i zamówiłem zestaw do domu. Cenię sobie niezależność od lokalnych dostawców i łatwość obsługi!”</blockquote>
+            <figcaption>— Robert R., Okinawa, Japonia</figcaption>
           </figure>
         </div>
       </section>
@@ -373,11 +373,11 @@ const { extended = false, useTravelImages = false, heading = 'Fast, affordable i
     {extended && !useTravelImages && (
       <section class="trial-section" aria-labelledby="home-trial-heading">
         <div class="trial-section-inner">
-          <img src={homeTrialImage.src} alt="Starlink on a house roof" loading="lazy" />
+          <img src={homeTrialImage.src} alt="Antena Starlink na dachu domu" loading="lazy" />
           <div class="trial-copy">
-          <h2 id="home-trial-heading">30-day trial</h2>
-            <p>Try Starlink for 30 days. If you’re not satisfied, get a full refund.</p>
-            <a class="international-start" href={affiliateUrl} rel="sponsored">Free Bonus</a>
+          <h2 id="home-trial-heading">30 dni na wypróbowanie</h2>
+            <p>Wypróbuj Starlink przez 30 dni. Jeśli usługa nie spełni Twoich oczekiwań, otrzymasz pełny zwrot pieniędzy.</p>
+            <a class="international-start" href={affiliateUrl} rel="sponsored">Darmowy bonus</a>
           </div>
         </div>
       </section>
@@ -387,64 +387,64 @@ const { extended = false, useTravelImages = false, heading = 'Fast, affordable i
         <section class="remote-work" aria-labelledby="remote-work-heading">
           <div class="remote-work-inner">
             <div class="remote-work-copy">
-              <h2 id="remote-work-heading">Work and play in remote places</h2>
-              <p>Set up Starlink in minutes and pack it away just as quickly when it’s time to move on. Navigate, stream and stay online in places with little or no cellular coverage.</p>
+              <h2 id="remote-work-heading">Praca i rozrywka z dala od miasta</h2>
+              <p>Rozstawisz Starlink w kilka minut i równie szybko spakujesz zestaw przed dalszą drogą. Korzystaj z nawigacji, oglądaj filmy i łącz się z internetem nawet tam, gdzie sygnał komórkowy jest słaby lub nie ma go wcale.</p>
             </div>
-            <img src={roamCampingNightImage.src} alt="Camping with Starlink at night" loading="lazy" />
+            <img src={roamCampingNightImage.src} alt="Nocny biwak z zestawem Starlink" loading="lazy" />
           </div>
         </section>
         <section class="use-in-motion" style={`--motion-bg:url("${nightCampingImage.src}")`} aria-labelledby="use-in-motion-heading">
           <div class="use-in-motion-copy">
-            <h2 id="use-in-motion-heading">Use Starlink in motion</h2>
-            <p>Roam plans support use in motion in select areas.</p>
-            <a class="international-start" href={affiliateUrl} rel="sponsored">Learn more</a>
+            <h2 id="use-in-motion-heading">Korzystaj ze Starlink w ruchu</h2>
+            <p>W wybranych regionach plany Roam umożliwiają korzystanie z internetu podczas jazdy.</p>
+            <a class="international-start" href={affiliateUrl} rel="sponsored">Dowiedz się więcej</a>
           </div>
         </section>
         <section class="sailing-info" aria-labelledby="sailing-info-heading">
           <div class="sailing-info-inner">
-            <img src={movingImage.src} alt="A boat sailing on open water" loading="lazy" />
+            <img src={movingImage.src} alt="Łódź na otwartym morzu" loading="lazy" />
             <div class="sailing-info-copy">
-              <h2 id="sailing-info-heading">Starlink on the water</h2>
-              <p>Stay connected on your boat with high-speed internet using any Starlink Roam plan in coastal and inland waters.</p>
-              <p>For frequent or extended trips across open water, explore a Maritime plan.</p>
-              <a class="international-start" href={affiliateUrl} rel="sponsored">Learn more</a>
+              <h2 id="sailing-info-heading">Starlink na wodzie</h2>
+              <p>Korzystaj z szybkiego internetu na łodzi na wodach przybrzeżnych i śródlądowych w dowolnym planie Starlink Roam.</p>
+              <p>Jeśli często lub długo pływasz po otwartych wodach, sprawdź plan Maritime.</p>
+              <a class="international-start" href={affiliateUrl} rel="sponsored">Dowiedz się więcej</a>
             </div>
           </div>
         </section>
         <section class="reliability-section" style={`--reliability-bg:url("${weatherImage.src}")`} aria-labelledby="reliability-heading">
           <div class="reliability-copy">
-            <h2 id="reliability-heading">Reliable and resilient</h2>
-            <p>Extreme weather can cause major outages for traditional internet networks. Starlink is designed to melt snow and withstand sleet, heavy rain and strong winds—so you can count on reliable high-speed internet when you need it most.</p>
-            <a class="international-start" href={affiliateUrl} rel="sponsored">Learn more</a>
+            <h2 id="reliability-heading">Niezawodność w trudnych warunkach</h2>
+            <p>Ekstremalna pogoda może powodować poważne awarie tradycyjnych sieci internetowych. Antena Starlink topi śnieg i wytrzymuje deszcz ze śniegiem, ulewy oraz silny wiatr. Dzięki temu możesz liczyć na szybki internet wtedy, gdy najbardziej go potrzebujesz.</p>
+            <a class="international-start" href={affiliateUrl} rel="sponsored">Dowiedz się więcej</a>
           </div>
         </section>
         <section class="testimonials" aria-labelledby="testimonials-heading">
-          <h2 id="testimonials-heading">What our customers say</h2>
+          <h2 id="testimonials-heading">Opinie naszych klientów</h2>
           <div class="testimonial-grid">
             <figure class="testimonial">
-              <h3>Connected across Alaska</h3>
-              <blockquote>“We just fulfilled a dream and completed a road trip from Southern California to Alaska along the Alcan Highway. We stayed connected the whole way there and back—in rain, snow and sunshine—for safety, fun and work. It felt great.”</blockquote>
-              <figcaption>— Charles D., California, USA</figcaption>
+              <h3>W kontakcie na Alasce</h3>
+              <blockquote>„Właśnie spełniliśmy marzenie o podróży samochodem z południowej Kalifornii na Alaskę trasą Alcan. Mieliśmy internet przez całą drogę w obie strony, w deszczu, śniegu i słońcu. Przydał się dla bezpieczeństwa, do rozrywki i do pracy. To było wspaniałe uczucie.”</blockquote>
+              <figcaption>— Charles D., Kalifornia, USA</figcaption>
             </figure>
             <figure class="testimonial">
-              <h3>A must-have for RV travel</h3>
-              <blockquote>“I’ve just started travelling in an RV, mostly around Queensland. There are plenty of places with no 4G or 5G service, in town and in the country. Starlink is a godsend, and it even works while we’re on the move. I love it!”</blockquote>
+              <h3>Niezbędny w podróży kamperem</h3>
+              <blockquote>„Dopiero zaczęłam podróżować kamperem, głównie po Queensland. Zarówno w miastach, jak i poza nimi jest wiele miejsc bez zasięgu 4G i 5G. Starlink to prawdziwe wybawienie. Działa nawet podczas jazdy. Uwielbiam go!”</blockquote>
               <figcaption>— Irene K., Queensland, Australia</figcaption>
             </figure>
             <figure class="testimonial">
-              <h3>Peace of mind on the road in Brazil</h3>
-              <blockquote>“Starlink is a must-have for anyone who travels like I do. I used to worry that if my car broke down, I’d be stranded somewhere on the road. With Starlink, I feel much safer.”</blockquote>
-              <figcaption>— Rubens Costa D., Porto Alegre, Brazil</figcaption>
+              <h3>Spokojna podróż po Brazylii</h3>
+              <blockquote>„Dla kogoś, kto podróżuje tak jak ja, Starlink jest niezbędny. Kiedyś martwiłem się, że jeśli zepsuje mi się samochód, utknę gdzieś na drodze. Ze Starlink czuję się znacznie bezpieczniej.”</blockquote>
+              <figcaption>— Rubens Costa D., Porto Alegre, Brazylia</figcaption>
             </figure>
           </div>
         </section>
         <section class="trial-section" aria-labelledby="trial-heading">
           <div class="trial-section-inner">
-            <img src={trialImage.src} alt="Starlink outside a mountain cabin in winter" loading="lazy" />
+            <img src={trialImage.src} alt="Antena Starlink przed górską chatą zimą" loading="lazy" />
             <div class="trial-copy">
-              <h2 id="trial-heading">30-day trial</h2>
-              <p>Try Starlink for 30 days. If you’re not satisfied, get a full refund.</p>
-              <a class="international-start" href={affiliateUrl} rel="sponsored">Free Bonus</a>
+              <h2 id="trial-heading">30 dni na wypróbowanie</h2>
+              <p>Wypróbuj Starlink przez 30 dni. Jeśli usługa nie spełni Twoich oczekiwań, otrzymasz pełny zwrot pieniędzy.</p>
+              <a class="international-start" href={affiliateUrl} rel="sponsored">Darmowy bonus</a>
             </div>
           </div>
         </section>

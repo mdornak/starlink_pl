@@ -5,12 +5,12 @@ import heroImage from '../../maindiv.webp';
 import { getCanonicalUrl } from '../utils/canonical';
 
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
-const description = 'Test your internet connection download speed, upload speed and latency with the Starlink internet speed test.';
+const description = 'Zmierz prędkość pobierania i wysyłania danych oraz opóźnienie połączenia za pomocą testu prędkości Starlink.';
 const socialImage = new URL(heroImage.src, Astro.site ?? Astro.url).href;
 ---
 
 <!doctype html>
-<html lang="en-CA">
+<html lang="pl-PL">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -26,16 +26,16 @@ const socialImage = new URL(heroImage.src, Astro.site ?? Astro.url).href;
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Starlink" />
-    <meta property="og:title" content="Starlink | Speedtest" />
+    <meta property="og:title" content="Starlink | Test prędkości" />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:locale" content="en_CA" />
+    <meta property="og:locale" content="pl_PL" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Starlink | Speedtest" />
+    <meta name="twitter:title" content="Starlink | Test prędkości" />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
-    <title>Starlink | Speedtest</title>
+    <title>Starlink | Test prędkości</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -124,26 +124,26 @@ const socialImage = new URL(heroImage.src, Astro.site ?? Astro.url).href;
   <body>
     <SiteHeader />
     <main>
-      <section class="test-panel" aria-label="Ready to start an internet speed test">
-        <div class="panel-top"><span>Connection test</span><span class="status"><i class="status-dot"></i> <span id="test-status" aria-live="polite">Ready</span></span></div>
+      <section class="test-panel" aria-label="Test prędkości internetu gotowy do uruchomienia">
+        <div class="panel-top"><span>Test połączenia</span><span class="status"><i class="status-dot"></i> <span id="test-status" aria-live="polite">Gotowy</span></span></div>
         <div class="panel-content">
           <div class="test-layout">
           <div class="gauge-area">
-            <div class="gauge is-ready" role="button" tabindex="0" aria-label="Start internet speed test" aria-disabled="false">
+            <div class="gauge is-ready" role="button" tabindex="0" aria-label="Uruchom test prędkości internetu" aria-disabled="false">
               <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="gauge-track" cx="50" cy="50" r="43"/><circle class="gauge-pulse" cx="50" cy="50" r="43"/></svg>
-              <div class="gauge-center"><div class="gauge-value is-prompt" id="download-main">Start</div><div class="gauge-unit" id="gauge-unit" hidden>Mbps</div><div class="gauge-label" id="gauge-label" hidden>Download speed</div></div>
+              <div class="gauge-center"><div class="gauge-value is-prompt" id="download-main">Start</div><div class="gauge-unit" id="gauge-unit" hidden>Mb/s</div><div class="gauge-label" id="gauge-label" hidden>Prędkość pobierania</div></div>
             </div>
           </div>
           <div class="results-actions">
-          <div class="metrics" aria-label="Measured values will appear after you start the test">
-            <div class="metric"><div class="transfer-content"><div class="metric-icon" aria-hidden="true">↓</div><div class="metric-copy"><div class="metric-name">Download</div><div class="metric-reading" id="download-result">—<span>Mbps</span></div></div><div class="transfer-progress download-progress" aria-hidden="true"><span></span></div></div></div>
-            <div class="metric"><div class="transfer-content"><div class="metric-icon" aria-hidden="true">↑</div><div class="metric-copy"><div class="metric-name">Upload</div><div class="metric-reading" id="upload-result">—<span>Mbps</span></div></div><div class="transfer-progress upload-progress" aria-hidden="true"><span></span></div></div></div>
-            <div class="metric"><div class="metric-icon" aria-hidden="true">◷</div><div class="metric-copy"><div class="metric-name">Latency</div><div class="metric-reading" id="latency-result">—<span>ms</span></div></div><svg class="spark" viewBox="0 0 80 30" aria-hidden="true"><polyline points="1,12 9,13 15,12 21,14 28,12 34,13 41,11 49,12 55,13 63,11 69,12 79,11"/></svg></div>
+          <div class="metrics" aria-label="Wyniki pojawią się po uruchomieniu testu">
+            <div class="metric"><div class="transfer-content"><div class="metric-icon" aria-hidden="true">↓</div><div class="metric-copy"><div class="metric-name">Pobieranie</div><div class="metric-reading" id="download-result">—<span>Mb/s</span></div></div><div class="transfer-progress download-progress" aria-hidden="true"><span></span></div></div></div>
+            <div class="metric"><div class="transfer-content"><div class="metric-icon" aria-hidden="true">↑</div><div class="metric-copy"><div class="metric-name">Wysyłanie</div><div class="metric-reading" id="upload-result">—<span>Mb/s</span></div></div><div class="transfer-progress upload-progress" aria-hidden="true"><span></span></div></div></div>
+            <div class="metric"><div class="metric-icon" aria-hidden="true">◷</div><div class="metric-copy"><div class="metric-name">Opóźnienie</div><div class="metric-reading" id="latency-result">—<span>ms</span></div></div><svg class="spark" viewBox="0 0 80 30" aria-hidden="true"><polyline points="1,12 9,13 15,12 21,14 28,12 34,13 41,11 49,12 55,13 63,11 69,12 79,11"/></svg></div>
           </div>
-          <a class="starlink-cta" href="https://www.starlink.com/">Free Bonus</a>
+          <a class="starlink-cta" href="https://www.starlink.com/">Darmowy bonus</a>
           </div>
           </div>
-          <div class="start-row"><button class="start-button" id="start-test" type="button">Start test <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
+          <div class="start-row"><button class="start-button" id="start-test" type="button">Rozpocznij test <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
         </div>
       </section>
     </main>
@@ -177,7 +177,7 @@ const socialImage = new URL(heroImage.src, Astro.site ?? Astro.url).href;
       const formatSpeed = (bps) => {
         if (typeof bps !== 'number' || !Number.isFinite(bps)) return null;
         const mbps = bps / 1_000_000;
-        return mbps >= 100 ? Math.round(mbps).toLocaleString('en-CA') : mbps.toFixed(1);
+        return mbps >= 100 ? Math.round(mbps).toLocaleString('pl-PL') : mbps.toFixed(1).replace('.', ',');
       };
       const formatLatency = (ms) => typeof ms === 'number' && Number.isFinite(ms) ? `${ms.toFixed(0)}<span>ms</span>` : null;
 
@@ -188,11 +188,11 @@ const socialImage = new URL(heroImage.src, Astro.site ?? Astro.url).href;
         const latency = formatLatency(results.getUnloadedLatency());
         if (isDownload && download) {
           downloadMain.textContent = download;
-          downloadResult.innerHTML = `${download}<span>Mbps</span>`;
+          downloadResult.innerHTML = `${download}<span>Mb/s</span>`;
         }
         if (!isDownload && upload) {
           downloadMain.textContent = upload;
-          uploadResult.innerHTML = `${upload}<span>Mbps</span>`;
+          uploadResult.innerHTML = `${upload}<span>Mb/s</span>`;
         }
         if (latency) latencyResult.innerHTML = latency;
       };
@@ -200,9 +200,9 @@ const socialImage = new URL(heroImage.src, Astro.site ?? Astro.url).href;
         const isDownload = type === 'download';
         if (!isDownload) {
           downloadMain.textContent = '—';
-          gaugeLabel.textContent = mobileViewport.matches ? 'Upload' : 'Upload speed';
+          gaugeLabel.textContent = mobileViewport.matches ? 'Wysyłanie' : 'Prędkość wysyłania';
         } else {
-          gaugeLabel.textContent = mobileViewport.matches ? 'Download' : 'Download speed';
+          gaugeLabel.textContent = mobileViewport.matches ? 'Pobieranie' : 'Prędkość pobierania';
         }
         const engine = new SpeedTest({
           autoStart: false,
@@ -226,14 +226,14 @@ const socialImage = new URL(heroImage.src, Astro.site ?? Astro.url).href;
         });
         engine.onRunningChange = (running) => {
           if (!running) return;
-          status.textContent = isDownload ? 'Measuring download' : 'Measuring upload';
+          status.textContent = isDownload ? 'Pomiar pobierania' : 'Pomiar wysyłania';
           statusDot.style.background = '#6dcaff';
           statusDot.style.boxShadow = '0 0 12px rgba(109,202,255,.8)';
         };
         engine.onResultsChange = () => updateResults(engine.results, isDownload);
         engine.onPhaseChange = ({ measurement }) => {
-          if (measurement.type === 'latency') status.textContent = 'Measuring latency';
-          else status.textContent = isDownload ? 'Measuring download' : 'Measuring upload';
+          if (measurement.type === 'latency') status.textContent = 'Pomiar opóźnienia';
+          else status.textContent = isDownload ? 'Pomiar pobierania' : 'Pomiar wysyłania';
           if (measurement.type === 'download') document.querySelector('.metrics').classList.add('is-downloading');
           if (measurement.type === 'upload') document.querySelector('.metrics').classList.add('is-uploading');
         };
@@ -252,13 +252,13 @@ const socialImage = new URL(heroImage.src, Astro.site ?? Astro.url).href;
           gaugeControl.classList.add('is-ready');
           gaugeUnit.hidden = true;
           gaugeLabel.hidden = true;
-          status.textContent = hasResults ? 'Test complete' : 'Test failed';
+          status.textContent = hasResults ? 'Test zakończony' : 'Test nie powiódł się';
           statusDot.style.background = hasResults ? '#8ed8bd' : '#f0a18d';
           statusDot.style.boxShadow = 'none';
           startButton.disabled = false;
           document.querySelector('.gauge').setAttribute('aria-disabled', 'false');
         };
-        engine.onError = (error) => console.warn(`Cloudflare ${type} speed test error:`, error);
+        engine.onError = (error) => console.warn(`Błąd testu prędkości Cloudflare (${type}):`, error);
         engine.play();
       };
 
@@ -271,8 +271,8 @@ const socialImage = new URL(heroImage.src, Astro.site ?? Astro.url).href;
         gaugeUnit.hidden = false;
         gaugeLabel.hidden = false;
         downloadMain.textContent = '—';
-        downloadResult.innerHTML = '—<span>Mbps</span>';
-        uploadResult.innerHTML = '—<span>Mbps</span>';
+        downloadResult.innerHTML = '—<span>Mb/s</span>';
+        uploadResult.innerHTML = '—<span>Mb/s</span>';
         latencyResult.innerHTML = '—<span>ms</span>';
         completedDownloadSummary = undefined;
         document.querySelector('.metrics').classList.remove('is-downloading', 'is-uploading');
