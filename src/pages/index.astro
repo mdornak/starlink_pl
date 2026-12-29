@@ -4,18 +4,19 @@ import heroImage from '../../maindiv.webp';
 import { getCanonicalUrl } from '../utils/canonical';
 
 const canonicalUrl = getCanonicalUrl(Astro.url.pathname);
-const description = 'Starlink delivers fast, reliable internet at home and on the go. Seamlessly stream, video call, game and more with high-speed connectivity even in the most remote locations. Explore home and travel plans and check availability at your address.';
+const description = 'Starlink zapewnia szybki i niezawodny internet w domu i w podróży. Oglądaj filmy, prowadź wideorozmowy i graj online nawet z dala od miast. Poznaj dostępne plany i sprawdź dostępność usługi pod swoim adresem.';
 const socialImage = new URL(heroImage.src, Astro.site ?? Astro.url).href;
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'Starlink',
+  inLanguage: 'pl-PL',
   url: canonicalUrl,
 };
 ---
 
 <!doctype html>
-<html lang="en-CA">
+<html lang="pl-PL">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -31,22 +32,22 @@ const websiteSchema = {
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Starlink" />
-    <meta property="og:title" content="Starlink | Free Bonus" />
+    <meta property="og:title" content="Starlink | Darmowy bonus" />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:locale" content="en_CA" />
+    <meta property="og:locale" content="pl_PL" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Starlink | Free Bonus" />
+    <meta name="twitter:title" content="Starlink | Darmowy bonus" />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
-    <title>Starlink | Free Bonus</title>
+    <title>Starlink | Darmowy bonus</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
   </head>
   <body>
-    <LandingHero />
+    <LandingHero polish heading="Szybki internet w dobrej cenie" />
   </body>
 </html>

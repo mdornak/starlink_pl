@@ -1,4 +1,5 @@
 ---
+const { polish = false } = Astro.props;
 const affiliateUrl = 'https://www.starlink.com/';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -19,6 +20,10 @@ import homeTrialImage from '../../pro domacnost/picture6.webp';
 const { extended = false, useTravelImages = false, heading = 'Fast, affordable internet' } = Astro.props;
 ---
 <style is:global>
+      @media (max-width: 480px) {
+        html[lang="pl-PL"] .offer-card .choose { top:auto; bottom:18px; right:auto; left:20px; }
+        html[lang="pl-PL"] .offer-card .offer-content { max-width:calc(100% - 40px); }
+      }
       :root { color-scheme:dark; --ink:#f7f8fb; --line:rgba(255,255,255,.16); --blue:#a8d7ff; }
       * { box-sizing:border-box; }
       html { scroll-behavior:smooth; scrollbar-gutter:stable; }
@@ -187,21 +192,21 @@ const { extended = false, useTravelImages = false, heading = 'Fast, affordable i
 <div class:list={['hero-wrap', { 'hero-wrap--extended': extended, 'hero-wrap--landing': !extended }]} id="top">
       <div class="nebula-flow" aria-hidden="true"></div>
       <div class="gray-nebula" aria-hidden="true"></div>
-      <SiteHeader />
+      <SiteHeader polish={polish} />
       <main class="hero">
         <div class="hero-copy"><h1>{heading}</h1></div>
         <div class="hero-cards" id="domacnosti">
           <div class="offer-card-shell">
             <span class="offer-snow-cap" aria-hidden="true"></span>
-            <a class="offer-card" href={affiliateUrl} rel="sponsored" aria-label="Free Bonus">
+            <a class="offer-card" href={affiliateUrl} rel="sponsored" aria-label={polish ? 'Darmowy bonus' : 'Free Bonus'}>
             <img class="offer-background" src={heroImage.src} alt="" />
-            <div class="offer-content"><h2>Starlink Internet</h2><p>Reliable high-speed internet for your home.</p></div>
-            <span class="choose">Free Bonus <span class="choose-arrow">›</span></span>
+            <div class="offer-content"><h2>{polish ? 'Internet Starlink' : 'Starlink Internet'}</h2><p>{polish ? 'Szybki i niezawodny internet w Twoim domu.' : 'Reliable high-speed internet for your home.'}</p></div>
+            <span class="choose">{polish ? 'Darmowy bonus' : 'Free Bonus'} <span class="choose-arrow">›</span></span>
             </a>
           </div>
         </div>
       </main>
-      {!extended && <SiteFooter overlay blackText />}
+      {!extended && <SiteFooter polish={polish} overlay blackText />}
     </div>
     {extended && useTravelImages && (
       <section class="roaming-info" aria-label="Roaming plans">
